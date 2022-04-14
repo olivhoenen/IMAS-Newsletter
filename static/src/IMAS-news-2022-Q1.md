@@ -121,7 +121,7 @@ The Minerva scientific modelling and inference system from Seed eScience Researc
 
 
 
-# ITER's Scientific Data and Computing Center (SDCC)
+# SDCC news (ITER's Scientific Data and Computing Center)
 
 ## Completed migration to CentOS8
 
@@ -138,7 +138,10 @@ To slowly prepare users to not mix toolchains (while historically Access-Layer a
 - the legacy-compatible version, which is mostly `intel` toolchain based but also adds other Fortran compilers libraries for `GCC`, `NVHPC` and `NAGfor` (e.g. `IMAS/3.35.0-4.10.0-2020b`)
 
 
-# Opportunities to come at ITER Organzation to work on IMAS
+
+# Events and opportunities
+
+## Coming at ITER Organization to work on IMAS
 
 While recent calls for an IMAS [IPA](https://www.iter.org/jobs/IPA) and campaign for [Monaco Postdoctoral fellowships](https://www.iter.org/education/international/postdoctoral) are now over, a few days remain for the advertised [staff position](https://career5.successfactors.eu/career?career_ns=job_listing&company=ITER&navBarLevel=JOB_SEARCH&rcm_site_locale=en_GB&career_job_req_id=5840) to work on the High Fidelity Plasma Simulator.
 
