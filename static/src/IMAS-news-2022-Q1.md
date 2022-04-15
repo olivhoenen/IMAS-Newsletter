@@ -36,7 +36,7 @@ This version was released on April 8 2022. It modifies the [`gas_injection`](htt
 
 _By convention, only the upper error node should be filled in case of symmetrical error bars. The upper and lower errors are absolute and defined positive, and represent one standard deviation of the data. The effective values of the data (within one standard deviation) will be within the interval `[data-data_error_lower,data+data_error_upper]`. Thus whatever the sign of `data`, `data_error_lower` relates to the lower bound and `data_error_upper` to the upper bound of the error bar interval._
 
-Full description of all IDSs in this version can be found in the [documentation](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.36.0/html_documentation.html).
+Full description of all IDSs in this version can be found in the [html description](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.36.0/html_documentation.html) of the Data Dictionary.
 
 
 ### [3.35.0](https://git.iter.org/projects/IMAS/repos/data-dictionary/browse?at=refs%2Ftags%2F3.35.0) {#DD3.35.0}
@@ -50,7 +50,7 @@ Other metadata fixes and improvement:
 - explicitly store COCOS convention followed by the Data-Dictionary (in `<cocos>` tag next to the `<version>` tag in `IDSDef.xml`)
 - remove physical constants definition
 
-Full description of all IDSs in this version can be found in the [documentation](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.35.0/html_documentation.html).
+Full description of all IDSs in this version can be found in the [html description](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.35.0/html_documentation.html) of the Data Dictionary.
 
 
 ## Access-Layer
@@ -73,7 +73,7 @@ This version was released on February 11 2022. All language interfaces now raise
 
 ## [Fundamental-Constants 0.1.0](https://git.iter.org/projects/IMAS/repos/fundamental-constants/browse/README.md) {#fundcst}
 
-Fundamental-Constants is a new lightweigt and header-only library to bring physical constants like [CODATA](https://physics.nist.gov/cuu/Constants/index.html) from a unique and controlled source. It replaces `imas-constants` and brings the following benefits:
+Fundamental-Constants is a new lightweight and header-only library to bring physical constants like [CODATA](https://physics.nist.gov/cuu/Constants/index.html) from a unique and controlled source. It replaces `imas-constants` and brings the following benefits:
 
 - it is Data-Dictionary and the Access-Layer agnostic
 - being header only (C/C++ and Fortran) it is low maintenance
@@ -84,7 +84,7 @@ While it can be used alongside any other versions of Data-Dictionary and Access-
 
 ## [iWrap 0.4.1](https://git.iter.org/projects/IMEX/repos/iwrap/browse?at=refs%2Ftags%2F0.4.1) {#iWrap0.4.1}
 
-The `iWrap` software is a new lightweigth tool to prepare standardized IMAS actors from codes that have an IDS interface and are written natively in Fortran or C++. This is a replacement for [FC2K](https://git.iter.org/projects/IMEX/repos/fc2k), and aim at providing a more flexible, extensible and maintainable platform.
+The `iWrap` software is a new tool to prepare standardized IMAS actors from codes that have an IDS interface and are written natively in Fortran or C++. This is a replacement for [FC2K](https://git.iter.org/projects/IMEX/repos/fc2k), and aim at providing a more flexible, extensible and maintainable platform.
 
 > **Note**: existing codes already working as FC2K IMAS actors will need to modification to be compatible with iWrap if they respect the folling rules
 >
@@ -98,12 +98,39 @@ Another difference with `FC2K` is the interface of the generatd Python actors, w
 For more information on `iWrap`, please refer to its [documentation](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/IWRAP-doc/index.html). While this is not yet version `1.0`, it already covers the same level of functionalities compared to FC2K Python actors, and you are encouraged to start using it for your actors as `FC2K` is not going to be actively developed anymore. 
 
 
+## [Waveform-Cooker 1.0.1](https://git.iter.org/projects/IMEX/repos/waveform-cooker/browse?at=refs%2Ftags%2F1.0.1) {#WCOOK1.0.1}
+
+The purpose of this new Python tool is to assist users to add dynamic data on top of the static quantities obtained from Machine Description IDSs read from `ITER_MD` database. The user can configure dynamic data for one or several time slices, and can configure different time resolutions for each dynamic variable. It contains a list of presets values for specific heating systems on ITER, directly pointing to data-entries within the `ITER_MD` database.
+
+
+
+## IDStools
+
+As this Python toolbox contains free contributions of many developers from the community, and try to tackle a wide variety of needs, it historically lacks uniform command line interfaces (CLI) and documentation. We plan this year to go towards a version `2.0` in which we will propose contribution guidelines, rules for CLI and a central page for listing and describing briefly all available tools and commands.
+
+
+### [1.12.0](https://git.iter.org/projects/IMAS/repos/idstools/browse?at=refs%2Ftags%2F1.12.0) {#IDSTOOLS1.12.0}
+
+Version released on April 6 2022. It improves and fix bugs in visualisation scripts for EC, fix a bug introduced in [1.11.0]{#IDSTOOLS1.11.0} in `ids_compo` and brings improved output from `md_summary` and `scenario_summary`. New tools have been added to manage ITER's database of disruption simulations:
+
+- `create_db_entry_disruption` to create the meta-data which will come together with the IDS data
+- `disruption_summary` to list and query simulations from the disruption simulation database
+
+
+### [1.11.0](https://git.iter.org/projects/IMAS/repos/idstools/browse?at=refs%2Ftags%2F1.11.0) {#IDSTOOLS1.11.0}
+
+Version released on February 11 2022. It fixes `scenplot` rendering issues with `matplotlib >= 3.x`, adds support for occurrences in `idscp`, extends `kinplot` to take edge data into account if available, extends ids_compo to take into account core and edge impurities and allows IDSDef module to get the cocos metadata added to the Data-Dictionary. Two new tools have been added:
+
+- `svplot` to visualise the spectrum from the `spectrometer_visible` IDS
+- `ids_resampling` to store IDSs at different a different timebase sampling rate
+
+
 
 # Ongoing developments
 
 ## Simulation Database Management 
 
-[SimDB](https://git.iter.org/projects/IMEX/repos/simdb) is a new Python-based tool for managing IMAS simulations. It is composed of a light command line client to handle local simulations of a given user, and a server to manage and distribute simulations from various data providers. Among other features, SimDB will allow to:
+[SimDB](https://git.iter.org/projects/IMEX/repos/simdb) is a Python-based tool for managing IMAS simulations, and is now available for testing. It is composed of a light command line client to handle local simulations of a given user, and a server to manage and distribute simulations from various data providers. Among other features, SimDB will allow to:
 
 - automatically extract meta-data from simulation results that are in IDS format (`summary` and `dataset_description`),
 - attribute a UUID to registered simulations such as they can be uniquely referred to,
@@ -129,6 +156,7 @@ Migration from CentOS7 to CentOS8 is now complete: only one logging (`hpc-login.
 
 > **Note**: environment module (Tmod) was upgraded from `4.1.4` to `4.5.2` to fix a bug when the terminal is too small. The new version slightly more verbose, and by default does not allow to unload modules if they are depencies of other modules loaded in your environment. This unloading can be enforced by using the `-f` option.
 
+
 ## Splitting of IMAS module per toolchain
 
 To slowly prepare users to not mix toolchains (while historically Access-Layer always had the capability to provide Fortran libraries for various compilers within the same install), IMAS module on SDCC is now installed in three flavours:
@@ -137,6 +165,10 @@ To slowly prepare users to not mix toolchains (while historically Access-Layer a
 - the `intel` toolchain with OpenMPI (e.g. `IMAS/3.35.0-4.10.0-intel-2020b`)
 - the legacy-compatible version, which is mostly `intel` toolchain based but also adds other Fortran compilers libraries for `GCC`, `NVHPC` and `NAGfor` (e.g. `IMAS/3.35.0-4.10.0-2020b`)
 
+
+## Updated documentation for newcomers
+
+The [Getting Started](https://confluence.iter.org/display/IMP/Getting+Started) page from [imas.iter.org](https://imas.iter.org) has been completely re-written, to help newcomers from their very first connection to SDCC to more advanced topics such as the generation of IMAS actors and the addition of waveforms to static machine description IDSs by using the simple [Waveform-Cooker](#WCOOK1.0.1) tool. 
 
 
 # Events and opportunities
