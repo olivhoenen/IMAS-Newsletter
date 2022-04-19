@@ -18,57 +18,57 @@ header-includes:
 
 # Introductory note
 
-As the last Integrated Modelling Expert Group meeting in January 2022 (IMEG) recommended that information on news and updates on IMAS shall be more widely distributed to the integrated modelling community within the ITER members, it was agreed that a quaterly IMAS newsletter will be sent to all members of the IMAS group. This is the first one of these newsletters, which comes in complement to information available in [Confluence pages](https://imas.iter.org) as well as announcements on [imasusers' Slack](https://imasusers.slack.com). Source for all Newsletters will be stored in the [imas-newsletter](https://git.iter.org/projects/IMEX/repos/imas-newsletter) repository so they can be accessed at any time and to ease contributions from the community. 
+As the last Integrated Modelling Expert Group meeting in January 2022 (IMEG) recommended that information on news and updates on IMAS shall be more widely distributed to the integrated modelling community among the ITER members, it was agreed that a quarterly IMAS newsletter will be sent to all members of the IMAS group. This is the first one of these newsletters, which comes in complement to information available in [Confluence pages](https://imas.iter.org) as well as announcements on [imasusers' Slack](https://imasusers.slack.com). Source for all Newsletters will be stored in the [imas-newsletter](https://git.iter.org/projects/IMEX/repos/imas-newsletter) repository, so they can be accessed at any time and to ease contributions from the community. 
 
 
 # Latest IMAS software releases
 
 ## Data-Dictionary
 
-Please refer to the [IDS discussion history](https://confluence.iter.org/display/IMP/IDS+discussion+history) table to obtain motivations and more information about these changes, with links to relevant JIRA trackers and Bitbucket pull-requests.
+Please refer to the [IDS discussion history](https://confluence.iter.org/display/IMP/IDS+discussion+history) table to obtain motivations and more information about these changes, with links to relevant JIRA trackers and Bitbucket pull requests.
 
 > **Note**: the definition of physics constants was removed from the Data-Dictionary repository since tag [3.35.0](#DD3.35.0), consequently, starting from this 3.35.0 version the Data-Dictionary **requires** Access-Layer version to be [4.10.0](#AL4.10.0) or above.
 
 
 ### [3.36.0](https://git.iter.org/projects/IMAS/repos/data-dictionary/browse?at=refs%2Ftags%2F3.36.0) {#DD3.36.0}
 
-This version was released on April 8 2022. It modifies the [`gas_injection`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.36.0/gas_injection.html) and [`spectrometer_x_rays`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.36.0/spectrometer_x_ray_crystal.html) IDSs. It also extends the `ggd` structure with a with a new geometry_2d node, for describing high order finite elements parameters. More information and example on how to use this new `ggd` node can be found in the updated [GGD guide](https://confluence.iter.org/download/attachments/178133297/GGDguide.pdf). It also adds `magnetic_axis` as a possible `ggd` grid subset, and introduce the notion of _standard deviation_ for error bar nodes in IDSs, which now reads (can be found at the top of each IDS documentation):
+This version was released on April 8 2022. It modifies the [`gas_injection`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.36.0/gas_injection.html) and [`spectrometer_x_rays`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.36.0/spectrometer_x_ray_crystal.html) IDSs. It also extends the `ggd` structure with a new geometry_2d node, for describing high order finite elements parameters. More information and example on how to use this new `ggd` node can be found in the updated [GGD guide](https://confluence.iter.org/download/attachments/178133297/GGDguide.pdf). On top, it adds `magnetic_axis` as a possible `ggd` grid subset and introduces the notion of _standard deviation_ for error bar nodes in IDSs, which now reads (can be found at the top of each IDS documentation):
 
 _By convention, only the upper error node should be filled in case of symmetrical error bars. The upper and lower errors are absolute and defined positive, and represent one standard deviation of the data. The effective values of the data (within one standard deviation) will be within the interval `[data-data_error_lower,data+data_error_upper]`. Thus whatever the sign of `data`, `data_error_lower` relates to the lower bound and `data_error_upper` to the upper bound of the error bar interval._
 
-Full description of all IDSs in this version can be found in the [html description](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.36.0/html_documentation.html) of the Data Dictionary.
+A full description of all IDSs in this version can be found in the [html description](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.36.0/html_documentation.html) of the Data Dictionary.
 
 
 ### [3.35.0](https://git.iter.org/projects/IMAS/repos/data-dictionary/browse?at=refs%2Ftags%2F3.35.0) {#DD3.35.0}
 
-This version was released on February 11 2022. It brings extensions to the following IDSs: [`distributions`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.35.0/distributions.html), [`pulse_schedule`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.35.0/pulse_schedule.html), [`pf_active`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.35.0/pf_active.html), [`pf_passive`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.35.0/pf_passive.html), [`spectrometer_x_crystal`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.35.0/spectrometer_x_ray_crystal.html), [`hard_x_rays`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.35.0/hard_x_rays.html), [`soft_x_rays`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.35.0/soft_x_rays.html) and [`camera_ir`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.35.0/camera_ir.html). In addition, it introduces a new [`camera_x_rays`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.35.0/camera_x_rays.html) IDS, and mark the [`summary`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.35.0/summary.html) IDS node `local/divertor_plate` obsolescent (replaced by `local/divertor_target`).
+This version was released on February 11 2022. It brings extensions to the following IDSs: [`distributions`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.35.0/distributions.html), [`pulse_schedule`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.35.0/pulse_schedule.html), [`pf_active`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.35.0/pf_active.html), [`pf_passive`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.35.0/pf_passive.html), [`spectrometer_x_crystal`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.35.0/spectrometer_x_ray_crystal.html), [`hard_x_rays`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.35.0/hard_x_rays.html), [`soft_x_rays`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.35.0/soft_x_rays.html) and [`camera_ir`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.35.0/camera_ir.html). In addition, it introduces a new [`camera_x_rays`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.35.0/camera_x_rays.html) IDS and marks the [`summary`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.35.0/summary.html) IDS node `local/divertor_plate` obsolescent (replaced by `local/divertor_target`).
 
-Other metadata fixes and improvement:
+Other metadata fixes and improvements:
 
 - remove a superfluous unit in summary gas injection rates
-- fix Non-Backward-compatible-Change (NBC) tag for `langmuir_probes` (allowing reading data from versions prior to name change in 3.30.0)
-- explicitly store COCOS convention followed by the Data-Dictionary (in `<cocos>` tag next to the `<version>` tag in `IDSDef.xml`)
-- remove physical constants definition
+- fix Non-Backward-compatible-Change (NBC) tag for `langmuir_probes` (allowing reading data from versions before a name change in 3.30.0)
+- explicitly store the COCOS convention followed by the Data-Dictionary (in `<cocos>` tag next to the `<version>` tag in `IDSDef.xml`)
+- remove the definition of the physical constants 
 
-Full description of all IDSs in this version can be found in the [html description](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.35.0/html_documentation.html) of the Data Dictionary.
+A full description of all IDSs in this version can be found in the [html description](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.35.0/html_documentation.html) of the Data Dictionary.
 
 
 ## Access-Layer
 
-A slightly updated version of the Access-Layer User Guide [v1.6](https://user.iter.org/?uid=YSQENW&action=get_document). In addition, all notes for latest Access-Layer releases, with links to relevant JIRA trackers being addressed can be found in [here](https://confluence.iter.org/display/IMP/Access+Layer).
+A slightly updated version of the Access-Layer User Guide [v1.6](https://user.iter.org/?uid=YSQENW&action=get_document). In addition, all notes for the latest Access-Layer releases, with links to relevant JIRA trackers being addressed can be found [here](https://confluence.iter.org/display/IMP/Access+Layer).
 
-> **Note**: this release does not build `imas-constants` modules anymore. If your code is using it, consider replacing this deprecated library by the simpler and self contained [Fundamental-Constants](#fundcst).
+> **Note**: this release does not build `imas-constants` modules anymore. If your code is using it, consider replacing this deprecated library with the simpler and self-contained [Fundamental-Constants](#fundcst).
 
 
 ### [4.10.1](https://git.iter.org/projects/IMAS/repos/access-layer/browse?at=refs%2Ftags%2F4.10.1) {#AL4.10.1}
 
-This version was released on April 12 2022 as a patch of [4.10.0](#AL4.10.0). It fixes a but in HDF5 backend handling of array of structures as well as a missing context operation in the low-level. It also removes the console warning when adding a slice into an empty IDS in the data-entry, and improves compatibility with MDS+ >= 7.128.1.
+This version was released on April 12 2022, as a patch of [4.10.0](#AL4.10.0). It fixes a bug in the HDF5 backend's handling of the array of structures as well as a missing context operation in the low-level. It also removes the console warning when adding a slice into an empty IDS in the data entry, and improves compatibility with MDS+ >= 7.128.1.
 
 ### [4.10.0](https://git.iter.org/projects/IMAS/repos/access-layer/browse?at=refs%2Ftags%2F4.10.0) {#AL4.10.0}
 
-This version was released on February 11 2022. All language interfaces now raise a warning when asked to store data in obsolescent fields of the IDSs. MDS+ backend introduces tensorization of arrays of structure (to benefit from this performance improvement you need to write the data with this version of AL) and fixes a performance regression introduced in 4.9.0 (full get with many slices). It also fixes some issues with linear interpolation of slices, and memory leaks in the C++ interface usage of Blitz++. Last, the `Context` classes were slightly modified (impacts only developers calling directly the low-level API).
+This version was released on February 11 2022. All language interfaces now raise a warning when asked to store data in obsolescent fields of the IDSs. MDS+ backend introduces tensorization of arrays of structure (to benefit from this performance improvement you need to write the data with this version of AL) and fixes a performance regression introduced in 4.9.0 (full get with many slices). It also fixes some issues with linear interpolation of slices and memory leaks in the C++ interface usage of Blitz++. Last, the `Context` classes were slightly modified (impacts only developers calling directly the low-level API).
 
-> **Note**: due to introduced tensorization of dynamic arrays of structures, MDS+ backend bumps its minor compatibility version number (from `1.0` to `1.1`). This means that **it can read data written from files written with previous versions, but writting back to these old files with this newer version is not allowed**. If you need to extend old files with new data points, consider migrating the files to newer format first, for instance by using `idscp` command.
+> **Note**: due to the introduced tensorization of dynamic arrays of structures, the MDS+ backend bumps its minor compatibility version number (from `1.0` to `1.1`). This means that **it can read data written from files written with previous versions, but writing back to these old files with this newer version is not allowed**. If you need to extend old files with new data points, consider migrating the files to the newer format first, for instance by using the `idscp` command.
 
 
 ## [Fundamental-Constants 0.1.0](https://git.iter.org/projects/IMAS/repos/fundamental-constants/browse/README.md) {#fundcst}
@@ -77,41 +77,41 @@ Fundamental-Constants is a new lightweight and header-only library to bring phys
 
 - it is Data-Dictionary and the Access-Layer agnostic
 - being header only (C/C++ and Fortran) it is low maintenance
-- code developers using this library have full control of the version of CODATA they are using, keeping provenance explicitely in the source code itself
+- code developers using this library have full control of the version of CODATA they are using, keeping provenance explicitly in the source code itself
 
-While it can be used alongside any other versions of Data-Dictionary and Access-Layer, it becomes a mandatory dependency of some IMAS libraries such as AMNS and LIBBDS if used alognside `Data-Dictionary >= 3.35.0` or `Access-Layer >= 4.10.0`. These libraries have already been patched accordingly.
+While it can be used alongside any other versions of Data-Dictionary and Access-Layer, it becomes a mandatory dependency of some IMAS libraries such as AMNS and LIBBDS if used with `Data-Dictionary >= 3.35.0` or `Access-Layer >= 4.10.0`. These libraries have already been patched accordingly.
 
 
 ## [iWrap 0.4.1](https://git.iter.org/projects/IMEX/repos/iwrap/browse?at=refs%2Ftags%2F0.4.1) {#iWrap0.4.1}
 
-The `iWrap` software is a new tool to prepare standardized IMAS actors from codes that have an IDS interface and are written natively in Fortran or C++. This is a replacement for [FC2K](https://git.iter.org/projects/IMEX/repos/fc2k), and aim at providing a more flexible, extensible and maintainable platform.
+The `iWrap` software is a new tool to prepare standardized IMAS actors from codes that have an IDS interface and are written natively in Fortran or C++. This is a replacement for [FC2K](https://git.iter.org/projects/IMEX/repos/fc2k) and aims at providing a more flexible, extendable and maintainable platform.
 
-> **Note**: existing codes already working as FC2K IMAS actors will need to modification to be compatible with iWrap if they respect the folling rules
+> **Note**: existing codes already working as FC2K IMAS actors will need to modification to be compatible with iWrap if they respect the following rules
 >
 > - only IDS data are allowed as input / output,
 > - returned error code / message is mandatory,
 > - Fortran subroutines shall be declared in modules.
 
 The description of the code and actor is done in a more human-readable and standardized YAML format for `iWrap`, which allows to write it directly without going through the GUI. In this `0.4.1` version, `iWrap` can generate Python actors which are expecting IDS data as traditional static structures, but work is ongoing to allow dynamic containers through [HDC](https://repo.tok.ipp.cas.cz/compass-tokamak/HDC).
-Another difference with `FC2K` is the interface of the generatd Python actors, which implies that existing workflows will need to be adapted. This work has been done successfully for the H&CD Python workflow, and others are currently underway.
+Another difference with `FC2K` is the interface of the generated Python actors, which implies that existing workflows will need to be adapted. This work has been done successfully for the H&CD Python workflow, and others are currently underway.
 
 For more information on `iWrap`, please refer to its [documentation](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/IWRAP-doc/index.html). While this is not yet version `1.0`, it already covers the same level of functionalities compared to FC2K Python actors, and you are encouraged to start using it for your actors as `FC2K` is not going to be actively developed anymore. 
 
 
 ## [Waveform-Cooker 1.0.1](https://git.iter.org/projects/IMEX/repos/waveform-cooker/browse?at=refs%2Ftags%2F1.0.1) {#WCOOK1.0.1}
 
-The purpose of this new Python tool is to assist users to add dynamic data on top of the static quantities obtained from Machine Description IDSs read from `ITER_MD` database. The user can configure dynamic data for one or several time slices, and can configure different time resolutions for each dynamic variable. It contains a list of presets values for specific heating systems on ITER, directly pointing to data-entries within the `ITER_MD` database.
+The purpose of this new Python tool is to assist users to add dynamic data on top of the static quantities obtained from Machine Description IDSs read from the `ITER_MD` database. The user can configure dynamic data for one or several time slices and can configure different time resolutions for each dynamic variable. It contains a list of preset values for specific heating systems on ITER, directly pointing to data entries within the `ITER_MD` database.
 
 
 
 ## IDStools
 
-As this Python toolbox contains free contributions of many developers from the community, and try to tackle a wide variety of needs, it historically lacks uniform command line interfaces (CLI) and documentation. We plan this year to go towards a version `2.0` in which we will propose contribution guidelines, rules for CLI and a central page for listing and describing briefly all available tools and commands.
+As this Python toolbox contains free contributions of many developers from the community and tries to tackle a wide variety of needs, it historically lacks uniform command-line interfaces (CLI) and documentation. We plan this year to go towards a version `2.0` in which we will propose contribution guidelines, rules for CLI and a central page for listing and describing briefly all available tools and commands.
 
 
 ### [1.12.0](https://git.iter.org/projects/IMAS/repos/idstools/browse?at=refs%2Ftags%2F1.12.0) {#IDSTOOLS1.12.0}
 
-Version released on April 6 2022. It improves and fix bugs in visualisation scripts for EC, fix a bug introduced in [1.11.0]{#IDSTOOLS1.11.0} in `ids_compo` and brings improved output from `md_summary` and `scenario_summary`. New tools have been added to manage ITER's database of disruption simulations:
+This version was released on April 6 2022. It improves and fixes bugs in visualisation scripts for EC, fixes a bug introduced in [1.11.0]{#IDSTOOLS1.11.0} in `ids_compo` and brings improved output from `md_summary` and `scenario_summary`. New tools have been added to manage ITER's database of disruption simulations:
 
 - `create_db_entry_disruption` to create the meta-data which will come together with the IDS data
 - `disruption_summary` to list and query simulations from the disruption simulation database
@@ -119,7 +119,7 @@ Version released on April 6 2022. It improves and fix bugs in visualisation scri
 
 ### [1.11.0](https://git.iter.org/projects/IMAS/repos/idstools/browse?at=refs%2Ftags%2F1.11.0) {#IDSTOOLS1.11.0}
 
-Version released on February 11 2022. It fixes `scenplot` rendering issues with `matplotlib >= 3.x`, adds support for occurrences in `idscp`, extends `kinplot` to take edge data into account if available, extends ids_compo to take into account core and edge impurities and allows IDSDef module to get the cocos metadata added to the Data-Dictionary. Two new tools have been added:
+This version was released on February 11 2022. It fixes `scenplot` rendering issues with `matplotlib >= 3.x`, adds support for occurrences in `idscp`, extends `kinplot` to take edge data into account if available, extends ids_compo to take into account core and edge impurities and allows IDSDef module to get the cocos metadata added to the Data-Dictionary. Two new tools have been added:
 
 - `svplot` to visualise the spectrum from the `spectrometer_visible` IDS
 - `ids_resampling` to store IDSs at different a different timebase sampling rate
@@ -130,20 +130,20 @@ Version released on February 11 2022. It fixes `scenplot` rendering issues with 
 
 ## Simulation Database Management 
 
-[SimDB](https://git.iter.org/projects/IMEX/repos/simdb) is a Python-based tool for managing IMAS simulations, and is now available for testing. It is composed of a light command line client to handle local simulations of a given user, and a server to manage and distribute simulations from various data providers. Among other features, SimDB will allow to:
+[SimDB](https://git.iter.org/projects/IMEX/repos/simdb) is a Python-based tool for managing IMAS simulations and is now available for testing. It is composed of a light command-line client to handle local simulations of a given user, and a server to manage and distribute simulations from various data providers. Among other features, SimDB will allow to:
 
 - automatically extract meta-data from simulation results that are in IDS format (`summary` and `dataset_description`),
 - attribute a UUID to registered simulations such as they can be uniquely referred to,
 - apply a range of validation rules (per server),
-- manage status of simulations,
+- manage the status of simulations,
 - perform queries to identify simulations corresponding to given criteria
 
-Queries to SimDB servers will also be possible through a user-friendly web-based [Dashboard](https://git.iter.org/projects/IMEX/repos/simdb-dashboard). All information on SimDB `0.6.0` and its Dashboard `0.1.0`, including user documentation and tutorial material for be found in [confluence](https://confluence.iter.org/pages/viewpage.action?pageId=355250107). A test version of the client, server and dashboard have been installed on SDCC so you can start to familiarize with it. The plan is that it will come in production when Access-Layer version `5` will be released, introducing the necessary URI-based API to locate data-entries. By the end of the year, SimDB will become the main tool to handle ITER public scenario data. 
+Queries to SimDB servers will also be possible through a user-friendly web-based [Dashboard](https://git.iter.org/projects/IMEX/repos/simdb-dashboard). All information on SimDB `0.6.0` and its Dashboard `0.1.0`, including user documentation and tutorial material can be found in [confluence](https://confluence.iter.org/pages/viewpage.action?pageId=355250107). Test versions of the client, server and dashboard have been installed on SDCC so you can start to familiarize yourself with it. The plan is that it will come into production when Access-Layer version `5` will be released, introducing the necessary URI-based API to locate data entries. By the end of the year, SimDB will become the main tool to handle ITER public scenario data. 
 
 
 ## Modelling and inference with Minerva 
 
-The Minerva scientific modelling and inference system from Seed eScience Research Ltd is a platform for building large scale scientific models and performing corresponding inference using those models. After the installation of the platform on SDCC (`module load Minerva`) and while IO personal is being trained on the tool, work is ongoing to develop models for several diagnostics of ITER. This joint effort between Seed eSience Research and both Science and Diagnostics divisions at ITER Organization allowed to refine several diagnostic IDSs. General documentation on the Minerva is accessible at [https://minerva-doc.iter.org](https://minerva-doc.iter.org) and more information on specific ITER diagnostic models will be coming soon.
+The Minerva scientific modelling and inference system from Seed eScience Research Ltd is a platform for building large scale scientific models and performing corresponding inference using those models. After the installation of the platform on SDCC (`module load Minerva`) and while IO personnel is being trained on the tool, work is ongoing to develop models for several diagnostics of ITER. This joint effort between Seed eSience Research and both Science and Diagnostics divisions at ITER Organization allowed the refining of several diagnostic IDSs. General documentation on the Minerva is accessible at [https://minerva-doc.iter.org](https://minerva-doc.iter.org) and more information on specific ITER diagnostic models will be coming soon.
 
 
 
@@ -152,14 +152,14 @@ The Minerva scientific modelling and inference system from Seed eScience Researc
 
 ## Completed migration to CentOS8
 
-Migration from CentOS7 to CentOS8 is now complete: only one logging (`hpc-login.iter.org`) and 3 batch nodes (partition `gen9_ib`) remain on the previous version of the system and with software compiled with 2018a toolchain. All other nodes are now under CentOS8 (partitions `gen9_ib_centos8` and `gen10_ib`) and have software installed using the 2020b toolchain. Linux Bamboo agent for Continuous Integration are also using the same CentOS8 and 2020b toolchain. 
+Migration from CentOS7 to CentOS8 is now complete: only one logging (`hpc-login.iter.org`) and 3 batch nodes (partition `gen9_ib`) remain on the previous version of the system and with software compiled with 2018a toolchain. All other nodes are now under CentOS8 (partitions `gen9_ib_centos8` and `gen10_ib`) and have software installed using the 2020b toolchain. Linux Bamboo agents for Continuous Integration are also using the same CentOS8 and 2020b toolchain. 
 
-> **Note**: environment module (Tmod) was upgraded from `4.1.4` to `4.5.2` to fix a bug when the terminal is too small. The new version slightly more verbose, and by default does not allow to unload modules if they are depencies of other modules loaded in your environment. This unloading can be enforced by using the `-f` option.
+> **Note**: environment module (Tmod) was upgraded from `4.1.4` to `4.5.2` to fix a bug when the terminal is too small. The new version is slightly more verbose, and by default does not allow to unload modules if they have dependencies on other modules loaded in your environment. This unloading can be enforced by using the `-f` option.
 
 
 ## Splitting of IMAS module per toolchain
 
-To slowly prepare users to not mix toolchains (while historically Access-Layer always had the capability to provide Fortran libraries for various compilers within the same install), IMAS module on SDCC is now installed in three flavours:
+To slowly prepare users to not mix toolchains (while historically Access-Layer can provide Fortran libraries for various compilers within the same install), the IMAS module on SDCC is now installed in three flavours:
 
 - the `foss` toolchain with IntelMPI (e.g. `IMAS/3.35.0-4.10.0-foss-2020b`)
 - the `intel` toolchain with OpenMPI (e.g. `IMAS/3.35.0-4.10.0-intel-2020b`)
@@ -168,16 +168,16 @@ To slowly prepare users to not mix toolchains (while historically Access-Layer a
 
 ## Updated documentation for newcomers
 
-The [Getting Started](https://confluence.iter.org/display/IMP/Getting+Started) page from [imas.iter.org](https://imas.iter.org) has been completely re-written, to help newcomers from their very first connection to SDCC to more advanced topics such as the generation of IMAS actors and the addition of waveforms to static machine description IDSs by using the simple [Waveform-Cooker](#WCOOK1.0.1) tool. 
+The [Getting Started](https://confluence.iter.org/display/IMP/Getting+Started) page from [imas.iter.org](https://imas.iter.org) has been completely re-written, to help newcomers from their first connection to SDCC to more advanced topics such as the generation of IMAS actors and the addition of waveforms to static machine description IDSs by using the simple [Waveform-Cooker](#WCOOK1.0.1) tool. 
 
 
 # Events and opportunities
 
-## Coming at ITER Organization to work on IMAS
+## Coming to ITER Organization to work on IMAS
 
 While recent calls for an IMAS [IPA](https://www.iter.org/jobs/IPA) and campaign for [Monaco Postdoctoral fellowships](https://www.iter.org/education/international/postdoctoral) are now over, a few days remain for the advertised [staff position](https://career5.successfactors.eu/career?career_ns=job_listing&company=ITER&navBarLevel=JOB_SEARCH&rcm_site_locale=en_GB&career_job_req_id=5840) to work on the High Fidelity Plasma Simulator.
 
-In addition, a [new ITER postdoctoral  program](https://www.iter.org/education/international/otherpostdoctoral) was agreed and fellowships will be posted online in the coming weeks, which will increase the opportunities for young researchers to participate directly on the ITER project.
+In addition, a [new ITER postdoctoral program](https://www.iter.org/education/international/otherpostdoctoral) was agreed and fellowships will be posted online in the coming weeks, which will increase the opportunities for young researchers to participate directly in the ITER project.
 
 And now that most COVID-related restrictions are lifted, researchers planning relevant activities in IMAS and willing to spend some time at ITER are invited to consider the Visiting Researcher scheme (VR). This agreement allows an employee from an entity of a Domestic Agency to be sent by her/his employer to undertake specific research activities directly at ITER Organization. 
 
@@ -187,6 +187,6 @@ And now that most COVID-related restrictions are lifted, researchers planning re
 
 - Without an ITER account: you can exchange with the user community on Slack [imasusers](https://imasusers.slack.com) (request access [here](https://join.slack.com/t/imasusers/shared_invite/zt-oqqbwz9v-R6vthSQuZFld75fwF45BCg))
 - With an [ITER account](https://www.iter.org/accountcreation): you can follow and raise issues on JIRA: [https://jira.iter.org/projects/IMAS](https://jira.iter.org/projects/IMAS), and read documentation, tutorials and news on Confluence [https://imas.iter.org](https://imas.iter.org). You can also have access to Bitbucket's GIT repository
-- Participating to the newsletters: if you want to share with the community work and results you have been working on in IMAS, or if you have general comments on this newsletter content and format, do not hesitate to contact us at [imas@iter.org](mailto:imas@iter.org). 
+- Participating in the newsletters: if you want to share with the community work and results you have been working on in IMAS, or if you have general comments on this newsletter content and format, do not hesitate to contact us at [imas@iter.org](mailto:imas@iter.org). 
 
-In the next newsletter (June or July), we will present early work on a new type of IMAS actors that can retain the code's internal state during the simulation.
+In the next newsletter (June or July), we will present early work on a new type of IMAS actor that can retain the code's internal state during the simulation.
