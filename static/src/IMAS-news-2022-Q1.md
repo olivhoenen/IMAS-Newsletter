@@ -175,9 +175,9 @@ The [Getting Started](https://confluence.iter.org/display/IMP/Getting+Started) p
 
 ## Coming to ITER Organization to work on IMAS
 
-While recent calls for an IMAS [IPA](https://www.iter.org/jobs/IPA) and campaign for [Monaco Postdoctoral fellowships](https://www.iter.org/education/international/postdoctoral) are now over, a few days remain for the advertised [staff position](https://career5.successfactors.eu/career?career_ns=job_listing&company=ITER&navBarLevel=JOB_SEARCH&rcm_site_locale=en_GB&career_job_req_id=5840) to work on the High Fidelity Plasma Simulator.
+A new IO staff position has been posted for a scientist to coordinate and lead the development of robust high-performance data interpretation workflows that will compose ITER's experimental data processing pipelines. All details for this job offer can be found [here](https://career5.successfactors.eu/career?career_ns=job_listing&company=ITER&navBarLevel=JOB_SEARCH&rcm_site_locale=en_GB&career_job_req_id=6162).
 
-In addition, a [new ITER postdoctoral program](https://www.iter.org/education/international/otherpostdoctoral) was agreed and fellowships will be posted online in the coming weeks, which will increase the opportunities for young researchers to participate directly in the ITER project.
+In addition, a [new ITER postdoctoral program](https://www.iter.org/education/international/otherpostdoctoral) was agreed upon and will increase the opportunities for young researchers to participate directly in the ITER project. Fellowships will be posted online in April directly at [iter.org/jobs](https://www.iter.org/jobs).
 
 And now that most COVID-related restrictions are lifted, researchers planning relevant activities in IMAS and willing to spend some time at ITER are invited to consider the Visiting Researcher scheme (VR). This agreement allows an employee from an entity of a Domestic Agency to be sent by her/his employer to undertake specific research activities directly at ITER Organization. 
 
@@ -189,4 +189,4 @@ And now that most COVID-related restrictions are lifted, researchers planning re
 - With an [ITER account](https://www.iter.org/accountcreation): you can follow and raise issues on JIRA: [https://jira.iter.org/projects/IMAS](https://jira.iter.org/projects/IMAS), and read documentation, tutorials and news on Confluence [https://imas.iter.org](https://imas.iter.org). You can also have access to Bitbucket's GIT repository
 - Participating in the newsletters: if you want to share with the community work and results you have been working on in IMAS, or if you have general comments on this newsletter content and format, do not hesitate to contact us at [imas@iter.org](mailto:imas@iter.org). 
 
-In the next newsletter (June or July), we will present early work on a new type of IMAS actor that can retain the code's internal state during the simulation.
+In the next newsletter (this summer), we will present early work on a new type of IMAS actor that can retain the code's internal state during the simulation.
