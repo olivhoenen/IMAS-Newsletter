@@ -154,7 +154,7 @@ The [Minerva](https://minerva-doc.iter.org) scientific modelling and inference s
 
 Migration from CentOS7 to CentOS8 is now complete: only one login node (`hpc-login.iter.org`) and 3 batch nodes (partition `gen9_ib`) remain on the previous version of the operating system and with software compiled with 2018a toolchain. All other nodes are running CentOS8 (partitions `gen9_ib_centos8` and `gen10_ib`) and have software installed using the 2020b toolchain. Linux Bamboo agents for Continuous Integration are also using the same CentOS8 and 2020b toolchains. 
 
-> **Note**: [Environment module](https://modules.readthedocs.io) have been upgraded from `4.1.4` to `4.5.2` to fix a bug when the terminal window is too narrow. The new version is slightly more verbose, and by default does not allow to unload modules if they have dependencies on other modules loaded in your environment. This unloading can be enforced by using the `-f` option.
+> **Note**: [Environment modules](https://modules.readthedocs.io) have been upgraded from `4.1.4` to `4.5.2` to fix a bug when the terminal window is too narrow. The new version is slightly more verbose, and by default does not allow to unload modules if they have dependencies on other modules loaded in your environment. This unloading can be enforced by using the `-f` option.
 
 
 ## Splitting of IMAS module per toolchain
