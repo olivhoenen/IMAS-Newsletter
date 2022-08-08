@@ -83,21 +83,29 @@ As this Python toolbox contains free contributions of many developers from the c
 
 ### [1.13.0](https://git.iter.org/projects/IMAS/repos/idstools/browse?at=refs%2Ftags%2F1.13.0) {#IDSTOOLS1.13.0}
 
-This version was released on August 4 2022.
-(...)
+This version was released on August 5 2022. It contains minor fixes and improvements to `scenario_summary` (including the capability to list date associated with last data-entry change) and to various plotting scripts such as `ecray`, `hcd_waves_plot.py`, `hcd_distributions_plot.py`, `ec_plot.py`, `nb_plot.py` and `kinplot`.
+It introduces a few new modules to facilitate the re-use of functionalities from existing command-line tools in various other contexts:
 
-<!--
-June 2022 IMAS Database Tools Update
-During the month of June 2022, the internship of @VIDAL MARC EXT produced three convenient database tools and a published report which offers recommendations on the best backends to employ when operating with IDSs. The first tool, ids_extractor.py, offers as a command-line tool and python function the ability to extract and display/store in .csv format all values of any IDS across an entire database. The development of the tool also advanced the construction of four other python functions: mdsListPulseRun and hdfListPulseRun (which return a list of tuples containing all pulses and runs within a database, in MDSPLUS or HDF5 respectively), getDBPath (which returns a pathlib.Path to a database), and get_status (which returns the status of a yaml file). The second tool, db_migrator.py, allows to migrate entire databases to any user-desired location, performing backend conversions, verifying whether the migrated IDS data values are equivalent to those in the source database, and verifying whether the data is validated. The third tool, backend_evaluator.py, evaluates the performance of backends (currently, MDSPLUS and HDF5) when performing data-related operations (primarily, IDS “get”). The report can be found under (IDM link), and the evaluation’s results conclude that it is predominantly more efficient to use HDF5 when “getting” IDSs.
--->
+- `idsdiff` (`from idstools import idsdiff`) allows to compare equality of two IDSs (with a when NaNs are present)
+- `idschck` (`from database_tools import idschk`) allows to validate IDS data, given a validation schemas (in Yaml) and now also with respect to array's coordinates consistency
+- `idslist` (`from idstools import idslist`) provides functions to list all IDS types and all IDSs with data in a given data-entry
+- `idsperf` (as a command-line tool and module `from idstools import idsperf`) provides functions to measure the performance of various access patterns for the given IDS data
 
+Using some of these new tools and functionalities, a young intern, Marc Vidal, spent 1 month at ITER developing various tools to work accross all data-entries of a given database:
+
+- the `db_helpers` module (`from database_tools import db_helpers`) provides functions to list all data-entries (as list of pairs `(shot,run)` in a given database in MDSplus and in HDF5)
+- the `db_converter.py` script can convert entire databases to a different format (e.g. to convert MDSplus databases into HDF5) and optionally apply validation checks in the process (still experimental)
+- the `db_backend_benchmark.py` script is comparing performance of MDSplus and HDF5 backends for reading IDSs present in both formats
+- the `db_extractor.py` allows to read a specific IDS value in all data-entries in which this IDS is allocated
+
+More information on these tools and early backend comparison results can be found in this internship [report](...).
 
 
 # Ongoing developments
 
 ## Persistent Actor Framework 
 
-A European consortium led by DIFFER is working to deliver a new framework to support the execution of IMAS actors that are running independently of each others during the entire coupled simulation. Compared to current IMAS workflows, these actors will be able to retain their internal state, to checkpoint/restart in a coherent state and will exchange IDS data with the peers they are coupled with directly via network communications. This framework is based on [MUSCLE3](https://github.com/multiscale/muscle3), which has a flexible API (available in Python, C++ and Fortran) that allows for more complex constructs than the traditional `receive observation - compute step - send observation` execution loop. A first release for testing is expected in Q4 2022, then two types of typical application will be demonstrated: co-simulation between the Plasma Control System Simulation Platform (PCSSP) simulink models and IMAS Python actors, and the separation of MPI actor from existing Python workflow to avoid restarts at each iteration.
+A European consortium led by DIFFER is working with IO to deliver a new framework to support the execution of IMAS actors that are running independently of each others during the entire coupled simulation. Compared to current IMAS workflows, these actors will be able to retain their internal state, to checkpoint/restart in a coherent state and will exchange IDS data with the peers they are coupled with directly via network communications. This framework is based on [MUSCLE3](https://github.com/multiscale/muscle3), which has a flexible API (available in Python, C++ and Fortran) that allows for more complex constructs than the traditional `receive observation - compute step - send observation` execution loop. A first release for testing is expected in Q4 2022, then two types of typical application will be demonstrated: co-simulation between the Plasma Control System Simulation Platform (PCSSP) simulink models and IMAS Python actors, and the separation of MPI actor from existing Python workflow to avoid restarts at each iteration.
 
 
 ## Access-Layer version 5 {#AL5}
