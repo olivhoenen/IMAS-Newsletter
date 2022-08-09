@@ -11,4 +11,4 @@ static/%.pdf: static/src/%.md
 
 clean:
 	@rm -f static/src/*~ img/src/*~
-	@rm -f static/*.pdf img/*.png
+	@rm -f static/*.pdf 

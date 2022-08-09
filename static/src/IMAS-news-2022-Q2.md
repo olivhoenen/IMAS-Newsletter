@@ -19,7 +19,7 @@ header-includes:
 # Introductory note
 
 Summer is there and some are on a well deserved vacation while others may use this time off teaching duties to focus on research and code. In all cases we hope you will enjoy this second IMAS newsletter, which comes in complement to information available in the [Confluence pages](https://imas.iter.org) as well as announcements on the [imasusers' Slack](https://imasusers.slack.com).
-As the start of the IMAS Support Framework Contract was delayed due to lengthy discussions on its terms and conditions, it has been particularly challenging to keep up with the self-imposed objective of a quaterly newsletter. We apologize for falling behind schedule and encourage you as IMAS users and developers to help by sending your contributions: user's stories, published results, news and milestones on ongoing developments in IMAS, etc... Contact us at [imas-support@iter.org](mailto:imas-support@iter.org) or directly access the source of the newsletter in the [imas-newsletter](https://git.iter.org/projects/IMEX/repos/imas-newsletter) Git repository, make a branch, push your edits and create a pull-request to `develop` when ready.
+As the start of the IMAS Support Framework Contract was delayed due to lengthy discussions on its terms and conditions, it has been particularly challenging to keep up with the self-imposed objective of a quaterly newsletter. We apologize for falling behind schedule and encourage you as IMAS users and developers to help by sending your contributions: user's stories, published results, news and milestones on ongoing developments in IMAS, etc... Contact us at [imas-support@iter.org](mailto:imas-support@iter.org) or directly clone the [imas-newsletter](https://git.iter.org/projects/IMEX/repos/imas-newsletter) Git repository, make a branch, push your edits and create a pull-request to `develop` when ready.
 
 
 # Latest IMAS software releases
@@ -42,13 +42,12 @@ A full description of all IDSs in this version can be found in the [html descrip
 
 ### New review procedures
 
-A new document describing the procedure to follow when reviewing modifications to the Data Dictionary is being prepared. These new procedure will ensure a better representation of experts within the ITER Members, as generally commanded by IMEG and towards making the IMAS DD a data standard in the fusion community.
-[link](https://user.iter.org/default.aspx?uid=7TD5Z3)
+A new document describing the procedure to follow when reviewing modifications to the Data Dictionary is being prepared. These new procedure will ensure a better representation of experts within the ITER Members, as generally commanded by IMEG and towards making the IMAS DD a data standard in the fusion community. This procedure [ITER_D_7TD5Z3](https://user.iter.org/default.aspx?uid=7TD5Z3) can be consulted in IDM next to other reference documents for the IMAS Data Model. 
 
 
 ## Access-Layer
 
-An updated version of the Access-Layer User Guide [v1.9](https://user.iter.org/?uid=YSQENW&version=v1.9&action=get_document) is now available. In addition, all notes for the latest Access-Layer releases, with links to relevant JIRA trackers being addressed can be found [here](https://confluence.iter.org/display/IMP/Access+Layer).
+An updated version of the Access-Layer User Guide [v1.9](https://user.iter.org/?uid=YSQENW&version=v1.9&action=get_document) is now available and covers updates up to 4.11.0. In addition, release notes with links to relevant JIRA trackers being addressed can be found [here](https://confluence.iter.org/display/IMP/Access+Layer).
 
 ### [4.11.0](https://git.iter.org/projects/IMAS/repos/access-layer/browse?at=refs%2Ftags%2F4.11.0) {#AL4.11.0}
 
@@ -59,9 +58,9 @@ This version was released on August 3 2022. It introduces a new set of functions
 - implements the missing linear interpolation of arrays of structure slicing in the memory backend,
 - corrects the value of `EMPTY_INT`, memory leaks in read operations, a bug in tensorization of edge grids and the behavior of previous sample slicing in the HDF5 backend.
 
-Finally it adds new environment variables to control the read and write cache sizes to allow further performance tweaking when using the HDF5 backend. Details on these variables can be found in section ??? of the [User Guide](https://user.iter.org/?uid=YSQENW&version=v1.9&action=get_document).
+Finally it adds new environment variables to control the read and write cache sizes to allow further performance tweaking when using the HDF5 backend. Details on these variables can be found in section 5.17 of the [User Guide](https://user.iter.org/?uid=YSQENW&version=v1.9&action=get_document).
 
-> **Note**: `4.11.x` is expected to be the last version 4 feature release, only small bug fixes will be published then, so we can make a push for releasing version 5 (more on that in ...). 
+> **Note**: `4.11.x` is expected to be the last version 4 feature release, only small bug fixes will be published then, so we can make a push for releasing version 5 (more information on AL5 [here](#AL5)). 
 
 
 ### [4.10.2](https://git.iter.org/projects/IMAS/repos/access-layer/browse?at=refs%2Ftags%2F4.10.2) {#AL4.10.2}
@@ -114,7 +113,7 @@ Now that we have announced a feature freeze for Access-Layer 4 (see [#AL4.11.0])
 first release of Access-Layer 5 (see [develop5](https://git.iter.org/projects/IMAS/repos/access-layer/browse?at=refs%2Fheads%2Fdevelop5) branch and related pull-requests).
 The following major changes are expected to be part in the future `5.0.0` targeted by the end of the year:
 
-- a simpler and more flexible API to open data sources through a URI (legacy API with `shot/run/user/database/version` will be kept for sake of compatibility),
+- a simpler and more flexible API to open data sources through a URI (the legacy API with `shot/run` and `user/database/version` will be kept for keeping some level of backward compatibility),
 - a renaming of library and pkg-config files to streamline the makefiles, especially in Fortran (no vendor specific names but a single `al-fortran` --> will require minor adaptation of code's makefile),
 - a new layout to store MDSplus files with a single data-entry per folder (as for HDF5) which will allow to remove historical limitations in shot and run numbers (when legacy pulse identifiers are being used).
 
@@ -140,15 +139,10 @@ This is now all done through IT's [Service Desk](https://jira.iter.org/servicede
 
 ## HDF5 European User Group meeting
 
-Co-hosted by ITER's Control Division and the HDFgroup, HDF5 European users and developers have gathered at IO from May 31 to June 2.
-As HDF5 is one of the available storage backend in IMAS and the primary data storage solution for CODAC we were particularly interested in
-hearing about experience from other communities as well as learning about new tools, ongoing developments and future plans.
-More information and all talks are available at [www.hdfgroup.org/hug/europeanhug22/](https://www.hdfgroup.org/hug/europeanhug22/).
+Co-hosted by ITER's Control Division and the HDFgroup, HDF5 European users and developers have gathered at IO from May 31 to June 2. As HDF5 is one of the available storage backend in IMAS and the primary data storage solution for CODAC, we were particularly interested in hearing about experiences from other communities as well as learning about new tools, ongoing developments and future plans. More information and all talks are available at [www.hdfgroup.org/hug/europeanhug22/](https://www.hdfgroup.org/hug/europeanhug22/).
 
-We were particularly interested in by [H5web](https://h5web.panosc.eu/), a slick solution to browse and plot HDF5 data.
-We made early tests with our IDS data and while it certainly lacks at the moment the understanding of the Data-Dictionary metadata it already
-allows to quickly browse and visually explore our IMAS datasets stored in HDF5, as shown in the image below. 
-(...)
+We were particularly interested in by [H5web](https://h5web.panosc.eu/), a slick solution to browse and plot HDF5 data. We made early tests with our IDS data and while it currently lacks the understanding of the Data-Dictionary metadata, the h5web Jupyter-Lab extension already allows for quick browsing and visualizing (plots in 1D and 2D, including slicing for data in greater dimensions) of IMAS datasets stored in HDF5, as shown in the image below. 
+![jupyterlab_h5web_extension](./img/jupyterlab_h5web_equil.png)
 
 
 ## Opportunities to work at the ITER Organization on IMAS
