@@ -33,7 +33,7 @@ Please refer to the [IDS discussion history](https://confluence.iter.org/display
 
 ### [3.37.0](https://git.iter.org/projects/IMAS/repos/data-dictionary/browse?at=refs%2Ftags%2F3.37.0) {#DD3.37.0}
 
-This version was released on 3 August 2022. It brings extensions to the following IDSs: [`spectrometer_visible`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.37.0/spectrometer_visible.html), [`pulse_schedule`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.37.0/pulse_schedule.html), [`pf_active`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.37.0/pf_active.html), [`mhd`]((https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.37.0/mhd.html), [`equilibrium`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.37.0/equilibrium.html) and [`summary`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.37.0/summary.html).
+This version was released on 3 August 2022. It brings extensions to the following IDSs: [`spectrometer_visible`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.37.0/spectrometer_visible.html), [`pulse_schedule`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.37.0/pulse_schedule.html), [`pf_active`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.37.0/pf_active.html), [`mhd`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.37.0/mhd.html), [`equilibrium`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.37.0/equilibrium.html) and [`summary`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.37.0/summary.html).
 It modifies the [`gyrokinetics`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.37.0/gyrokinetics.html), [`wall`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.37.0/wall.html) and [`ec_launchers`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.37.0/ec_launchers.html) IDSs. It adds a new geometry type (`thick line`) in [`pf_active`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.37.0/pf_active.html) and [`pf_passive`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.37.0/pf_passive.html). 
 Finally, it clarifies the definitions of coil current and voltage for the [`coils_non_axisymmetric`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.37.0/coils_non_axisymmetric.html) IDS and adds `full_wall` as an allowable `ggd` grid subset.
 
@@ -110,20 +110,20 @@ A European consortium led by DIFFER is working with IO to deliver a new framewor
 
 ## Access-Layer version 5 {#AL5}
 
-Now that we have announced a feature freeze for Access-Layer 4 (see [#AL4.11.0]), we will focus on completing the development and preparing the documentation for the first release of Access-Layer 5 (see [develop5](https://git.iter.org/projects/IMAS/repos/access-layer/browse?at=refs%2Fheads%2Fdevelop5) branch and related pull-requests).
+Now that we have [announced](#AL4.11.0) a feature freeze for Access-Layer 4, we will focus on completing the development and preparing the documentation for the first release of Access-Layer 5 (see [develop5](https://git.iter.org/projects/IMAS/repos/access-layer/browse?at=refs%2Fheads%2Fdevelop5) branch and related pull-requests).
 The following changes will be part of the future `5.0.0` targeted by the end of the year:
 
 - a simple and more flexible API to open data sources through a URI (the legacy API with `shot/run` and `user/database/version` is kept for backward compatibility);
-- a renaming of library and pkg-config files to streamline the makefiles, especially in Fortran (no vendor-specific names but a single `al-fortran` --> will require minor adaptation of code's makefile);
+- a renaming of library and pkg-config files to streamline the makefiles, especially in Fortran (no vendor-specific names but a single `al-fortran`, this will require minor adaptation of code's makefile);
 - a new layout to store MDSplus files with a single data entry per folder (as for HDF5) to remove historical limitations in the shot and run numbers (with a tool to adapt existing databases to the new layout).
 
 
 
 # SDCC news (ITER's Scientific Data and Computing Center)
 
-## Compilation speed with GPFS (especially on Bamboo)
+## Compilation speed with GPFS (e.g. for Continuous Integration)
 
-Code developers from various groups have raised slow compilation times on SDCC since migrating from CentOS7 to CentOS8. After several months of investigation, thanks to the SDCC team's effort and relentless reporting and testing from the community's developers, the installation of Spectrum Scale client version 5.1.3.1 (done on 20 July 2022) now allows compilation jobs to finish between 1.5 and 3 times faster. 
+Code developers from various groups have raised slow compilation times on SDCC since migrating from CentOS7 to CentOS8. After several months of investigation, thanks to the SDCC team's effort and relentless reporting and testing from the community's developers, the installation of Spectrum Scale client version 5.1.3.1 (done on 20 July 2022) now allows compilation jobs on Bamboo CI servers to finish between 1.5 and 3 times faster. 
 
 > **Note**: this upgrade is not yet available on the login nodes and is planned to be installed at the end of August during network maintenance.
 
@@ -140,8 +140,9 @@ IT implemented a new procedure to streamline requests for access to IMAS softwar
 
 Co-hosted by ITER's Control Division and the HDFgroup, HDF5 European users and developers have gathered at the IO HQ from 31 May to 2 June 2022.  As HDF5 is one of the available storage backends in IMAS and the primary data storage solution for CODAC, we were particularly interested in learning about advanced features, new tools, and feedback from other communities using the library to store their data. Information and talks are available at [www.hdfgroup.org/hug/europeanhug22/](https://www.hdfgroup.org/hug/europeanhug22/).
 
-Of particular interest was [H5web](https://h5web.panosc.eu/), a slick solution to browse and plot HDF5 data. Early tests with IDS data show that while it currently lacks the understanding of the Data-Dictionary metadata, the h5web Jupyter-Lab extension already allows for quick browsing and visualizing (plots in 1D and 2D, including slicing for data in dimensions greater than 2) of IMAS datasets stored in HDF5, as shown in the image below. 
-![jupyterlab_h5web_extension](./img/jupyterlab_h5web_equil.png)
+Of particular interest was [H5web](https://h5web.panosc.eu/), a slick solution to browse and plot HDF5 data. Early tests with IDS data show that while it currently lacks the understanding of the Data-Dictionary metadata, the h5web Jupyter-Lab extension already allows for quick browsing and visualizing (plots in 1D and 2D, including slicing for data in dimensions greater than 2) of IMAS datasets stored in HDF5, as shown in the picture below.
+
+![2D equilibrium plot with h5web extension within Jupyter-lab\label{h5web}](./img/jupyterlab_h5web_equil.png){width=100%}
 
 
 ## Opportunities to work at the ITER Organization on IMAS
