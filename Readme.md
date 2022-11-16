@@ -1,12 +1,14 @@
 This repository hosts sources from all IMAS Newsletters.
 
-Simply run `make` to generate a pdf version from these MarkDown newsletter files (requires `pandoc`, `pdflatex` and ImageMagick's `convert` tool). 
+Simply run `make` to generate a pdf version from these MarkDown newsletter files (requires `pandoc`, `pdflatex` and ImageMagick's `convert` tool).
 
-To contribute, edit the corresponding `static/src/IMAS-news-*.md` file. 
+To contribute, edit the corresponding `src/<date>/IMAS-news-<date>.md` file. 
 
-Images should be placed in `img/src`. The md file should reference the images as 
-`![Some caption](./img/image_filename.png)`. If you run `make img_all` it converts and links the images so that they are found both by the md editor and the Makefile. JPG and PNG images will be used as they are. SVG images will be converted to PNG. There is a soft link in `static/src/` to `img`. This allows both the md editor and the Makefile to find the images.
+Images should be placed in the same folder as the `.md` file and referenced just by filename, no path necessary.
 
+Images common to all newsletters should go to `src/common` and referenced with a relative path, like so: `![Some caption](../common/common_image.png)`.
+
+For vector graphics, use only SVG files. They will be converted to PNG automatically.
 
 - [Newsletter #1 (April 2022)](static/src/IMAS-news-2022-Q1.md)
 - ...
