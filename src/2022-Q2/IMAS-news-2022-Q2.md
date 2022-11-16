@@ -142,7 +142,7 @@ Co-hosted by ITER's Control Division and the HDFgroup, HDF5 European users and d
 
 Of particular interest was [H5web](https://h5web.panosc.eu/), a slick solution to browse and plot HDF5 data. Early tests with IDS data show that while it currently lacks the understanding of the Data-Dictionary metadata, the h5web Jupyter-Lab extension already allows for quick browsing and visualizing (plots in 1D and 2D, including slicing for data in dimensions greater than 2) of IMAS datasets stored in HDF5, as shown in the picture below.
 
-![2D equilibrium plot with h5web extension within Jupyter-lab\label{h5web}](./img/jupyterlab_h5web_equil.png){width=100%}
+![2D equilibrium plot with h5web extension within Jupyter-lab\label{h5web}](jupyterlab_h5web_equil.png){width=100%}
 
 
 ## Opportunities to work at the ITER Organization on IMAS

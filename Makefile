@@ -1,24 +1,20 @@
-IMGS = $(patsubst img/src/%.svg,img/%.png,$(wildcard img/src/*.svg))
-TARGETS = $(patsubst static/src/%.md,static/%.pdf,$(wildcard static/src/IMAS-news-*.md))
+MD_INPUTS = $(filter-out src/common, $(wildcard src/*/*.md))
+MD_TARGETS = $(patsubst %.md, %.pdf, $(MD_INPUTS))
+SVG_INPUTS = $(wildcard src/*/*.svg)
+SVG_TARGETS = $(patsubst %.svg, %.png, $(SVG_INPUTS))
 
-.PHONY: img_ln img_all clean
+.PHONY: clean
 
-all: img_all $(TARGETS)
+all: $(SVG_TARGETS) $(MD_TARGETS)
 
-# process all images:
-img_all: img_ln $(IMGS)
-
-# Convert all svg images from img/src to img/*.png:
-img/%.png: img/src/%.svg
+# Convert all svg images to png:
+%.png: %.svg
 	convert $< $@
 
-# Link all static images from img/src to img:
-img_ln:
-	cd img; for p in src/*.{png,jpg}; do ln -sf $${p} $$(basename $${p}); done; cd - >/dev/null 
-
-static/%.pdf: static/src/%.md
-	pandoc -V geometry:margin=1.5cm -f markdown -t pdf $< -o $@
+%.pdf: %.md
+	d=$$(dirname $<); \
+	pandoc -V geometry:margin=1.5cm -f markdown --resource-path=$$d -t pdf $< -o $@
 
 clean:
-	@rm -f static/src/*~ img/src/*~ img/*.{png,jpg}
-	@rm -f static/*.pdf 
+	@rm -f $(MD_TARGETS)
+	@rm -f $(SVG_TARGETS)
