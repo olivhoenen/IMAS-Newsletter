@@ -16,7 +16,7 @@ img/%.png: img/src/%.svg
 img_ln:
 	cd img; for p in src/*.{png,jpg}; do ln -sf $${p} $$(basename $${p}); done; cd - >/dev/null 
 
-static/%.pdf: img_all static/src/%.md
+static/%.pdf: static/src/%.md
 	pandoc -V geometry:margin=1.5cm -f markdown -t pdf $< -o $@
 
 clean:
