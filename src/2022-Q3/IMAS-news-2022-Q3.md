@@ -58,22 +58,34 @@ Release notes for the Access-Layer, including links to relevant JIRA trackers be
 
 ### [4.11.1](https://git.iter.org/projects/IMAS/repos/access-layer/browse?at=refs%2Ftags%2F4.11.1)
 
-This version was released on ... November 2022. ...
+This version was released on 10 November 2022. It corrects a couple of bugs linked with linear interpolation when reading slices:
+
+- in MDSplus backend when facing an empty array of structure (AoS) element
+- in HDF5 when reading a string from a dynamic AoS (obviously string data can't be interpolated, but now the string value is kept in case it was the same in the two neighboring slices)
+
+It also applies a fix for UDA request for reading HDF5 backend data and correct a few minor build and install issues (UDA and Python with `setuptools .= 62.1.0`).
 
 
-### Access-Layer version 5 {#AL5}
+### Access-Layer version 5 
 
-Now that we have frozen Access-Layer 4, we focus on completing the development and preparing the documentation for the first release of Access-Layer 5 (see [develop5](https://git.iter.org/projects/IMAS/repos/access-layer/browse?at=refs%2Fheads%2Fdevelop5) branch and related pull-requests). The following changes will be part of the future `5.0.0`, for which a beta release will be prepared by the end of the year:
+While we are getting closer to a first release of AL5, we intend we install a beta release on SDCC for early tests and feedback.
+Current status of the [develop5](https://git.iter.org/projects/IMAS/repos/access-layer/browse?at=refs%2Fheads%2Fdevelop5) is the following:
 
-- a simple and more flexible API to open data sources through a URI (the legacy API with `shot/run` and `user/database/version` is kept for backward compatibility);
-- a renaming of library and pkg-config files to streamline the makefiles, especially in Fortran (no vendor-specific names but a single `al-fortran`, this will require minor adaptation of code's makefile);
-- a new layout to store MDSplus files with a single data entry per folder (as for HDF5) to remove historical limitations in the shot and run numbers (with a tool to adapt existing databases to the new layout);
-- cleaning of deprecated features and APIs.
+| Feature | Description | Status |
+| ------- | ----------- | ------ |
+| URI API | A simpler and more flexible way to locate IMAS data sources. The data-entry open API takes this string as argument (the legacy API with `shot/run` and `user/database/version` is kept for backward compatibility). The low-level `DataEntryContext` class now stores the parsed URI, and the conversion from _legacy-query_ URI into a _path-query_ URI is done in the low-level: this simplifies the file-based backends implementation as they simply have to deal with the _path_ | done |
+| MDSplus file layout | As a consequence to the unified _path_ to data-entry folder policy chosen with the URI API, we take this opportunity to change MDSplus files organization from `database/version/0..9/datafile_for_shot_run*` into `database/version/shot/run/datafile`. A script is added to make existing databases compatible with the new layout (it simply creates the necessary folders layout and symbolic links from datafile -> datafile_for_shot_run) | done |
+| Lib renaming | Some libraries and associated pkg-config files are being renamed to avoid vendor-specific references (e.g Fortran library is renamed as `al-fortran`) | done |
+| Python packaging | To standardize the Python interface code, we removed the legacy `imas.py` dispatcher (benefit was unclear and it relied on module which will be deprecated in coming version of Python) and based the build on `setup.py` (much simplified Makefiles are still there for direct compatibility with Installer) | done |
+| UDA backend | Implementation of the new DataEntryContext URI management in UDA backend, as well as improved implementation (code reliability/stability, serialization, batch requests to improve performances, ...) | in progress |
+| Add plugin middle-layer | ... | in progress |
+| Code cleaning | Removal of deprecated API (e.g old Python before introduction of `DBEntry`, ...) | todo |
 
 
-## Viz [2.5.0](https://git.iter.org/projects/VIS/repos/viz/browse?at=refs%2Ftags%2F2.5.0)
 
-This version was released on 7 September 2022. ...
+## Viz [2.6.0](https://git.iter.org/projects/VIS/repos/viz/browse?at=refs%2Ftags%2F2.6.0)
+
+This version was released on 15 November 2022. ...
 
 
 ## Waveform-cooker (1.3.0?)
@@ -89,6 +101,8 @@ This version was released on 7 September 2022. ...
 ## IDStools [1.13.1](https://git.iter.org/projects/IMAS/repos/idstools/browse?at=refs%2Ftags%2F1.13.1)
 
 This version was released on 22 September 2022. ...
+
+
 
 
 # Ongoing developments
