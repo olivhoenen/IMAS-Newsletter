@@ -1,6 +1,6 @@
 ---
 title: |
-  ![IMAS](./img/IMAS-logo.png){width=6cm}  
+  ![IMAS](../common/IMAS-logo.png){width=6cm}  
   Newsletter #2
 date: August 2022
 output:
