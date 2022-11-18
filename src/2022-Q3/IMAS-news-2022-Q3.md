@@ -111,11 +111,11 @@ This version was released on 22 September 2022. ...
 
 TIARA is a field aligned grid generator. Although the source has been available for some time, we have made available the first public release ([0.1.0](https://git.iter.org/projects/BND/repos/tiara/browse?at=refs%2Ftags%2F0.1.0)) as a module. It is now possible to visualize and interact with mesh created in TIARA directly in ParaView.
 
-![TIARA mesh visualization in ParaView](TIARA.png "Default TIARA mesh example")
+![TIARA mesh visualization in ParaView](TIARA.jpg "Default TIARA mesh example"){width=95%}
 
 Grid Gemometry Data (GGD) is a way to store in an IDS different quantities that are defined in a grid mesh. We have made available the first public release ([0.1.0](https://git.iter.org/projects/IMEX/repos/ggd-vtk/browse?at=refs%2Ftags%2F0.1.0)) of a ParaView plugin called GGD-VTK that exposes GGD readers and GGD Writers for use in the ParaView pipeline. We are actively extending this module to also allow to convert GGD data between an IDS and VTK.
 
-![Visualizing electron density from the Edge Profiles IDS in ParaView](GGD.png "Electron density from the Edge Profiles IDS")
+![Visualizing electron density from the Edge Profiles IDS in ParaView](GGD.png "Electron density from the Edge Profiles IDS"){width=95%}
 
 When GGD-VTK is used with TIARA, it makes it possible to directly export the TIARA meshes to a GGD structure in IDS using ParaView.
 
