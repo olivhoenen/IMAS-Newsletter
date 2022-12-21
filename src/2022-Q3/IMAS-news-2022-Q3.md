@@ -22,7 +22,7 @@ This is the third IMAS newsletter, which comes in complement to information avai
 
 On another note, we are very happy to announce that the IMAS Support Framework Contract has been finally signed between IO and three consortia: two from EU and one from US. The first task orders have been prepared and the work will start very soon. We are looking forward to work with and benefit from the expertise of the selected tenderers to improve IMAS capabilties, stability and performance.
 
-And because this is the last newsletter of the year, we wish to all of you a very good and successful year 2023. 
+And because this is the last newsletter of the year, we wish to all of you a happy and successful year 2023. 
 
 
 
@@ -39,10 +39,12 @@ Please refer to the [IDS discussion history](https://confluence.iter.org/display
 
 ### [3.38.0](https://git.iter.org/projects/IMAS/repos/data-dictionary/browse?at=refs%2Ftags%2F3.38.0)
 
-This version was released on 21 December 2022. 
+This version was released on 21 December 2022. It brings extensions to the following IDSs: [`equilibrium`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.38.0/equilibrium.html), [`edge_profiles`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.38.0/edge_profiles.html), [`edge_sources`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.38.0/edge_sources.html), [`edge_transport`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.38.0/edge_profiles.html), [`wall`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.38.0/wall.html) and [`summary`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.38.0/summary.html).
+It refactors geometry matrices in the [`camera_visible`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.38.0/camera_visible.html) and [`spectrometer_visible`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.38.0/spectrometer_visible.html) IDSs, corrects some units in the [`distributions`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.38.0/distributions.html) IDS and introduces the new [`plasma_initiation`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.38.0/plasma_initiation.html) that describes early phases of the plasma before formation of an equilibrium.
+It also adds the description of the [IDS path syntax](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.38.0/utilities/IDS-path-syntax.md) that can be used in the `provenance` structure and in `grid_ggd` for reference to another grid.
+Finally, it is now possible to install the Data-Dictionary standalone as a Python package with pip.
 
 A full description of all IDSs in this version can be found in the [html description](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.38.0/html_documentation.html) of the Data Dictionary.
-
 
 ### [3.37.2](https://git.iter.org/projects/IMAS/repos/data-dictionary/browse?at=refs%2Ftags%2F3.37.2)
 
