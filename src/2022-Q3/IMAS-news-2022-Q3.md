@@ -18,9 +18,11 @@ header-includes:
 
 # Introductory note
 
-This is the third IMAS newsletter, which comes in complement to information available in the [Confluence pages](https://imas.iter.org) as well as announcements on the [imasusers' Slack](https://imasusers.slack.com). You can find all previous newsletters [here](https://confluence.iter.org/display/IMP/IMAS+Newsletter). From discussions we had recently with several persons, it appears that some may not be aware or recipient of this newsletter, or may skip the reading due to a lack of time, interest or understanding of its scope. Do not hesistate to contact us at [imas-support@iter.org](mailto:imas-support@iter.org) if you are aware of colleagues not receiving this newsletter and feel free to forward it to whoever may be interested. In order to ease the reading and access to the relevant information, we are also add to both the email and in confluence the table of content for each newsletter, as well as the estimated reading time for each section.
+This is the third IMAS newsletter, which comes in complement to information available in the [Confluence pages](https://imas.iter.org) as well as announcements on the [imasusers' Slack](https://imasusers.slack.com). You can find all previous newsletters [here](https://confluence.iter.org/display/IMP/IMAS+Newsletter). From discussions we had recently with several persons, it appears that some may not be aware or recipient of this newsletter, or may skip the reading due to a lack of time, interest or understanding of its scope. Do not hesistate to contact us at [imas-support@iter.org](mailto:imas-support@iter.org) if you are aware of colleagues not receiving this newsletter and feel free to forward it to whoever may be interested. In order to ease the reading and access to the relevant information, we also add to both the email and in confluence the table of content for each newsletter as well as the estimated reading time.
 
-On another note, we are very happy to announce that the IMAS Support Framework Contract has been finally signed with two consortia from the EU and one in the US. The first task orders have been prepared and we are looking forward to work with and benefit from the expertise of the selected tenderers to improve IMAS performance and capabilties.
+On another note, we are very happy to announce that the IMAS Support Framework Contract has been finally signed between IO and three consortia: two from EU and one from US. The first task orders have been prepared and the work will start very soon. We are looking forward to work with and benefit from the expertise of the selected tenderers to improve IMAS capabilties, stability and performance.
+
+And because this is the last newsletter of the year, we wish to all of you a very good and successful year 2023. 
 
 
 
@@ -37,16 +39,19 @@ Please refer to the [IDS discussion history](https://confluence.iter.org/display
 
 ### [3.38.0](https://git.iter.org/projects/IMAS/repos/data-dictionary/browse?at=refs%2Ftags%2F3.38.0)
 
-This version was released on ... November 2022.
+This version was released on 21 December 2022. 
 
 A full description of all IDSs in this version can be found in the [html description](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.38.0/html_documentation.html) of the Data Dictionary.
 
 
+### [3.37.2](https://git.iter.org/projects/IMAS/repos/data-dictionary/browse?at=refs%2Ftags%2F3.37.2)
+
+This version was released on 24 November 2022. It contains a single patch to increase the size of correcting a typo in a field name in [`pulse_schedule`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.37.2/pulse_schedule.html) IDS. ForIt was the occasion to practice a hotfix workflow in order to reduce time to delivery for such kind of releases.
+
+
 ### [3.37.1](https://git.iter.org/projects/IMAS/repos/data-dictionary/browse?at=refs%2Ftags%2F3.37.1)
 
-This version was released on 5 October 2022. This is a micro release with a single small patch correcting a typo in the name of a field in the [`pulse_schedule`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.37.1/pulse_schedule.html) IDS. It was the occasion to practice a hotfix workflow in order to reduce time to delivery for such kind of releases.
-
-A full description of all IDSs in this version can be found in the [html description](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.37.1/html_documentation.html) of the Data Dictionary.
+This version was released on 5 October 2022. It contains a single patch correcting a typo in a field name in [`pulse_schedule`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.37.1/pulse_schedule.html) IDS. ForIt was the occasion to practice a hotfix workflow in order to reduce time to delivery for such kind of releases.
 
 
 
@@ -54,7 +59,7 @@ A full description of all IDSs in this version can be found in the [html descrip
 
 Release notes for the Access-Layer, including links to relevant JIRA trackers being addressed, can be found [here](https://confluence.iter.org/display/IMP/Access+Layer).
 
-> **Reminder**: `4.11.x` is now frozen in terms of features, only bug fixes are being added in this branch. New features will be available only in the upcoming version 5.
+> **Reminder**: `4.11.x` is now frozen, only bug fixes are being added in this branch and new features will be available only in the upcoming version 5.
 
 ### [4.11.1](https://git.iter.org/projects/IMAS/repos/access-layer/browse?at=refs%2Ftags%2F4.11.1)
 
@@ -72,20 +77,26 @@ While we are getting closer to a first release of AL5, we intend we install a be
 Current status of the [develop5](https://git.iter.org/projects/IMAS/repos/access-layer/browse?at=refs%2Fheads%2Fdevelop5) is the following:
 
 | Feature | Description | Status |
-| ------- | ----------- | ------ |
-| URI API | A simpler and more flexible way to locate IMAS data sources. The data-entry open API takes this string as argument (the legacy API with `shot/run` and `user/database/version` is kept for backward compatibility). The low-level `DataEntryContext` class now stores the parsed URI, and the conversion from _legacy-query_ URI into a _path-query_ URI is done in the low-level: this simplifies the file-based backends implementation as they simply have to deal with the _path_ | done |
-| MDSplus file layout | As a consequence to the unified _path_ to data-entry folder policy chosen with the URI API, we take this opportunity to change MDSplus files organization from `database/version/0..9/datafile_for_shot_run*` into `database/version/shot/run/datafile`. A script is added to make existing databases compatible with the new layout (it simply creates the necessary folders layout and symbolic links from datafile -> datafile_for_shot_run) | done |
-| Lib renaming | Some libraries and associated pkg-config files are being renamed to avoid vendor-specific references (e.g Fortran library is renamed as `al-fortran`) | done |
-| Python packaging | To standardize the Python interface code, we removed the legacy `imas.py` dispatcher (benefit was unclear and it relied on module which will be deprecated in coming version of Python) and based the build on `setup.py` (much simplified Makefiles are still there for direct compatibility with Installer) | done |
-| UDA backend | Implementation of the new DataEntryContext URI management in UDA backend, as well as improved implementation (code reliability/stability, serialization, batch requests to improve performances, ...) | in progress |
-| Add plugin middle-layer | ... | in progress |
-| Code cleaning | Removal of deprecated API (e.g old Python before introduction of `DBEntry`, ...) | todo |
+| :-----: | ----------- | :----: |
+| URI API | The `open` API for data-entries now uses a URI string as argument instead of `backend`,`shot`,`run`,`user`,`database`,`version` (legacy version is kept for backward compatibility). The low-level `DataEntryContext` class stores the parsed URI and translates automatically legacy information into a single `path`, which simplifies greatly its use in file-based backends. | done |
+| File layout | As a consequence of the unified usage of `path` to locate the folder of a given data-entry, MDSplus files organization is changed and will now encode `shot` and `run` (if specified) in sub-folders. A script is added to map existing databases into the new layout by creating the sub-folders and links to the data files. | done |
+| Lib renaming | Some libraries and associated pkg-config files are being renamed to avoid vendor-specific references (e.g Fortran library is renamed as `al-fortran`). | done |
+| Python packaging | To standardize the Python interface code, we removed the legacy `imas.py` dispatcher (benefit was unclear and it relied on module which will be deprecated in coming version of Python) and based the build on `setup.py` (much simplified Makefiles are still there for direct compatibility with Installer). | done |
+| UDA backend | Implementation of the new DataEntryContext URI management in UDA backend, as well as improved implementation (code reliability/stability, serialization, batch requests to improve performances, ...). | in progress |
+| Middle-layer | ... | in progress |
+| Code cleaning | Removal of deprecated API (e.g old Python before introduction of `DBEntry`, ...). | todo |
 
 
 
-## Viz [2.6.0](https://git.iter.org/projects/VIS/repos/viz/browse?at=refs%2Ftags%2F2.6.0)
+## Viz [2.6.1](https://git.iter.org/projects/VIS/repos/viz/browse?at=refs%2Ftags%2F2.6.1)
 
-This version was released on 15 November 2022. ...
+This version was released originally on 29 November 2022. It adds a new plugin to rapidly plot 1D profiles available in some IDSs (introduced in 2.6.0 but corrected and improved in 2.6.1), allows now to select a single slice to be read, improves the time/coordinate1 display value when using sliders with several plots and the responsiveness of the database browser. It also fixes the following bugs:
+
+- ` ggd_ignore` not properly taken into account;
+- broken configuration menu in presence of error bars;
+- import issues with PyQtGraph 0.13.1.
+
+Updated documentation is available [here](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/VIZ-doc/index.html).
 
 
 ## Waveform-cooker (1.3.0?)
@@ -102,6 +113,13 @@ This version was released on 15 November 2022. ...
 
 This version was released on 22 September 2022. ...
 
+
+
+## UDA [2.6.0](https://github.com/ukaea/UDA/releases/tag/2.6.0)
+
+This version was released on 30 November 2022. See [release notes](https://github.com/ukaea/UDA/releases/tag/2.6.0) for more information.
+Note that UDA was made open source by UKAEA a few months ago (under an [Apache-2.0](https://github.com/ukaea/UDA/blob/main/LICENCE.txt)
+license), so from now on it is maintained in the public github repository and not on ITER's bitbucket anymore.
 
 
 
@@ -125,14 +143,7 @@ When GGD-VTK is used with TIARA, it makes it possible to directly export the TIA
 ...
 
 
-## Prototyping and early work on the ITER data processing chain using synthetic data
 
-...
-
-
-## UDA
-
-...
 
 
 
@@ -155,21 +166,46 @@ When GGD-VTK is used with TIARA, it makes it possible to directly export the TIA
 
 # Events and opportunities
 
-## 14th IMEG
+## Uncertainty quantification with IMAS 
 
-...
+While attending a meeting organized by one of the EUROfusion's task for Theory Simulation, Verification and Validation (TSVV11)
+we had a presentation of [Duqtools](https://github.com/duqtools/duqtools), a python program for large scale uncertainty quantification of IMAS data.
+Look at what the developers of the have to say about it:
+
+> One of the bottlenecks for large scale uncertainty quantification of IMAS data is that setting up simulation runs involves many manual steps.
+> This often makes it a tedious and error-prone process. _Duqtools_ is an open-source Python program that aims to solve this problem, by giving users
+> a standardized workflow. _Duqtools_ supports the IDS data directory and aims to work with a wide range of IMAS data for fusion research.
+> _Duqtools_ can:
+>  
+> - Set up 100s of simulation runs from a single template
+> - Launch standard sets of sensitivity tests with minimal programming
+> - Do batch job submission and status tracking
+> - Compare and visualize 100s of simulations in one overview
+> - Display simulation results as confidence ranges and distributions
+>  
+> *Duqtools* is part of a project between [DIFFER](https://www.differ.nl/) and the [Netherlands eScience Center](https://www.esciencecenter.nl/).
+> We have been working on the program since May 2022, and recently released a first version. The tool is under active development, and we welcome
+> you to try it out. If you're trying _duqtools_ with your data, your experience, questions, bugs you encountered, and suggestions for improvement
+> are important to the success of the project.
+>  
+> For more information, check out the links below:
+>  
+> - Documentation: <https://duqtools.readthedocs.io>
+> - Source code: <https://github.com/duqtools/duqtools>
+![Duqtools dashboard to visualize and merge 10s to 100s of data sets](duqtools-dashboard.png)
 
 
-## New regular online meetings
-
-=> for news, user feedback and support, different slots for DD and AL  (from first TOs in FWC), dedicated times for eastern and western timezones
 
 
 
 ## Working on IMAS at the ITER Organization
 
-=> internship session
-=> IPA
+This year's internship program has started at ITER Organization. Deadline for students applications is 1 January for internship that
+could start during the first quarter of the year 15 February otherwise. You will find all informations in this
+[page](https://www.iter.org/jobs/internships). Don't hesitate to distribute this widely around you.
+
+
+
 
 
 
