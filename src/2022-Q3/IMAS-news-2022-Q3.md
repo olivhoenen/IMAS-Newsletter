@@ -2,7 +2,7 @@
 title: |
   ![IMAS](../common/IMAS-logo.png){width=6cm}  
   Newsletter #3
-date: November 2022
+date: December 2022
 output:
   pdf_document:
     latex_engine: pdflatex
@@ -71,20 +71,6 @@ This version was released on 10 November 2022. It corrects a couple of bugs link
 It also applies a fix for UDA request for reading HDF5 backend data and correct a few minor build and install issues (UDA and Python with `setuptools .= 62.1.0`).
 
 
-### Access-Layer version 5 
-
-While we are getting closer to a first release of AL5, we intend we install soon a beta release on SDCC for early tests and feedback.
-Current status of the [develop5](https://git.iter.org/projects/IMAS/repos/access-layer/browse?at=refs%2Fheads%2Fdevelop5) is the following:
-
-| Feature | Description | Status |
-| :-----: | ----------- | :----: |
-| URI API | The `open` API for data-entries now uses a URI string as argument instead of `backend`,`shot`,`run`,`user`,`database`,`version` (legacy version is kept for backward compatibility). The low-level `DataEntryContext` class stores the parsed URI and translates automatically legacy information into a single `path`, which simplifies greatly its use in file-based backends. | done |
-| File layout | As a consequence of the unified usage of `path` to locate the folder of a given data-entry, MDSplus files organization is changed and will now encode `shot` and `run` (if specified) in sub-folders. A script is added to map existing databases into the new layout by creating the sub-folders and links to the data files. | done |
-| Lib renaming | Some libraries and associated pkg-config files are being renamed to avoid vendor-specific references (e.g Fortran library is renamed as `al-fortran`). | done |
-| Python packaging | To standardize the Python interface code, we removed the legacy `imas.py` dispatcher (benefit was unclear and it relied on module which will be deprecated in coming version of Python) and based the build on `setup.py` (much simplified Makefiles are still there for direct compatibility with Installer). | done |
-| UDA backend | Implementation of the new DataEntryContext URI management in UDA backend, as well as improved implementation (code reliability/stability, serialization, batch requests to improve performances, ...). | in progress |
-| Middle-layer | A new intermediate layer (in C++, shared by all high level API) that can attach plugins to given IDS or IDS nodes | under review |
-| Code cleaning | Removal of deprecated API (e.g old Python before introduction of `DBEntry`, ...). | todo |
 
 
 ## Viz [2.6.1](https://git.iter.org/projects/VIS/repos/viz/browse?at=refs%2Ftags%2F2.6.1)
@@ -127,13 +113,29 @@ license), so from now on it is maintained in the public github repository and no
 
 TIARA is a field aligned grid generator. Although the source has been available for some time, we have made available the first public release ([0.1.0](https://git.iter.org/projects/BND/repos/tiara/browse?at=refs%2Ftags%2F0.1.0)) as a module. It is now possible to visualize and interact with mesh created in TIARA directly in ParaView.
 
-![TIARA mesh visualization in ParaView](TIARA.jpg "Default TIARA mesh example"){width=95%}
+![TIARA mesh visualization in ParaView](TIARA.jpg "Default TIARA mesh example"){width=85%}
 
 Grid Gemometry Data (GGD) is a way to store in an IDS different quantities that are defined in a grid mesh. We have made available the first public release ([0.1.0](https://git.iter.org/projects/IMEX/repos/ggd-vtk/browse?at=refs%2Ftags%2F0.1.0)) of a ParaView plugin called GGD-VTK that exposes GGD readers and GGD Writers for use in the ParaView pipeline. We are actively extending this module to also allow to convert GGD data between an IDS and VTK.
 
-![Visualizing Ar emissivity from the Radiation IDS in ParaView](ggd-vtk-paraview-radiation.png "Ar emissivity from the Radiation IDS"){width=95%}
+![Visualizing Ar emissivity from the Radiation IDS in ParaView](ggd-vtk-paraview-radiation.png "Ar emissivity from the Radiation IDS"){width=60%}
 
 When GGD-VTK is used with TIARA, it makes it possible to directly export the TIARA meshes to a GGD structure in IDS using ParaView.
+
+
+## Access-Layer version 5 
+
+While we are getting closer to a first release of AL5, we intend we install soon a beta release on SDCC for early tests and feedback.
+Current status of the [develop5](https://git.iter.org/projects/IMAS/repos/access-layer/browse?at=refs%2Fheads%2Fdevelop5) is the following:
+
+| Feature | Description | Status |
+| :-----: | ----------- | :----: |
+| URI API | The `open` API for data-entries now uses a URI string as argument instead of `backend`,`shot`,`run`,`user`,`database`,`version` (legacy version is kept for backward compatibility). The low-level `DataEntryContext` class stores the parsed URI and translates automatically legacy information into a single `path`, which simplifies greatly its use in file-based backends. | done |
+| File layout | As a consequence of the unified usage of `path` to locate the folder of a given data-entry, MDSplus files organization is changed and will now encode `shot` and `run` (if specified) in sub-folders. A script is added to map existing databases into the new layout by creating the sub-folders and links to the data files. | done |
+| Lib renaming | Some libraries and associated pkg-config files are being renamed to avoid vendor-specific references (e.g Fortran library is renamed as `al-fortran`). | done |
+| Python packaging | To standardize the Python interface code, we removed the legacy `imas.py` dispatcher (benefit was unclear and it relied on module which will be deprecated in coming version of Python) and based the build on `setup.py` (much simplified Makefiles are still there for direct compatibility with Installer). | done |
+| UDA backend | Implementation of the new DataEntryContext URI management in UDA backend, as well as improved implementation (code reliability/stability, serialization, batch requests to improve performances, ...). | in progress |
+| Middle-layer | A new intermediate layer (in C++, shared by all high level API) that can attach plugins to given IDS or IDS nodes | under review |
+| Code cleaning | Removal of deprecated API (e.g old Python before introduction of `DBEntry`, ...). | todo |
 
 
 ## Remote access to IMAS software and data with CernVM-FS 
@@ -190,13 +192,12 @@ Look at what the developers of the have to say about it:
 > *Duqtools* is part of a project between [DIFFER](https://www.differ.nl/) and the [Netherlands eScience Center](https://www.esciencecenter.nl/).
 > We have been working on the program since May 2022, and recently released a first version. The tool is under active development, and we welcome
 > you to try it out. If you're trying _duqtools_ with your data, your experience, questions, bugs you encountered, and suggestions for improvement
-> are important to the success of the project.
->  
-> For more information, check out the links below:
+> are important to the success of the project. For more information, check out the following links:
 >  
 > - Documentation: <https://duqtools.readthedocs.io>
 > - Source code: <https://github.com/duqtools/duqtools>
-![Duqtools dashboard to visualize and merge 10s to 100s of data sets](duqtools-dashboard.png)
+
+![Duqtools dashboard to visualize and merge 10s to 100s of data sets](duqtools-dashboard.png){width=70%}
 
 
 
