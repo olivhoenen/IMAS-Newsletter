@@ -22,7 +22,7 @@ This is the third IMAS newsletter, which comes in complement to information avai
 
 On another note, we are very happy to announce that the IMAS Support Framework Contract has been finally signed between IO and three consortia: two from EU and one from US. The first task orders have been prepared and the work will start very soon. We are looking forward to work with and benefit from the expertise of the selected tenderers to improve IMAS capabilties, stability and performance.
 
-And because this is the last newsletter of the year, we wish to all of you a happy and successful year 2023. 
+And because this is the last newsletter of the year: we wish to all of you a happy and successful year 2023 with IMAS. 
 
 
 
@@ -48,13 +48,11 @@ A full description of all IDSs in this version can be found in the [html descrip
 
 ### [3.37.2](https://git.iter.org/projects/IMAS/repos/data-dictionary/browse?at=refs%2Ftags%2F3.37.2)
 
-This version was released on 24 November 2022. It contains a single patch to increase the size of correcting a typo in a field name in [`pulse_schedule`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.37.2/pulse_schedule.html) IDS. ForIt was the occasion to practice a hotfix workflow in order to reduce time to delivery for such kind of releases.
-
+This version was released on 24 November 2022. It contains a single patch to increase the size `coherent_waves` array of structure in the [`waves`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.37.2/waves.html) IDS.
 
 ### [3.37.1](https://git.iter.org/projects/IMAS/repos/data-dictionary/browse?at=refs%2Ftags%2F3.37.1)
 
-This version was released on 5 October 2022. It contains a single patch correcting a typo in a field name in [`pulse_schedule`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.37.1/pulse_schedule.html) IDS. ForIt was the occasion to practice a hotfix workflow in order to reduce time to delivery for such kind of releases.
-
+This version was released on 5 October 2022. It contains a single patch correcting a typo in a field name of the [`pulse_schedule`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.37.1/pulse_schedule.html) IDS. It was the occasion to practice a hotfix workflow to speed-up to the time to delivery for such kind of releases.
 
 
 ## Access-Layer
@@ -75,7 +73,7 @@ It also applies a fix for UDA request for reading HDF5 backend data and correct 
 
 ### Access-Layer version 5 
 
-While we are getting closer to a first release of AL5, we intend we install a beta release on SDCC for early tests and feedback.
+While we are getting closer to a first release of AL5, we intend we install soon a beta release on SDCC for early tests and feedback.
 Current status of the [develop5](https://git.iter.org/projects/IMAS/repos/access-layer/browse?at=refs%2Fheads%2Fdevelop5) is the following:
 
 | Feature | Description | Status |
@@ -85,9 +83,8 @@ Current status of the [develop5](https://git.iter.org/projects/IMAS/repos/access
 | Lib renaming | Some libraries and associated pkg-config files are being renamed to avoid vendor-specific references (e.g Fortran library is renamed as `al-fortran`). | done |
 | Python packaging | To standardize the Python interface code, we removed the legacy `imas.py` dispatcher (benefit was unclear and it relied on module which will be deprecated in coming version of Python) and based the build on `setup.py` (much simplified Makefiles are still there for direct compatibility with Installer). | done |
 | UDA backend | Implementation of the new DataEntryContext URI management in UDA backend, as well as improved implementation (code reliability/stability, serialization, batch requests to improve performances, ...). | in progress |
-| Middle-layer | ... | in progress |
+| Middle-layer | A new intermediate layer (in C++, shared by all high level API) that can attach plugins to given IDS or IDS nodes | under review |
 | Code cleaning | Removal of deprecated API (e.g old Python before introduction of `DBEntry`, ...). | todo |
-
 
 
 ## Viz [2.6.1](https://git.iter.org/projects/VIS/repos/viz/browse?at=refs%2Ftags%2F2.6.1)
@@ -101,20 +98,11 @@ This version was released originally on 29 November 2022. It adds a new plugin t
 Updated documentation is available [here](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/VIZ-doc/index.html).
 
 
-## Waveform-cooker (1.3.0?)
+## FC2K [4.14.2](https://git.iter.org/projects/IMEX/repos/fc2k/browse?at=refs%2Ftags%2F4.14.2)
 
-...
-
-
-## FC2K (4.14.2/3?)
-
-...
-
-
-## IDStools [1.13.1](https://git.iter.org/projects/IMAS/repos/idstools/browse?at=refs%2Ftags%2F1.13.1)
-
-This version was released on 22 September 2022. ...
-
+FC2K is still being used by several application developers in the community, who are pushing minor changes occasionally. 
+This patch release contains several of them: it corrects several issues with C++ codes (headers for openmp cases, string handling 
+for code parameters), it adds new checks for input time comparison and update some site-specific configurations.
 
 
 ## UDA [2.6.0](https://github.com/ukaea/UDA/releases/tag/2.6.0)
@@ -122,6 +110,14 @@ This version was released on 22 September 2022. ...
 This version was released on 30 November 2022. See [release notes](https://github.com/ukaea/UDA/releases/tag/2.6.0) for more information.
 Note that UDA was made open source by UKAEA a few months ago (under an [Apache-2.0](https://github.com/ukaea/UDA/blob/main/LICENCE.txt)
 license), so from now on it is maintained in the public github repository and not on ITER's bitbucket anymore.
+
+
+## And also...
+
+- IDStools [1.13.1](https://git.iter.org/projects/IMAS/repos/idstools/pull-requests/155/overview)
+- iWrap [0.5.1](https://git.iter.org/projects/IMEX/repos/iwrap/pull-requests/80/overview)
+- Waveform-cooker [1.3.0](https://git.iter.org/projects/IMEX/repos/waveform-cooker/pull-requests/12/overview)
+- SimDB [0.7.2](https://git.iter.org/projects/IMEX/repos/simdb/pull-requests/24/overview)
 
 
 
@@ -135,17 +131,20 @@ TIARA is a field aligned grid generator. Although the source has been available 
 
 Grid Gemometry Data (GGD) is a way to store in an IDS different quantities that are defined in a grid mesh. We have made available the first public release ([0.1.0](https://git.iter.org/projects/IMEX/repos/ggd-vtk/browse?at=refs%2Ftags%2F0.1.0)) of a ParaView plugin called GGD-VTK that exposes GGD readers and GGD Writers for use in the ParaView pipeline. We are actively extending this module to also allow to convert GGD data between an IDS and VTK.
 
-![Visualizing electron density from the Edge Profiles IDS in ParaView](GGD.png "Electron density from the Edge Profiles IDS"){width=95%}
+![Visualizing Ar emissivity from the Radiation IDS in ParaView](ggd-vtk-paraview-radiation.png "Ar emissivity from the Radiation IDS"){width=95%}
 
 When GGD-VTK is used with TIARA, it makes it possible to directly export the TIARA meshes to a GGD structure in IDS using ParaView.
 
 
-## Tests of CernVMFS as a new way to access IMAS software and data
+## Remote access to IMAS software and data with CernVM-FS 
 
-...
-
-
-
+While work is ongoing with Access-Layer 5 and the UDA backend to enable reliable remote access to IDS data, an alternate approach is currently under test. 
+It relies on [CernVM-FS](https://cernvm.cern.ch/fs/) to distributes IMAS software as well as ITER scenario data as available on SDCC. Software and data are 
+synchronized nightly with the CVMFS server currently installed at ITER Organization. A client is distributed in a simple Docker image to allow its usage on 
+most platforms (except on M/ARM-based MacOS for which issues have been reported). An archive with v4 of this client as well as instructions is available for 
+download in [owncloud](https://owncloud.iter.org/index.php/f/34977131): to test, just unzip this file, follow instructions of the Readme file (a SDCC user 
+account is required in this early test because of the authentication step via ssh), and don't forget to tell us what you think of this approach (on Slack or 
+by Email at [imas-support@iter.org](mailto:imas-support@iter.org)). 
 
 
 
@@ -153,13 +152,16 @@ When GGD-VTK is used with TIARA, it makes it possible to directly export the TIA
 
 ## Simplified procedure: the IMAS cooperation agreement
 
-...
+In relationship with the [request form](https://jira.iter.org/servicedesk/customer/portal/1/create/257) that allows individuals to request access to 
+various IMAS software repositories, a dedicated IMAS cooperation agreement (IMAS-CA) was put in place by legal. Setting up such IMAS-CA is simpler and 
+faster compared to other types of ITER CA and several labs have signed IMAS-CA already. Don't hesitate to get in touch with us at 
+[imas-administration@iter.org](mailto:imas-administration@iter.org) if you want to set up such IMAS-CA.
 
 
 ## System stability and slow response of the filesystem
 
-...
-=> quota will be introduced on login nodes soon
+As announced by IT recently, quotas and limits will be soon introduced on SDCC login nodes in order to improve the stability and responsiveness of the 
+system for all its users. 
 
 
 
@@ -199,17 +201,11 @@ Look at what the developers of the have to say about it:
 
 
 
-
 ## Working on IMAS at the ITER Organization
 
 This year's internship program has started at ITER Organization. Deadline for students applications is 1 January for internship that
 could start during the first quarter of the year 15 February otherwise. You will find all informations in this
 [page](https://www.iter.org/jobs/internships). Don't hesitate to distribute this widely around you.
-
-
-
-
-
 
 
 
