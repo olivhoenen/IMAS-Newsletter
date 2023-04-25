@@ -19,7 +19,7 @@ header-includes:
 
 This is the fourth IMAS newsletter, which comes in complement to information available in the [Confluence pages](https://imas.iter.org) as well as announcements on the [imasusers' Slack](https://imasusers.slack.com). You can find all previous newsletters [here](https://confluence.iter.org/display/IMP/IMAS+Newsletter). 
 
-As this is the first newsletter of the year, we would like to take the opportunity to acknowledge the valuable contributions, support and advice on IMAS from the members of the Integrated Modelling Expert Group (IMEG), which gathered for its annual meeting from 11 to 13 January at the ITER Organization HQ (with in-person participation, a first since 2019). Juhyung Kim was chairing this meeting for the first time, replacing Sergei Medvedev: we thank both of them for the continuous involvement in IMAS. After this meeting, we have amended the procedure [ITER_D_7TD5Z3](https://user.iter.org/default.aspx?uid=7TD5Z3) that describes formally the steps to be followed for Pull-Requests on the Data-Dictionary, both for submitters and reviewers, to ensure a good tradeoff between the needed consensus and representation of ITER Members on new extensions.
+As this is the first newsletter of the year, we would like to take the opportunity to acknowledge the valuable contributions, support and advice on IMAS from the members of the Integrated Modelling Expert Group (IMEG), which gathered for its annual meeting from 11 to 13 January at the ITER Organization HQ (with in-person participation, a first since 2019). Juhyung Kim was chairing this meeting for the first time, replacing Sergei Medvedev: we thank them both for their continuous involvement in IMAS. After this meeting, we have amended the procedure [ITER_D_7TD5Z3](https://user.iter.org/default.aspx?uid=7TD5Z3) that describes formally the steps to be followed for Pull-Requests on the Data-Dictionary, both for submitters and reviewers, to ensure a good tradeoff between the needed consensus and representation of ITER Members on new extensions.
 
 Also worth highlighting in this preamble is the addition of the terms of the IMAS license (e.g. [License.md](https://git.iter.org/projects/IMAS/repos/data-dictionary/browse/LICENSE.md?at=develop%2F3)) in some of the core software repositories. While this is _not yet_ the open-source licence asked for by many in the community, it clarifies the current terms of use and redistribution of the source code, which was lacking for a long time.
 
@@ -47,8 +47,7 @@ Release notes for the Access-Layer, including links to relevant JIRA trackers, c
 
 ### [4.11.3](https://git.iter.org/projects/IMAS/repos/access-layer/browse?at=refs%2Ftags%2F4.11.3) 
 
-This version, released on 18 April 2023, fixes bugs in slicing implementation of the HDF5 backend (for `PREVIOUS_INTERP` and `LINEAR_INTERP` when the requested time is outside of the known 
-time interval). It also fix minor bugs in Fortran examples.
+This version, released on 18 April 2023, fixes bugs in the slicing mechanism implemented in the HDF5 backend (for `PREVIOUS_INTERP` and `LINEAR_INTERP` when the requested time is outside of the known time interval). It also fixes minor bugs in the Fortran examples.
 
 ### [4.11.2](https://git.iter.org/projects/IMAS/repos/access-layer/browse?at=refs%2Ftags%2F4.11.2)
 
@@ -90,10 +89,9 @@ This version, released on 6 April 2023, adds the following tools:
 - [`db_extractor.py`](https://git.iter.org/projects/IMAS/repos/idstools/browse/database_tools/db_extractor.py) to read a given quantity from all data-entries inside a database
 In addition, this release improves versioning and packaging, plotting of scripts such as [`ecray`](https://git.iter.org/projects/IMAS/repos/idstools/browse/bin/ecray), [`svplot`](https://git.iter.org/projects/IMAS/repos/idstools/browse/bin/svplot), [`hcd_waves_plot.py`](https://git.iter.org/projects/IMAS/repos/idstools/browse/bin/hcd_waves_plot.py) and fixes support for `matplotlib >= 3.5` ([`scenplot`](https://git.iter.org/projects/IMAS/repos/idstools/browse/bin/scenplot), [`kinplot`](https://git.iter.org/projects/IMAS/repos/idstools/browse/bin/kinplot), [`pressureplot`](https://git.iter.org/projects/IMAS/repos/idstools/browse/bin/pressureplot), [`rotationplot`](https://git.iter.org/projects/IMAS/repos/idstools/browse/bin/rotationplot)).
 
-> **Deprecation warning**: As IDSs in HDF5 format were introduced in the ITER Machine Description database (`ITER_MD`), the meta-data description of each entry 
-> has been updated in a non-backward compatible way. It means that [`md_summary`](https://git.iter.org/projects/IMAS/repos/idstools/browse/bin/md_summary) shall now be used from this version `1.14.0`. 
-> A deprecation warning will be printed if you are using a version of IMAS that loads `IDStools < 1.14.0`. If you see such a message, please switch to a more recent version with `module switch -f IDStools/1.14.0-intel-2020b` (select the correct toolchain accordingly).
-
+> **Deprecation warning**: when introducing IDSs in HDF5 format in the ITER Machine Description database (see "SDCC news" section for more information), the meta-data description of each entry 
+> has been updated in a non-backward compatible way. It means that [`md_summary`](https://git.iter.org/projects/IMAS/repos/idstools/browse/bin/md_summary) shall now be used in version `>= 1.14.0`. 
+> A deprecation warning will be printed if you are using an older version. If you see such a message, please switch to a more recent version, e.g. with `module switch -f IDStools/1.14.0-intel-2020b` (select the correct toolchain accordingly).
 
 ## And also...
 
@@ -107,16 +105,24 @@ In addition, this release improves versioning and packaging, plotting of scripts
 
 ## Data-Dictionary version 4
 
-Implementation of the `develop/4` branch has started, removing first the quantities and structures marked as obsolet. The status summary of each each task is described in this [table](https://confluence.iter.org/display/IMP/Data+Dictionary+changes+for+major+version+4). In the coming month, we will install a rolling release version on SDCC such as early tests can be performed incrementally.
+Implementation of the `develop/4` branch has started, removing first the quantities and structures marked as obsolete. The status summary of each task is described in this [table](https://confluence.iter.org/display/IMP/Data+Dictionary+changes+for+major+version+4). In the coming month, we will install a rolling release version on SDCC such as early tests can be performed incrementally.
 
 ## IDStools 2.0
 
 A restructuring of IDStools has started in branch [develop2.0](https://git.iter.org/projects/IMAS/repos/idstools/browse?at=refs%2Fheads%2Fdevelop2.0). The main idea is to more 
-clearly separate the compute, plotting and UI aspects such as it can be reused more easily in scripts and other external Python applications (while the current scripts have a lot of duplicated code which increases maintenance costs). This redesign work is also the occasion to improve the functionalities and introduce missing documentation. 
+clearly separate the compute, plotting and UI aspects such as it can be reused more easily in scripts and other external Python applications (while the current scripts contain duplicated code which increases the maintenance effort). This redesign work is also the occasion to improve the functionalities and introduce missing documentation. 
 
 
 
 # SDCC news (ITER's Scientific Data and Computing Center)
+
+## Availability of databases in HDF5 format
+
+As the HDF5 backend becomes more stable, performant and reliable, we gradually convert data-entries from existing ITER databases into this format.
+
+- Scenario DB (`ITER`): all (950+) active scenarios are now available in HDF5 as well as in MDSplus format, so you are free to choose your prefered version, 
+- Machine Description DB (`ITER_MD`): some entries are only available in HDF5 (e.g. `camera_visible` with large ray transfer matrix, as MDSplus can't store individual fields above 2GB), so `md_summary` was updated accordingly to specify which backend is available for each data-entry.
+
 
 ## List of current IMAS Cooperation Agreement 
 
@@ -131,7 +137,7 @@ To improve the responsiveness and quality of service on the SDCC cluster for mos
 - on login nodes, 20% of RAM is reserved at all times for the system, thus reducing the amount of memory available for user processes (greedy user processes are killed first when this limit is reached). In addition, user processes are limited to 400% CPU and 64GB RAM maximum.
 - a new SLURM partition (with 6 nodes) called `gen10_debug` has been added for short debug jobs. The wall time limit for jobs submitted on this partition is 30 minutes on up to 3 nodes (108 cores). 
 Complete information on all partitions can be found on this [page](https://confluence.iter.org/display/SDCC/Cluster+-+System+Configuration#SLURM-Partitions). 
-- disk usage on SDCC has increase and could soon become critical, so please remove unused files regularly.
+- disk usage on SDCC has increased and could soon become critical, so please remove unused files regularly.
 
 
 
@@ -142,12 +148,12 @@ Complete information on all partitions can be found on this [page](https://confl
 In relationship with the two first task orders (within the IMAS Framework Contract) on supporting the Data-Dictionary and the Access-Layer, 
 a series of dedicated regular meetings have been scheduled alternating between morning and afternoon slots to allow IMAS users from all ITER Members to join. These meetings are the occasion to give you some of the more recent updates (both fixes and new developments), gather feedback and discuss specific open points, including any issue or question you may have and want to bring on the radar of our support group and the rest of the community.
 
-These meetings' schedule, connection details, slides and notes are recorded and available in this [page](https://confluence.iter.org/display/IMP/Regular+IMAS+meetings). 
+The schedule, connection details, slides and notes from each meeting are available at [https://confluence.iter.org/display/IMP/Regular+IMAS+meetings](https://confluence.iter.org/display/IMP/Regular+IMAS+meetings). 
  
 
 ## MUSCLE3 actors training
 
-24-27 January, the first IMAS Persistent Actor Framework's training took place on-site at the ITER Organization. 
+The first training on the IMAS Persistent Actor Framework took place from 24 to 27 January at the ITER Organization. 
 For many participants, this was the first interaction with [MUSCLE3](https://github.com/multiscale/muscle3), 
 the multiscale coupling library that forms the basis of this framework. Quoting the training material about the benefits of an actor-based model coupling paradigm over integrating models in a single Python program or workflow system:
 
@@ -168,6 +174,10 @@ the multiscale coupling library that forms the basis of this framework. Quoting 
 
 In case you missed this training, or if you want to review the material presented during the training, all slides and links 
 from the training are available on this [confluence page](https://confluence.iter.org/pages/viewpage.action?pageId=437600798).
+
+Since this training, several groups (at the IO and within Members) are exploring how to best use this approach for a few selected applications.
+This effort will lead to lessons learned and best practices, which we will gather and communicate before the end of the year in order to guide 
+other developers in selecting the most suited tool for their application needs. 
 
 
 # Staying in touch
