@@ -169,10 +169,10 @@ See [release notes](https://github.com/ukaea/UDA/releases/tag/2.7.1) for more in
 > **Install note**: Setting up a UDA 2.7 server for remote access of IDS data requires the addition of the new [`imas_plugin`](https://git.iter.org/projects/IMAS/repos/uda-plugins/browse/source/imas/help.md?at=refs%2Fheads%2Fdevelop).
 
 
-## Viz [2.7.1](https://git.iter.org/projects/VIS/repos/viz/browse?at=refs%2Ftags%2F2.7.1)
+## Viz [2.7.2](https://git.iter.org/projects/VIS/repos/viz/browse?at=refs%2Ftags%2F2.7.2)
 _Viz is a general-purpose visualization tool with a GUI that allows browsing and plotting IDS quantities._
 
-This version was released on 25 July 2023. It is now based on the GUI toolkit `PySide6` rather than `PyQt5`, fixes issues in highlighting fields with available data, fixes issues when reading two occurrences of the same IDS and corrects maximum occurrence discovery. 
+This version was released on 31 August 2023. It is now based on the GUI toolkit `PySide6` rather than `PyQt5`, fixes issues in highlighting fields with available data, fixes issues when reading two occurrences of the same IDS and corrects maximum occurrence discovery. 
 
 > **Note**: Version 2.7 refactored Viz internals to replace `PyQt5` with `PySide6`. This change is motivated by the need for a more recent version 6 and the more permissive licence of `PySide` compared to `PyQt`. You may need to remove `.imasviz/VizGeneratedCode` if you previously used `Viz < 2.7`.
 
