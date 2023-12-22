@@ -25,7 +25,7 @@ Over the past few months several important events have occurred: two webinars fo
 
 ![IMAS events calendar](imas-calendar-subscribe.png){width=70%}
 
-And as this is the last newsletter of the year we are sending our best **season's greetings!**
+And as this is the last newsletter of the year we send our best **season's greetings!**
 
 
 
@@ -34,7 +34,7 @@ And as this is the last newsletter of the year we are sending our best **season'
 
 ## Data-Dictionary
 _The Data-Dictionary is the representation in XML (+ a small Python module) of all Interface Data Structure (IDS) that compose the IMAS data model. It is the most important and least optional part of the IMAS infrastructure.
-Please refer to the [IDS discussion history](https://confluence.iter.org/display/IMP/IDS+discussion+history) table for more information about these changes and links to the relevant JIRA trackers and Bitbucket Pull Requests._
+Please refer to the [IDS discussion history](https://confluence.iter.org/display/IMP/IDS+discussion+history) table for more information about the changes described below and to find links to the relevant JIRA trackers and Bitbucket Pull Requests._
 
 ### [3.40.0](https://git.iter.org/projects/IMAS/repos/data-dictionary/browse?at=refs%2Ftags%2F3.40.0)
 
@@ -65,7 +65,7 @@ It modifies or reorganize the structures and quantities from following IDSs (thi
 - [`ic_antennas`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.40.0/ic_antennas.html) with added `coupling_resistance` and marking `reflection_coefficient` _obsolescent_
 - [`pf_active`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.40.0/pf_active.html) with a reorganization of force arrays by adding new `force_limits` structure and marking `vertical_force` and `radial_force` _obsolescent_
 
-> **Note**: keeping modified fields and marking them as **obsolescent** is usually done only for **active** IDSs and not for ones in **alpha** status. Nevertheless this was exceptionnally done in this case for both `ic_antennas` and `pf_active` as we recognize that these two IDSs are widely used in production. Resulting from our recent [survey on experimental data mapping](#survey-and-tools-for-experimental-data-mapping) into IDSs, we will soon propose to move several IDSs into active status.
+> **Note**: Keeping modified fields and marking them as **obsolescent** is usually done only for **active** IDSs and not for ones in **alpha** status. Nevertheless this was exceptionnally done in this case for both `ic_antennas` and `pf_active` as we recognize that these two IDSs are widely used in production. As a consequence of our recent [survey on experimental data mapping](#survey-and-tools-for-experimental-data-mapping) into IDSs, we will soon propose to move several IDSs to active status.
 
 - [`pulse_schedule`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.40.0/pulse_schedule.html) with a single time base per structure, as well as changes in the `ec` structure to reflect updates of the `ec_launcher` IDS
 - [`real_time_data`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/imas-3.40.0/real_time_data.html) going through a wide redesign of the `topic` structure
@@ -76,7 +76,7 @@ Finally, it specifies the convention ([ISO 31-11](https://en.wikipedia.org/wiki/
 > **Compatibility warnings with 3.40.0**: 
 >
 > - Python package `data_dictionary.idsdef`, which was introduced with version 3.38.0 of the Data-Dictionary, is now renamed `data_dictionary.idsinfo`
-> - This version introduce a linked-chain of non-backward compatible tags, which required a patch in Access-Layer's Matlab and Python API, i.e. you will need `AL4 >= 4.11.8` and `AL5 >= 5.1.0`
+> - This version introduce a linked-chain of non-backward compatible tags which required a patch to the Access-Layer's Matlab and Python APIs, i.e. you will need `AL4 >= 4.11.8` and `AL5 >= 5.1.0`
 
 
 
@@ -87,15 +87,15 @@ Release notes for the Access-Layer, including links to relevant JIRA trackers, c
 
 ### [5.1.0](https://git.iter.org/projects/IMAS/repos/access-layer/browse?at=refs%2Ftags%2F5.1.0)
 
-This second release of the Access-Layer 5 version was released on 20 December 2023. 
+This second release of the Access-Layer version 5 family was released on 20 December 2023. 
 It introduces the following new features:
 
-- `validate` functions that verifies the consistency of coordinates for array quantities, now available in [Fortran](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/ACCESS-LAYER-doc/fortran/5.1/api_ids.html#f/_/ids_validate), [C++](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/ACCESS-LAYER-doc/cpp/5.1/api_ids.html#_CPPv4N5IdsNs3Ids8validateEv), [Python](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/ACCESS-LAYER-doc/python/5.1/api_ids.html#imas.ids_base.IDSBase.validate), [Matlab](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/ACCESS-LAYER-doc/matlab/5.1/api_ids.html#ids_validate) and [Java](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/ACCESS-LAYER-doc/java/5.1/api_ids.html#ids_type.validate()). Note that this function is called automatically now when you `put` an IDS in a data-entry, but this behavior can be controlled with the [environment variable](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/ACCESS-LAYER-doc/python/5.1/conf.html#environment-variables-controlling-hli-behaviour) `IMAS_AL_DISABLE_VALIDATION` (use it wisely and when your code is very stable)
+- `validate` functions that verify the consistency of coordinates for array quantities are now available in [Fortran](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/ACCESS-LAYER-doc/fortran/5.1/api_ids.html#f/_/ids_validate), [C++](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/ACCESS-LAYER-doc/cpp/5.1/api_ids.html#_CPPv4N5IdsNs3Ids8validateEv), [Python](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/ACCESS-LAYER-doc/python/5.1/api_ids.html#imas.ids_base.IDSBase.validate), [Matlab](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/ACCESS-LAYER-doc/matlab/5.1/api_ids.html#ids_validate) and [Java](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/ACCESS-LAYER-doc/java/5.1/api_ids.html#ids_type.validate()). Note, this function is now called automatically by default when an IDS is `put` into a data-entry although this behavior can be controlled with the [environment variable](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/ACCESS-LAYER-doc/python/5.1/conf.html#environment-variables-controlling-hli-behaviour) `IMAS_AL_DISABLE_VALIDATION` (to be used wisely and with ver ystable code)
 - Add a new `list_all_occurrences` function in [Fortran](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/ACCESS-LAYER-doc/fortran/5.1/api_dbentry.html#f/_/list_all_occurrences), [C++](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/ACCESS-LAYER-doc/cpp/5.1/api_dbentry.html#_CPPv4N5IdsNs3IDS20list_all_occurrencesEiPKcPKcRNSt6vectorI6stringEERNSt6vectorIiEE), [Python](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/ACCESS-LAYER-doc/python/5.1/api_dbentry.html#imas.DBEntry.list_all_occurrences), [Matlab](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/ACCESS-LAYER-doc/matlab/5.1/api_dbentry.html#imas_list_all_occurrences) and [Java](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/ACCESS-LAYER-doc/java/5.1/api_dbentry.html#imasjava.imas.listAllOccurrences(int,%20String,%20String)) to get information on available occurrences
 - Add a new `is_defined` function in [Fortran](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/ACCESS-LAYER-doc/fortran/5.1/api_ids.html#f/_/ids_is_defined), [C++](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/ACCESS-LAYER-doc/cpp/5.1/api_ids.html#_CPPv4N5IdsNs3Ids9isDefinedEv), [Python](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/ACCESS-LAYER-doc/python/5.1/api_ids.html#imas.ids_base.IDSBase.isDefined), [Matlab](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/ACCESS-LAYER-doc/matlab/5.1/api_ids.html#ids_isdefined) and [Java](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/ACCESS-LAYER-doc/java/5.1/api_ids.html#ids_type.isDefined()) to check if the IDS was received empty
 - Add an [environment variable](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/ACCESS-LAYER-doc/fortran/5.1/conf.html#backend-specific-environment-variables) `IMAS_AL_SERIALIZER_TMP_DIR` to control the folder used by some serialization protocols 
-- Add the version of Data-Dictionary into the URI query of the UDA backend (useful on the server when doing data mapping)
-- Add support in makefiles for OSX.12.7 and Matlab 2023a/b
+- Add the version of Data-Dictionary into the URI query of the UDA backend (useful on servers doing data mapping)
+- Add support ina kefiles for OSX.12.7 and Matlab 2023a/b
 - Add documentation for the [plugins framework](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/ACCESS-LAYER-doc/fortran/5.1/plugins.html#plugins-framework-for-the-imas-access-layer) that was introduced in 5.0.0
 
 It also fixes several issues: 
@@ -104,7 +104,7 @@ It also fixes several issues:
 - Example programs with inconsistent coordinates (detected thanks to the `validate` checks) and snippets relying on obsolescent quantities
 - Boost library flags now relies on standard variables
 
-Finally, this version start preparing for Data-Dictionary 4 with the handling of alternate coordinates and of constant IDSs. 
+Finally, this version starts preparing for Data-Dictionary 4 with the handling of alternate coordinates and of constant IDSs. 
 
 > **Note**: For early testers of DD4, a test module named `IMAS/dev4-2020b` is installed on SDCC. It brings the latest [`develop/4`](https://git.iter.org/projects/IMAS/repos/data-dictionary/browse?at=refs%2Fheads%2Fdevelop%2F4) version for the Data-Dictionary (DD4) together with latest [`develop`](https://git.iter.org/projects/IMAS/repos/access-layer/browse?at=refs%2Fheads%2Fdevelop) version of the Access-Layer (AL5).
 
@@ -119,7 +119,7 @@ This patch version was released on 20 December 2023. It fixes an issue in the Ja
 
 ## IMASPy 
 
-_IMASPy is a pure-python library to handle arbitrarily nested data structures. IMASPy is designed for, but not necessarily bound to, interacting with Interface Data Structures (IDSs) as defined by the Integrated Modelling & Analysis Suite (IMAS) Data Model._
+_IMASPy is a pure-python library to handle arbitrarily nested data structures. It is designed for interacting with Interface Data Structures (IDSs) as defined by the Integrated Modelling & Analysis Suite (IMAS) Data Model._
 
 ### [0.8.0](https://git.iter.org/projects/IMAS/repos/imaspy/browse?at=refs%2Ftags%2F0.8.0)
 
@@ -127,7 +127,7 @@ This version was released on 19 October 2023 and was used during the 2-hour onli
 
 Besides the new training material, this version brings the following new features:
 
-- Lazy loading: only retrieve quantities from the Access Layer backend when they are accessed. Results in a big performance boost when only a fraction of IDS data is required for plotting/analysis/computation/etc.
+- Lazy loading: Only retrieves quantities from the Access Layer backend when they are accessed. Results in a big performance boost when only a fraction of IDS data is required for plotting/analysis/computation/etc.
 - IMASPy leaf nodes can now (in most cases) be used as if they're the wrapped data. Before this release, data mostly had to be unwrapped with .value before usage. This is now usually no longer required. For example:
   - In IMASPy 0.7.1: `plt.plot(core_profiles.profiles_1d[0].grid.rho_tor_norm.value, core_profiles.profiles_1d[0].electrons.temperature.value)`
   - In IMASPy 0.8.0 we no longer need the `.value`: `plt.plot(core_profiles.profiles_1d[0].grid.rho_tor_norm, core_profiles.profiles_1d[0].electrons.temperature)`
@@ -162,7 +162,7 @@ or via IMAS JIRA tickets with *Component/s = IMASPy*.
 ## UDA [2.7.4](https://github.com/ukaea/UDA/releases/tag/2.7.4)
 _UDA (Universal Data Access) is a library to provide data over the network in a unified data object._
 
-This version, released on 28 November 2023 and was used during the UDA and UDA mapping training (all material from this even is available at [https://indico.iter.org/e/udamappings2023]). 
+This version, released on 28 November 2023, was used during the UDA and UDA mapping training (all material from this event is available at [https://indico.iter.org/e/udamappings2023]). 
 
 It fixes SSL enabled clients, introduce server sub-settings necessary to properly call plugins used when mapping local experimental data into IMAS, and corrects pkg-config files. Also note that the build of windows clients is now covered within the CI pipeline.
 
@@ -172,9 +172,9 @@ It fixes SSL enabled clients, introduce server sub-settings necessary to properl
 
 
 ## Installer [1.10.1](https://git.iter.org/projects/IMAS/repos/installer/browse?at=1.10.0)
-_The IMAS Installer is a set of scripts and Makefiles that will help you installing in one go the two core-most software components of IMAS: the Data-Dictionary and the Access-Layer. It is highly configurable depending on your needs in terms of external I/O libraries and programming language support. Usage details can be found in the [README](https://git.iter.org/projects/IMAS/repos/installer/browse/Readme.md) and in this [page](https://confluence.iter.org/display/IMP/Installation+of+IMAS+Infrastructure)._
+_The IMAS Installer is a set of scripts and Makefiles that help installing in one go the two core-most software components of IMAS: the Data-Dictionary and the Access-Layer. It is highly configurable depending on your needs in terms of external I/O libraries and programming language support. Usage details can be found in the [README](https://git.iter.org/projects/IMAS/repos/installer/browse/Readme.md) and in this [page](https://confluence.iter.org/display/IMP/Installation+of+IMAS+Infrastructure)._
 
-A patch was released on 20 December 2023, with a couple of updates in existing and a new `site-config` for Mac OSX.12.7.1.
+A patch was released on 20 December 2023, with a couple of updates and a new `site-config` for Mac OSX.12.7.1.
 
 
 
@@ -191,7 +191,7 @@ This version was released on 18 December 2023. This release is now fully compati
 
 More details can be found in Viz [documentation](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/VIZ-doc/index.html).
 
-> **Note**: Due to recent major changes (e.g. replace `PyQt5` with `PySide6`, replace `imas.ids` API with ` imas.DBEntry`, ...), you may encounter some issues when migrating from an older version to a newer or the otherway around. In such cases please remove your local `.imasviz/VizGeneratedCode` before restarting Viz.
+> **Note**: Due to recent major changes (e.g. replacement of `PyQt5` with `PySide6`, replacement of `imas.ids` API with ` imas.DBEntry`, ...), you may encounter some issues when migrating from an older version to a newer or the otherway around. In such cases, please remove your local `.imasviz/VizGeneratedCode` before restarting Viz.
 
 
 
@@ -199,7 +199,7 @@ More details can be found in Viz [documentation](https://sharepoint.iter.org/dep
 
 ### New Sphinx-based documentation for the Data-Dictionary
 
-The historical [html](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/latest.html) documentation is currently being migrated to a more modern, colourfoul and feature-rich system based on Sphinx (a first demonstrator is available [here](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/sphinx_doc_demo/index.html)) and enhanced with an embedded _querying tool_ for advanced search presented previously (separate demo is available [here](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/search_tool/index.html)). Another feature being added in the new documentation is the list of changes between the current version and any previous versions of the Data-Dictionary. The aim here is to make easier the migration of code's interface especially when updating at a slower pace and jumping several versions. Listed here are additions, removals and other changes.
+The historical [html](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/CI/latest.html) documentation is currently being migrated to a more modern, colourfoul and feature-rich system based on Sphinx (a first demonstrator is available [here](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/sphinx_doc_demo/index.html)) and enhanced with an embedded _querying tool_ for advanced search presented previously (separate demo is available [here](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/search_tool/index.html)). Another feature being added in the new documentation is the list of changes between the current version and any previous versions of the Data-Dictionary. The aim here is to make it easier to migrate a code's interface, especially when updating at a slower pace and jumping several versions. Listed here are additions, removals and other changes.
 
 ![IDS difference between the current and a selected DD version (work-in-progress)](ids-diff-beta.png){width=65%}
 
@@ -223,7 +223,7 @@ Some nice improvements have been obtained!
   ![IMASPy performance for putting an IDS](imaspy-performance-2.png){width=50%}
 
 - Performance of ``get`` and ``get_slice`` has also improved compared to IMASPy
-  0.8.0. IMASPy is slightly slower than the Access Layer Python HLI. However, 
+  0.8.0, although IMASPy is slightly slower than the Access Layer Python HLI. However, 
   enabling [lazy loading](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/IMASPy-doc/lazy_loading.html)
   results in a big performance gain.
   
@@ -244,14 +244,14 @@ covered in the upcoming [training webinar](#imaspy-webinar-advanced-training-jan
 The following upgrades and news may be of interest if you are a user of the SDCC cluster:
 
 - The amount of memory (RAM) on login nodes `sdcc-login01`, `02` and `03` was increased from 384 to 768 GB (by consequence the [reserved](https://confluence.iter.org/pages/viewpage.action?pageId=406330856) memory for the system was reduced from 20 to 15%)
-- A new SLURM partition `CentOS8.2` was added, it aggregates both partitions `gen9_ib_centos8` and `gen10_ib` (c06+c07=245 nodes). This partition can be used if your code can run indifferently on both CPU architecture (Broadwell and Cascade Lake)
+- A new SLURM partition `CentOS8.2` was added, it aggregates both partitions `gen9_ib_centos8` and `gen10_ib` (c06+c07=245 nodes). This partition can be used if your code can run on both CPU architectures (Broadwell and Cascade Lake)
 - There is also a new page for tips and troubleshooting maintained by the SDCC team [here](https://confluence.iter.org/pages/viewpage.action?pageId=428671033)
 
 
 > **Reminder for SDCC users**
 > 
-> - **fair use of login nodes:** while the increase of memory on login nodes improved a lot responsiveness and user experience on the cluster, you are greatly encouraged to use batch nodes for CPU heavy and memory greedy tasks such as running long and/or parallel programs, as well as compiling large codes in parallel. Job submission (including interactive shell sessions) details are given [here](https://confluence.iter.org/pages/viewpage.action?pageId=406330863). And for times when the queues are full on the cluster and you have a quick run, compilation or debugging to do, don't forget that there is also a short job partition: [`gen10_ib_debug`](https://confluence.iter.org/pages/viewpage.action?pageId=448867239);
-> - **disk usage:** recently the SDCC team found several users with multi-terabytes of files in their home space. Please remember to clean regularly unused files (temporary, failed runs, deprecated, ...). If you intend to run large simulations that requires many GB or even TB, please contact us [imas-support@iter.org](mailto:imas-support@iter.org) or at [sdcc-team@iter.org](mailto:sdcc-team@iter.org). Quotas on homes will be discussed and implemented.
+> - **Fair use of login nodes:** While the increase of memory on login nodes improved a lot responsiveness and user experience on the cluster, you are greatly encouraged to use batch nodes for CPU intensive and memory greedy tasks such as running long and/or parallel programs, as well as compiling large codes in parallel. Job submission (including interactive shell sessions) details are given [here](https://confluence.iter.org/pages/viewpage.action?pageId=406330863). And for times when the queues are full on the cluster and you have a quick run, compilation or debugging to do, don't forget that there is also a short job partition: [`gen10_ib_debug`](https://confluence.iter.org/pages/viewpage.action?pageId=448867239);
+> - **Disk usage:** Recently the SDCC team found several users with multi-terabytes of files in their home space. Please remember to  regularly remove unnecessary files (temporary, failed runs, deprecated, ...). If you intend to run large simulations that requires many GB or even TB of disk space, please contact us at [imas-support@iter.org](mailto:imas-support@iter.org) or [sdcc-team@iter.org](mailto:sdcc-team@iter.org). Quotas on homes will be discussed and implemented.
 
 
 
@@ -261,11 +261,11 @@ The following upgrades and news may be of interest if you are a user of the SDCC
 
 For online training with hands-on material, access to SDCC cluster is advised, please contact us in advance if you need an account there (not automatic if you have an ITER account).
 
-## IMASPy webinar: advanced training (24 January 2024)
+## IMASPy webinar: Advanced training (24 January 2024)
 
-After the success of the beginners online training for IMASPy (around 40 participants for this 2-hours session), a new webinar with training material for advanced users is organized. It will happen on 24 January 2024 from 14:00 to 15:30 CET. 
+After the success of the beginners' online training for IMASPy (around 40 participants for this 2-hours session), a new webinar with training material for advanced users has been organized. It will happen on 24 January 2024 from 14:00 to 15:30 CET. 
 
-Topics that will be covered in this training:
+Topics that will be covered in this training include:
 
 - Using Data Dictionary metadata exposed by IMASPy
 - Working with multiple Data Dictionary verions and converting IDSs between them
@@ -274,9 +274,9 @@ Topics that will be covered in this training:
 > This 1.5-hour training will be held on **24 January 2024 at 14:00 CET**. Connection details: Microsoft Teams meeting, [click here to join the meeting](https://teams.microsoft.com/l/meetup-join/19%3ameeting_YTdkNDZiMjgtMmI2Ny00MTA5LTk5YzQtMjYzNmM5NmQ1Nzc3%40thread.v2/0?context=%7b%22Tid%22%3a%2209e89d02-ee53-4258-b2ed-0590d72a6f21%22%2c%22Oid%22%3a%2275e42c8f-3a75-4e3d-890e-990082762a57%22%7d) or [join on the web](https://www.microsoft.com/microsoft-teams/join-a-meeting) with meeting IDD: `344 721 079 835` and passcode `PxVJbS`. 
 
 
-## iWrap webinar: basic training (25 January 2024)
+## iWrap webinar: Basic training (25 January 2024)
 
-A first iWrap online training and webinar is organized on 25 January 2024 from 14:00 to 15:30 CET. Throughout this training we will guide code developers into generating a Python actor for their code written in Fortran, C++ and Python (simple toy examples will be provided to allow hands-on but we can bring your own). Importing and combining the created actors in a Python workflow will also be covered. This event will end with a short presentation on ongoing developments and planned new features in iWrap. 
+A first iWrap online training and webinar will be organized on 25 January 2024 from 14:00 to 15:30 CET. Throughout this training we will guide code developers with generating a Python actor for their code written in Fortran, C++ and Python (simple toy examples will be provided to allow hands-on practice but you can also bring your own). Importing and combining the actors created within a Python workflow will also be covered. This event will end with a short presentation on ongoing developments and planned new features in iWrap. 
 
 > This 1.5-hour training will be held on **25 January 2024 at 14:00 CET**. Connection details: Microsoft Teams meeting, [click here to join the meeting](https://teams.microsoft.com/l/meetup-join/19%3ameeting_YjBjNjNhNzItZTZkNS00MzdmLTlkZjUtOTNkOWRjMDU0NmQ3%40thread.v2/0?context=%7b%22Tid%22%3a%2209e89d02-ee53-4258-b2ed-0590d72a6f21%22%2c%22Oid%22%3a%2275e42c8f-3a75-4e3d-890e-990082762a57%22%7d) or [join on the web](https://www.microsoft.com/microsoft-teams/join-a-meeting) with meeting IDD: `353 169 673 840` and passcode `qvsPLh`. 
 
@@ -287,7 +287,7 @@ In case you've missed them, here is a quick summary and some resources from past
 
 ### First workshop on experimental data mapping with UDA 
 
-Approximately 30 participants gathered from 20 to 22 November 2023 (half of them on-site) to follow the presentation and training on UDA tools (client usage, server installation and setup, UDA JSON mapping plugin) given by J. Hollocombe and A. Parker (UKAEA). All presentation, hands-on instructions and notes from the discussions and exchanges during these three days can be found on Indico: [https://indico.iter.org/e/udamappings2023](https://indico.iter.org/e/udamappings2023). To allow further support and discussions, a dedicated channel `#data-mapping` was created in [imasusers.slack.com](https://join.slack.com/t/imasusers/shared_invite/zt-1c25gg4d1-rpiKnfQjIVBTBrAn37x~yA).
+Approximately 30 participants gathered from 20 to 22 November 2023 (half of them on-site) to follow the presentation and training on UDA tools (client usage, server installation and setup, UDA JSON mapping plugin) given by J. Hollocombe and A. Parker (UKAEA). All presentations, hands-on instructions and notes from the discussions and exchanges during these three days can be found on Indico: [https://indico.iter.org/e/udamappings2023](https://indico.iter.org/e/udamappings2023). To allow further support and discussions, a dedicated channel `#data-mapping` was created in [imasusers.slack.com](https://join.slack.com/t/imasusers/shared_invite/zt-1c25gg4d1-rpiKnfQjIVBTBrAn37x~yA).
 
 ### IMASPy basic training (20 October 2023)
 
@@ -295,14 +295,14 @@ Almost 40 participants joined this 2-hours webinar given by M. Sebregts and D. v
 
 ### MUSCLE3 webinar (20 September 2023)
 
-Close to 30 participants followed this 1-hour presentation on MUSCLE3 given by D. van Vugt (Ignition Computing). It covered both MUSCLE3 and the MMSF theory behind it, then its integration in IMAS as the Persistent Actor Framework and how it can be used to develop new coupled simulations. A recording of this webinar is available [here](https://iterorganization-my.sharepoint.com/:v:/g/personal/olivier_hoenen_iter_org/EYecJVij51FGpypIqXYi1AoBTEvCsmH_ic8ajO1YjkvYug?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZyIsInJlZmVycmFsQXBwUGxhdGZvcm0iOiJXZWIiLCJyZWZlcnJhbE1vZGUiOiJ2aWV3In19&e=0Ujt0P).
+Close to 30 participants followed this 1-hour presentation on MUSCLE3 given by D. van Vugt (Ignition Computing). It covered both MUSCLE3 and the MMSF theory behind it, its integration into IMAS as the Persistent Actor Framework and how it can be used to develop new coupled simulations. A recording of this webinar is available [here](https://iterorganization-my.sharepoint.com/:v:/g/personal/olivier_hoenen_iter_org/EYecJVij51FGpypIqXYi1AoBTEvCsmH_ic8ajO1YjkvYug?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZyIsInJlZmVycmFsQXBwUGxhdGZvcm0iOiJXZWIiLCJyZWZlcnJhbE1vZGUiOiJ2aWV3In19&e=0Ujt0P).
 
 
 
 # Staying in touch
 
-- Without an ITER account: you can interact with the IMAS user community on Slack [imasusers](https://imasusers.slack.com) (request access [here](https://join.slack.com/t/imasusers/shared_invite/zt-1c25gg4d1-rpiKnfQjIVBTBrAn37x~yA))
-- With an [ITER account](https://www.iter.org/accountcreation): you can follow and raise issues on JIRA: [https://jira.iter.org/projects/IMAS](https://jira.iter.org/projects/IMAS), and read documentation, tutorials and news on Confluence [https://imas.iter.org](https://imas.iter.org). You can also have access to the IO's [Git](https://git.iter.org) repositories and [CI](https://ci.iter.org) server. (Subject to being covered by a suitable IMAS Collaboration Agreement.)
-- Please contact us at [imas-support@iter.org](mailto:imas-support@iter.org) if you want to share your contributions in IMAS with the rest of the community (user's stories, published results, news and milestones on ongoing developments) or directly clone the [imas-newsletter](https://git.iter.org/projects/IMEX/repos/imas-newsletter) Git repository, make a branch, push your edits and create a pull-request to `develop` when ready.
+- Without an ITER account: You can interact with the IMAS user community on Slack [imasusers](https://imasusers.slack.com) (request access [here](https://join.slack.com/t/imasusers/shared_invite/zt-1c25gg4d1-rpiKnfQjIVBTBrAn37x~yA))
+- With an [ITER account](https://www.iter.org/accountcreation): You can follow and raise issues on JIRA: [https://jira.iter.org/projects/IMAS](https://jira.iter.org/projects/IMAS), and read documentation, tutorials and news on Confluence [https://imas.iter.org](https://imas.iter.org). You can also have access to the IO's [Git](https://git.iter.org) repositories and [CI](https://ci.iter.org) server. (Subject to being covered by a suitable IMAS Collaboration Agreement.)
+- Please contact us at [imas-support@iter.org](mailto:imas-support@iter.org) if you want to share contributions to IMAS with the rest of the community (user stories, published results, news and milestones on ongoing developments) or directly clone the [imas-newsletter](https://git.iter.org/projects/IMEX/repos/imas-newsletter) Git repository, make a branch, push your edits and create a pull-request to `develop` when ready.
 
 The next newsletter is scheduled in April 2024.
