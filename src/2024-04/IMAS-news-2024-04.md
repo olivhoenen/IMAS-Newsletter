@@ -58,6 +58,10 @@ _GGD-VTK is a plugin that aims at importing and visualizing in Paraview any mesh
 ...
 
 
+## IDStools
+_IDStools is a heterogeneous collection of Python scripts, modules and functions contributed by the community. Some tools are generic and acting at a database or IDS level (e.g. `db*` resp. `ids*`), and some tools are specific to a given IDS (e.g. `view*`). They may help users to explore and manipulate IMAS databases, data-entries and IDSs._
+
+
 
 ## H&CD Workflow
 
