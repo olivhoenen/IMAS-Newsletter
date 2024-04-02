@@ -55,6 +55,22 @@ _IMASPy is a pure-python library to handle arbitrarily nested data structures. I
 ## GGD-VTK 
 _GGD-VTK is a plugin that aims at importing and visualizing in Paraview any meshes stored in the Generalized Grid Description structures of the IDSs._
 
+We have released version 0.3.0 with several importants improvements. Here are some highlights:
+
+* Display of `mhd` and `radiation` IDS has been improved. We can now explore most of the results from JOREK. Special thanks to Javier Artola for his fixes and tests.
+* Fully compatible with both Access Layer 4 and 5.
+* Display of units has been improved.
+
+![Example of visualization of some poloidal flux surfaces from a JOREK disruption simulation (pulse `200000/1`, users `artolaj`, DB `JOREK_disruptions`).](mhd-ggd.png){width=85%}
+
+You can use this version on SDCC by loading the environment module `GGD-VTK/0.3.0-foss-2020b` and then lauching ParaView. Under the menu item `Sources` you will find `VTKGGDTools` with a list of the IDS with GGD structures that you can read. 
+
+This SDCC environment module is conservative in terms of the dependent libraries it uses: ParaView 5.10, Access Layer 4.11. You can easily swap to Access Layer 5 using the `-f` switch:
+
+```> module swap -f IMAS/3.40.1-5.1.0-foss-2020b```
+
+It will be updated to the lastest IMAS and Paraview (5.11.1) as the latter becomes available with the latest toolchain. 
+
 ...
 
 
