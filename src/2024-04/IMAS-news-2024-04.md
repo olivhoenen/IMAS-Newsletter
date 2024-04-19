@@ -28,18 +28,18 @@ This seventh IMAS newsletter comes in addition to information available in the [
 # Latest IMAS software releases
 
 
-## Data-Dictionary
+## Data Dictionary
 _The Data-Dictionary is the representation in XML (+ a small Python module) of all Interface Data Structure (IDS) that compose the IMAS data model. It is the most important and least optional part of the IMAS infrastructure. Please refer to the [IDS discussion history](https://confluence.iter.org/display/IMP/IDS+discussion+history) table for more information about the changes described below and to find links to the relevant JIRA trackers and Bitbucket Pull Requests._
 
 ...
 
 
 
-## Access-Layer
-_The Access-Layer library offers a multi-language API to read, write and manipulate data corresponding to IDSs of the Data-Dictionary. While there are other tools and libraries to manipulate IDSs (e.g. IMASPy and OMAS, both for Python), the Access-Layer is, as far as we know, the only solution that covers Fortran, C++, Python, Matlab and Java programming languages.
+## Access Layer
+_The Access Layer library offers a multi-language API to read, write and manipulate data corresponding to IDSs of the Data-Dictionary. While there are other tools and libraries to manipulate IDSs (e.g. IMASPy and OMAS, both for Python), the Access-Layer is, as far as we know, the only solution that covers Fortran, C++, Python, Matlab and Java programming languages.
 Release notes for the Access-Layer, including links to relevant JIRA trackers, can be found [here](https://confluence.iter.org/display/IMP/Access+Layer)._
 
-> **IMPORTANT**: the Access-Layer is now splitted into several new repositories (as usual access to these can be requested via the [servicedesk](https://jira.iter.org/servicedesk/customer/portal/1/create/257)):
+> **IMPORTANT**: the Access Layer is now splitted into several new repositories (as usual access to these can be requested via the [servicedesk](https://jira.iter.org/servicedesk/customer/portal/1/create/257)):
 > 
 > - one for each high-level API (al-fortran, al-cpp, al-python, al-java, al-matlab, al-hdc),  
 > - one for the low-level and backends (al-lowlevel),
@@ -53,8 +53,25 @@ Release notes for the Access-Layer, including links to relevant JIRA trackers, c
 ## IMASPy 
 _IMASPy is a pure-python library to handle arbitrarily nested data structures. It is designed for interacting with Interface Data Structures (IDSs) as defined by the Integrated Modelling & Analysis Suite (IMAS) Data Model._
 
-...
+### [1.0.0](https://git.iter.org/projects/IMAS/repos/imaspy/browse?at=refs%2Ftags%2F1.0.0)
 
+This version was released on 19 January 2024 and was used during the 2-hour online advanced training (the training material is available as part of the documentation [here](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/IMASPy-doc/courses/advanced_user_training.html#advanced-imaspy)). It brings the following new features:
+
+- Supporting Access Layer 5.x: IMASPy can now work with Access Layer versions 4.11.x, 5.0.0 and 5.1.0
+- Adding [`imaspy.util.calc_hash`](https://git.iter.org/projects/IMAS/repos/imaspy/browse/imaspy/util.py#161) to calculate a hash of the data stored in an IDS
+- Updating command line interface. Use `imaspy --help` for more details
+```
+$ imaspy version: display IMASPy's version.
+$ imaspy print URI IDS: pretty print the contents of an IDS (requires AL 5.0 or newer).
+$ imaspy convert URI_IN DD_VERSION URI_OUT: convert all stored data in URI_IN to the data dictionary version DD_VERSION and store it in a new data entry URI_OUT (requires AL 5.1 or newer)
+```
+- Now `imaspy.DBEntry` can be used as Context Manager in a with-statement
+- Adding several new Exception types in the [`imaspy.exception`](https://git.iter.org/projects/IMAS/repos/imaspy/browse/imaspy/exception.py) module, which can be used to catch specific errors
+- Adding a new `autoconvert=False` keyword option to `DBEntry.get` and `DBEntry.get_slice` to obtain an IDS in exactly the same Data Dictionary version as it was stored in
+- Improved dictionary-like access in IDSs and metadata: `core_profiles["profiles_1d[0]/grid/rho_tor_norm"]` is equivalent to `core_profiles.profiles_1d[0].grid.rho_tor_norm`
+- Adding new method `DBEntry.list_all_occurrences` (requires AL >= 5.1) which lists all occurrences stored in the Data Entry for a given IDS name
+- Improving the IDS conversion by adding support for successive renames in Data Dictionary metadata
+- Support for the environment variable `IMAS_AL_SERIALIZER_DIR` and `IMASPY_LOGLEVEL`
 
 
 
@@ -77,15 +94,12 @@ This SDCC environment module is conservative in terms of the dependent libraries
 
 It will be updated to the lastest IMAS and Paraview (5.11.1) as the latter becomes available with the latest toolchain. 
 
-...
 
 
 ## IDStools
 _IDStools is a heterogeneous collection of Python scripts, modules and functions contributed by the community. Some tools are generic and acting at a database or IDS level (e.g. `db*` resp. `ids*`), and some tools are specific to a given IDS (e.g. `view*`). They may help users to explore and manipulate IMAS databases, data-entries and IDSs._
 
 
-
-## H&CD Workflow
 
 
 
