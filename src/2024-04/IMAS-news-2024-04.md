@@ -29,8 +29,7 @@ This seventh IMAS newsletter comes in addition to information available in the [
 
 
 ## Data-Dictionary
-_The Data-Dictionary is the representation in XML (+ a small Python module) of all Interface Data Structure (IDS) that compose the IMAS data model. It is the most important and least optional part of the IMAS infrastructure.
-Please refer to the [IDS discussion history](https://confluence.iter.org/display/IMP/IDS+discussion+history) table for more information about the changes described below and to find links to the relevant JIRA trackers and Bitbucket Pull Requests._
+_The Data-Dictionary is the representation in XML (+ a small Python module) of all Interface Data Structure (IDS) that compose the IMAS data model. It is the most important and least optional part of the IMAS infrastructure. Please refer to the [IDS discussion history](https://confluence.iter.org/display/IMP/IDS+discussion+history) table for more information about the changes described below and to find links to the relevant JIRA trackers and Bitbucket Pull Requests._
 
 ...
 
@@ -40,7 +39,14 @@ Please refer to the [IDS discussion history](https://confluence.iter.org/display
 _The Access-Layer library offers a multi-language API to read, write and manipulate data corresponding to IDSs of the Data-Dictionary. While there are other tools and libraries to manipulate IDSs (e.g. IMASPy and OMAS, both for Python), the Access-Layer is, as far as we know, the only solution that covers Fortran, C++, Python, Matlab and Java programming languages.
 Release notes for the Access-Layer, including links to relevant JIRA trackers, can be found [here](https://confluence.iter.org/display/IMP/Access+Layer)._
 
-...
+> **IMPORTANT**: the Access-Layer is now splitted into several new repositories (as usual access to these can be requested via the [servicedesk](https://jira.iter.org/servicedesk/customer/portal/1/create/257)):
+> 
+> - one for each high-level API (al-fortran, al-cpp, al-python, al-java, al-matlab, al-hdc),  
+> - one for the low-level and backends (al-lowlevel),
+> - one for shared assets (al-common),
+> - one for the plugins (al-plugins).
+
+
 
 
 
@@ -85,16 +91,46 @@ _IDStools is a heterogeneous collection of Python scripts, modules and functions
 
 # Ongoing developments
 
+## Update on Data-Dictionary 4
 
+... delayed to take into account more breaking changes + updated schedule + table
 
 
 
 
 # SDCC news (ITER's Scientific Data and Computing Center)
 
-## New environment
+## New OS environment and IT security policy
 
-RHEL9, additional login nodes, lmod, toolchain, ...
+Three years after the move to CentOS8 and the 2020b toolchain (based on GCC 10.2 and Python 3.8), the SDCC cluster is being updated to 
+Red Hat Enterprise Linux 9 (RHEL9). At a glance, the main changes will be the following:
+
+- The OS is based on GCC 11
+- The first default toolchain for which we are installing all scientific software is 2023b (GCC 13.2 and Python 3.11.6, Intel OneAPI compilers `ifx/icx` 2023.2)
+- There are two additional loging nodes: sdcc-login04 and sdcc-login05 (with new NoMachine server)
+- We are moving from Tcl modules into Lua ones (the default with EasyBuild, and which enables the powerful `module spider` search) 
+- Due to IT security enhancemenets, access to internet resources from batch nodes is not possible anymore, you will need to fetch all needed resources from a login node before submitting your job
+- Regular service window will be scheduled every three months, updating NoMachine and exposed servers to the latest releases
+- 160 new nodes are being added in two phases, resulting in a total of 7,540 additional cores
+
+First login and batch nodes are available already for you to test. We expect that some libraries and codes may require a few updates 
+(e.g. with [missing headers](https://gcc.gnu.org/gcc-13/porting_to.html)), so try to check the compilation of your codes as soon as possible. 
+
+The tentative roll-out plan for migrating all CentOS8 nodes to RHEL9 is the following:
+
+- April:
+   - Additions: Two new SDCC login nodes on RedHat 9 + 76 Gen11 nodes.
+   - New Nodes: 4 Gen9/10 nodes will be migrated to RedHat 9.
+   - Login Options: Choose between three existing CentOS nodes (to reach the legacy cluster) or two new RedHat 9 nodes (to reach the New RedHat cluster).
+- June:
+   - Additions: 80 new Gen11+ nodes on RedHat 9.
+   - OS Migration: One CentOS login node will be upgraded to RedHat 9.
+   - Node Distribution: Approximately 120 nodes on CentOS and 280 nodes on RedHat 9.
+   - CI Bamboo agents: 7 will be upgraded to RedHat 9.
+- August:
+   - Upgrade: All remaining nodes, CI bamboo agents, except for four Gen9/10 nodes and one login node.
+- November:
+   - Final Upgrades: All remaining nodes will be transitioned to RedHat 9.
 
 
 
