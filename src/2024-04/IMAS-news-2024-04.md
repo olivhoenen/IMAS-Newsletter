@@ -31,7 +31,36 @@ This seventh IMAS newsletter comes in addition to information available in the [
 ## Data Dictionary
 _The Data-Dictionary is the representation in XML (+ a small Python module) of all Interface Data Structure (IDS) that compose the IMAS data model. It is the most important and least optional part of the IMAS infrastructure. Please refer to the [IDS discussion history](https://confluence.iter.org/display/IMP/IDS+discussion+history) table for more information about the changes described below and to find links to the relevant JIRA trackers and Bitbucket Pull Requests._
 
-...
+### [3.41.0](https://git.iter.org/projects/IMAS/repos/data-dictionary/browse?at=refs%2Ftags%2F3.41.0)
+
+This version, released on 7 December 2023, comes with the new Sphinx-based documentation pages, you can find the latest releases [here](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/sphinx/latest.html). It comes with numerous new features:
+
+- a menu to switch between versions, including the current [`develop/3`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/sphinx/dev/index.html#/)
+- a [migration guide](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/sphinx/dev/generated/changelog/ids.html) that summarize changes (new IDSs, additions, removals and renamings in existing IDSs) between the current version and any past version
+- a [querying tool](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/sphinx/dev/qt.html) that helps searching through the descriptions, types and coordinates of the DD
+- embeds the [full GGD](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/sphinx/dev/ggd_guide/doc.html) documentation
+
+It also brings a new [`operational_instrumentation`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/sphinx/3.41/generated/ids/operational_instrumentation.html) IDS describing sensors for mechanical displacement, acceleration or strains.
+
+It extends the following IDSs:
+
+- [`core_sources`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/sphinx/3.41/generated/ids/core_sources.html#core_sources-source-profiles_1d-ion-particles_inside) adding the missing `particles_inside` and `power_inside` for ions
+- [`equilibrium`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/sphinx/3.41/generated/ids/equilibrium.html#equilibrium-time_slice-convergence-result) with a new identifier list to describe convergence result
+- [`ece`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/sphinx/3.41/generated/ids/ece.html#ece-channel-line_of_sight) with channel-specific line of sight
+- [`interferometer`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/sphinx/3.41/generated/ids/interferometer.html#interferometer-channel-n_e) with estimated `n_e` used by forward models
+
+If modifies the following IDS (this may require immediate action on codes that are using these structures):
+- [`core_transport`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/sphinx/3.41/generated/ids/core_transport.html#core-transport) with clarified IDS definition 
+- [`gyrokinetics_local`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/sphinx/3.41/generated/ids/gyrokinetics_local.html) fixing coordinates 
+- [`neutron_diagnostic`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/sphinx/3.41/generated/ids/neutron_diagnostic.html) with significant changes 
+- [`workflow`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/sphinx/3.41/generated/ids/workflow.html#workflow-time_loop-workflow_cycle-component-time_interval) disambiguating `time_interval`
+
+> **Compatibility note**: the removal of _unique_ tag in all identifier tables in DD 3.41.0 requires a patch in Fortran API to generate properly the identifier library (please use `AL >= 4.11.9` or `>= 5.1.0`)
+
+
+### [3.40.1](https://git.iter.org/projects/IMAS/repos/data-dictionary/browse?at=refs%2Ftags%2F3.40.1)
+
+This is a patch version released on 18 January 2024, which reverts the removal of the `closed` flag in the `wall` IDS done in 3.40.0.
 
 
 
@@ -39,15 +68,80 @@ _The Data-Dictionary is the representation in XML (+ a small Python module) of a
 _The Access Layer library offers a multi-language API to read, write and manipulate data corresponding to IDSs of the Data-Dictionary. While there are other tools and libraries to manipulate IDSs (e.g. IMASPy and OMAS, both for Python), the Access-Layer is, as far as we know, the only solution that covers Fortran, C++, Python, Matlab and Java programming languages.
 Release notes for the Access-Layer, including links to relevant JIRA trackers, can be found [here](https://confluence.iter.org/display/IMP/Access+Layer)._
 
-> **IMPORTANT**: the Access Layer is now splitted into several new repositories (as usual access to these can be requested via the [servicedesk](https://jira.iter.org/servicedesk/customer/portal/1/create/257)):
-> 
-> - one for each high-level API (al-fortran, al-cpp, al-python, al-java, al-matlab, al-hdc),  
-> - one for the low-level and backends (al-lowlevel),
-> - one for shared assets (al-common),
-> - one for the plugins (al-plugins).
+### Multi-repo
+
+In order to better control the development and release cycle for the various parts of the Access Layer, its historical repository (referred to as the mono-repo) is now devided into several repositories (as usual access to these can be requested via the [servicedesk](https://jira.iter.org/servicedesk/customer/portal/1/create/257)):
+
+- one for shared assets ([al-common](https://git.iter.org/projects/IMAS/repos/al-common/browse)),
+- one for the low-level functionalities and the optional backends ([al-core](https://git.iter.org/projects/IMAS/repos/al-core/browse)),
+- one for the optional plugins ([al-plugins](https://git.iter.org/projects/IMAS/repos/al-plugins/browse)),
+- one for each of the high-level APIs ([al-fortran](https://git.iter.org/projects/IMAS/repos/al-fortran/browse), [al-cpp](https://git.iter.org/projects/IMAS/repos/al-cpp/browse), [al-python](https://git.iter.org/projects/IMAS/repos/al-python/browse), [al-java](https://git.iter.org/projects/IMAS/repos/al-java/browse), [al-matlab](https://git.iter.org/projects/IMAS/repos/al-matlab/browse), [al-hdc](https://git.iter.org/projects/IMAS/repos/al-hdc/browse)).
+
+
+#### Installation and developer documentation
+
+A new build based on `CMake >= 3.16` was introduced with the new repositories and allows to easily install a single high-level API (e.g. `al-fortran` or `al-python`) together with its required dependencies: the `data-dictionary`, the `al-core` and `al-common`. Detailed information about the configuration, build and install for such flavor is available in the [documentation](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/ACCESS-LAYER-doc/fortran/dev/building_installing.html). More details for developers can be found in this [other page](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/ACCESS-LAYER-doc/fortran/dev/dev_guide.html).
+
+
+#### [al-common 1.0.1](https://git.iter.org/projects/IMAS/repos/al-common/browse?at=refs%2Ftags%2F1.0.1)
+
+
+#### [al-core 5.2.1](https://git.iter.org/projects/IMAS/repos/al-core/browse?at=refs%2Ftags%2F5.2.1)
+
+
+#### [al-fortran 5.2.0](https://git.iter.org/projects/IMAS/repos/al-fortran/browse?at=refs%2Ftags%2F5.2.0)
+
+
+#### [al-cpp 5.2.0](https://git.iter.org/projects/IMAS/repos/al-cpp/browse?at=refs%2Ftags%2F5.2.0)
+
+
+#### [al-python 5.2.0](https://git.iter.org/projects/IMAS/repos/al-python/browse?at=refs%2Ftags%2F5.2.0)
+
+
+#### [al-java 5.2.0](https://git.iter.org/projects/IMAS/repos/al-java/browse?at=refs%2Ftags%2F5.2.0)
+
+
+#### [al-matlab 5.2.0](https://git.iter.org/projects/IMAS/repos/al-matlab/browse?at=refs%2Ftags%2F5.2.0)
+
+
+#### [al-plugins 0.3.0](https://git.iter.org/projects/IMAS/repos/al-plugins/browse?at=refs%2Ftags%2F0.3.0)
+
+
+#### [al-hdc 0.0.2](https://git.iter.org/projects/IMAS/repos/al-hdc/browse?at=refs%2Ftags%2F0.0.2)
 
 
 
+### [Mono-repo](https://git.iter.org/projects/IMAS/repos/access-layer/browse)
+
+#### [5.1.1](https://git.iter.org/projects/IMAS/repos/access-layer/browse?at=refs%2Ftags%2F5.1.1)
+
+This patch was released on 19 March 2024 and fixes the following:
+
+- a compilation issue (conflicting typedef declaration) of the `HDF5 backend` with HDF5 >= 1.12
+- an error when compiling the Non-Backward-Compatible change (NBC) mechanism in the `Python interface` for the `neutron_diagnostics` in DD 3.41.0 
+
+> **Note**: further developments on the Access Layer 5 branch will only happen in the split repository version from now on.
+
+
+#### [4.11.10](https://git.iter.org/projects/IMAS/repos/access-layer/browse?at=refs%2Ftags%2F4.11.10)
+
+This bugfix version was released on 28 March 2024 and addresses the following issues:
+
+- a memory leak in the `Python interface` 
+- an error when compiling the Non-Backward-Compatible change (NBC) mechanism in the `Python interface` for the `neutron_diagnostics` in DD 3.41.0 
+- a bug in the `MDSplus backend` where some empty arrays of structure (AoS) are reported with a wrong size 
+- the lack of support in the `Matlab interface` for versions 2020a, 2022b, 2023a, 2023b 
+
+
+#### [4.11.9](https://git.iter.org/projects/IMAS/repos/access-layer/browse?at=refs%2Ftags%2F4.11.9)
+
+This bugfix version was released on 30 January 2024 and addresses the following issues:
+
+- a possible segmentation fault in the `HDF5 backend` when reading large string arrays
+- a bug in the `HDF5 backend` when appending slices with newly allocated elements 
+- a potential resource leak in `Java interface` 
+- an error in the generated code of the `Fortran interface` identifier library with DD >= 3.41.0 (removal of _unique_ attribute) 
+- a Makefile issue in the `Python interface`
 
 
 ## IMASPy 
@@ -71,28 +165,24 @@ $ imaspy convert URI_IN DD_VERSION URI_OUT: convert all stored data in URI_IN to
 - Improved dictionary-like access in IDSs and metadata: `core_profiles["profiles_1d[0]/grid/rho_tor_norm"]` is equivalent to `core_profiles.profiles_1d[0].grid.rho_tor_norm`
 - Adding new method `DBEntry.list_all_occurrences` (requires AL >= 5.1) which lists all occurrences stored in the Data Entry for a given IDS name
 - Improving the IDS conversion by adding support for successive renames in Data Dictionary metadata
-- Support for the environment variable `IMAS_AL_SERIALIZER_DIR` and `IMASPY_LOGLEVEL`
+- Support for new environment variables `IMAS_AL_SERIALIZER_DIR` and `IMASPY_LOGLEVEL` (more info [here](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/IMASPy-doc/configuring.html#configuring-imaspy))
 
 
 
 ## GGD-VTK 
 _GGD-VTK is a plugin that aims at importing and visualizing in Paraview any meshes stored in the Generalized Grid Description structures of the IDSs._
 
-We have released version 0.3.0 with several fixes and enhancements. Here are some highlights:
+### [0.3.0](https://git.iter.org/projects/IMEX/repos/ggd-vtk/browse?at=refs%2Ftags%2F0.3.0)
 
-* Display of `mhd` and `radiation` IDS has been improved: we can now explore most of the results from JOREK (special thanks to Javier Artola for his fixes and tests);
+This version was released on 26 March 2024 and contains the following fixes and enhancements:
+
+- Display of `mhd` and `radiation` IDS has been improved: we can now explore most of the results from JOREK (special thanks to Javier Artola for his fixes and test data);
 * Compatible with both Access Layer 4 and 5;
 * Units are now taken from the Data Dictionary.
 
-![Example of visualization of poloidal flux surfaces from a JOREK disruption simulation (pulse: `200000/1`, user: `artolaj`, DB: `JOREK_disruptions`).](mhd-ggd.png){width=85%}
+![Example of visualization of poloidal flux surfaces from a JOREK disruption simulation.](mhd-ggd.png){width=85%}
 
-You can use this version on SDCC by loading the environment module `GGD-VTK/0.3.0-foss-2020b` and then lauching ParaView. Under the menu item `Sources` you will find `VTKGGDTools` with a list of the IDS with GGD structures that you can read. 
-
-This SDCC environment module is conservative in terms of the dependent libraries it uses: ParaView 5.10, Access Layer 4.11. You can easily swap to Access Layer 5 using the `-f` switch:
-
-```> module swap -f IMAS/3.40.1-5.1.0-foss-2020b```
-
-It will be updated to the lastest IMAS and Paraview (5.11.1) as the latter becomes available with the latest toolchain. 
+You can use this version on SDCC by loading the environment module `GGD-VTK/0.3.0-foss-2020b` and then lauching ParaView. Under the menu item `Sources` you will find `VTKGGDTools` with a list of the IDS with GGD structures that you can read. This SDCC environment module is conservative in terms of the dependent libraries it uses: ParaView 5.10, Access Layer 4.11. You can easily swap to Access Layer 5 using the `-f` option `module switch -f IMAS/3.40.1-5.1.0-foss-2020b`. It will be updated to the lastest IMAS and Paraview (5.11.1) as the latter becomes available with the 2023b toolchain. 
 
 
 
@@ -119,7 +209,6 @@ _IDStools is a heterogeneous collection of Python scripts, modules and functions
 Three years after the move to CentOS8 and the 2020b toolchain (based on GCC 10.2 and Python 3.8), the SDCC cluster is being updated to 
 Red Hat Enterprise Linux 9 (RHEL9). At a glance, the main changes will be the following:
 
-- The OS is based on GCC 11
 - The first default toolchain for which we are installing all scientific software is 2023b (GCC 13.2 and Python 3.11.6, Intel OneAPI compilers `ifx/icx` 2023.2)
 - There are two additional loging nodes: sdcc-login04 and sdcc-login05 (with new NoMachine server)
 - We are moving from Tcl modules into Lua ones (the default with EasyBuild, and which enables the powerful `module spider` search) 
@@ -127,7 +216,7 @@ Red Hat Enterprise Linux 9 (RHEL9). At a glance, the main changes will be the fo
 - Regular service window will be scheduled every three months, updating NoMachine and exposed servers to the latest releases
 - 160 new nodes are being added in two phases, resulting in a total of 7,540 additional cores
 
-First login and batch nodes are available already for you to test. We expect that some libraries and codes may require a few updates 
+The first login and batch nodes are now available already for you to test. We expect that some libraries and codes may require a few updates 
 (e.g. with [missing headers](https://gcc.gnu.org/gcc-13/porting_to.html)), so try to check the compilation of your codes as soon as possible. 
 
 The tentative roll-out plan for migrating all CentOS8 nodes to RHEL9 is the following:
