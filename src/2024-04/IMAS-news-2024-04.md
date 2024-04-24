@@ -212,12 +212,16 @@ Red Hat Enterprise Linux 9 (RHEL9). At a glance, the main changes will be the fo
 - The first default toolchain for which we are installing all scientific software is 2023b (GCC 13.2 and Python 3.11.6, Intel OneAPI compilers `ifx/icx` 2023.2)
 - There are two additional loging nodes: sdcc-login04 and sdcc-login05 (with new NoMachine server)
 - We are moving from Tcl modules into Lua ones (the default with EasyBuild, and which enables the powerful `module spider` search) 
-- Due to IT security enhancemenets, access to internet resources from batch nodes is not possible anymore, you will need to fetch all needed resources from a login node before submitting your job
-- Regular service window will be scheduled every three months, updating NoMachine and exposed servers to the latest releases
 - 160 new nodes are being added in two phases, resulting in a total of 7,540 additional cores
 
 The first login and batch nodes are now available already for you to test. We expect that some libraries and codes may require a few updates 
 (e.g. with [missing headers](https://gcc.gnu.org/gcc-13/porting_to.html)), so try to check the compilation of your codes as soon as possible. 
+
+> **IT security update**: due to the increasing number of threats, overall IT security policy is being updated. For users of the SDCC cluster it has the following implications:
+>
+> - the access to internet resources from batch nodes is now impossible (you will need to fetch all needed resources from a login node before submitting your job)
+> - ssh port forwarding/tunneling is now disabled (use NX or hop from sdcc-login.iter.org onto one of the login nodes)
+> - regular service windows will be scheduled every three months, updating NoMachine and exposed servers to the latest releases (it will be announced in the hpc-users mailing list)
 
 The tentative roll-out plan for migrating all CentOS8 nodes to RHEL9 is the following:
 
@@ -241,19 +245,33 @@ The tentative roll-out plan for migrating all CentOS8 nodes to RHEL9 is the foll
 
 # Events and opportunities
 
+## Positions
+
+An ITER Project Associate (IPA) position advert was just published at [https://www.iter.org/jobs/](https://www.iter.org/jobs/ipa?id=624), to participate in the design and development of user interfaces (UI) for various plasma simulation codes in IMAS. Please forward this to potential candidates and relevant mailing lists, and don't hesitate to contact us at [imas-administration@iter.org](mailto:imas-administration@iter.org) for any questions.
+
+
+## Data Dictionary webinar: developer training (21 May 2024)
+
+The next IMAS webinar/training will focus on the development of the Data Dictionary (DD). It will happen on 21 May 2024 from 14:00 to 15:30 CEST. 
+It will target at guiding potential contributors towards implementing and submitting changes in existing IDSs, as well as designing new IDSs from scratch.
+We would also like to use this opportunity to gather your ideas about how the DD development and release cycle can be improved and lower the barrier 
+from contributors as well as reviewers from the community. 
+
+> **Where?** Building 72 room 2046 if you happen to be at the ITER Organization, or in Microsoft Teams, [click here to join the meeting](https://teams.microsoft.com/l/meetup-join/19%3ameeting_NzE2MmQ5ODAtNTBiMC00ZGZlLWJhY2UtMmE1ZWM4OTk3NDNl%40thread.v2/0?context=%7b%22Tid%22%3a%2209e89d02-ee53-4258-b2ed-0590d72a6f21%22%2c%22Oid%22%3a%2275e42c8f-3a75-4e3d-890e-990082762a57%22%7d) or [join on the web](https://www.microsoft.com/microsoft-teams/join-a-meeting) with meeting ID: `344 932 093 433` and passcode `VjrzEh`.
+
+
 
 ## Past events
 
 In case you've missed them, here is a quick summary and some resources from past events.
 
-### IMASPy advanced training (24 January 2024)
+### IMASPy advanced training 
 
-...
+An hybrid training on [IMASPy](https://git.iter.org/projects/IMAS/repos/imaspy/browse) occurred on 24 January 2024 and was given by M. Sebregts and D. v. Vugt from Ignition Computing. It focused on advanced features made available in the version [1.0.0](https://git.iter.org/projects/IMAS/repos/imaspy/browse?at=refs%2Ftags%2F1.0.0) such as working using multiple Data Dictionary versions, accessing their respective metadata and coordinates, computing hashes from IDS data, etc... Dedicated exercises are available as part of the documentation [here](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/IMASPy-doc/courses/advanced_user_training.html#advanced-imaspy).
 
+### iWrap basic training 
 
-### iWrap basic training (25 January 2024)
-
-...
+An hybrid tutorial on [iWrap](https://git.iter.org/projects/IMEX/repos/iwrap/browse) was held on 25 January 2024 and presented by A. Filipczak from PSNC. It focused on basic Python actor generation and usage from Fortran and C++ physics codes and used the version [0.9.2](https://git.iter.org/projects/IMEX/repos/iwrap/browse?at=refs%2Ftags%2F0.9.2). The tutorial instructions and material is available [here](https://git.iter.org/projects/IMEX/repos/iwrap/browse/tutorials) and will soon be integrated together with the rest of iWrap's [documentation](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/IWRAP-doc/index.html).
 
 
 
