@@ -21,7 +21,7 @@ urlcolor: magenta
 
 This seventh IMAS newsletter comes in addition to information available in the [Confluence pages](https://imas.iter.org) as well as announcements on the [imasusers' Slack](https://imasusers.slack.com). You can find all previous newsletters [here](https://confluence.iter.org/display/IMP/IMAS+Newsletter). 
 
-... 
+This newsletter coincide with the first release of the Access Layer after its splitting into multiple repositories. While this should have very little impact on users, we hope that this change will improve a lot its portability, flexibility and maintainability on the long term. We would like to take this opportunity to thank all the developers who contributed to this effort and in particular Maarten Sebregts who implemented the new build system based on CMake. 
 
 
 
@@ -80,10 +80,10 @@ In order to better control the development and release cycle for the various par
 
 #### Installation and developer documentation
 
-A new build based on `CMake >= 3.16` was introduced with the new repositories and allows to easily install a single high-level API (e.g. `al-fortran` or `al-python`) together with its required dependencies: the `data-dictionary`, the `al-core` and `al-common`. Detailed information about the configuration, build and install for such flavor is available in the [documentation](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/ACCESS-LAYER-doc/fortran/dev/building_installing.html). More details for developers can be found in this [other page](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/ACCESS-LAYER-doc/fortran/dev/dev_guide.html).
+A new build based on `CMake` was introduced with the new repositories. It allows to easily install the single high-level API of your choice (e.g. `al-fortran` or `al-python`) together with its required dependencies: the `data-dictionary`, the `al-core` and `al-common`. Detailed information about the configuration, build and install for such flavor is available in the [documentation](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/ACCESS-LAYER-doc/fortran/dev/building_installing.html). More details for developers can be found in this [other page](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/ACCESS-LAYER-doc/fortran/dev/dev_guide.html).
 
 
-#### [al-common 1.0.1](https://git.iter.org/projects/IMAS/repos/al-common/browse?at=refs%2Ftags%2F1.0.1)
+#### [al-common 1.0.2](https://git.iter.org/projects/IMAS/repos/al-common/browse?at=refs%2Ftags%2F1.0.2)
 
 
 #### [al-core 5.2.1](https://git.iter.org/projects/IMAS/repos/al-core/browse?at=refs%2Ftags%2F5.2.1)
@@ -185,10 +185,10 @@ This version was released on 26 March 2024 and contains the following fixes and 
 You can use this version on SDCC by loading the environment module `GGD-VTK/0.3.0-foss-2020b` and then lauching ParaView. Under the menu item `Sources` you will find `VTKGGDTools` with a list of the IDS with GGD structures that you can read. This SDCC environment module is conservative in terms of the dependent libraries it uses: ParaView 5.10, Access Layer 4.11. You can easily swap to Access Layer 5 using the `-f` option `module switch -f IMAS/3.40.1-5.1.0-foss-2020b`. It will be updated to the lastest IMAS and Paraview (5.11.1) as the latter becomes available with the 2023b toolchain. 
 
 
+## iWrap
+_iWrap is a Python tool that generates standardized IMAS actors around physics codes written in C++, Fortran or Python. Its light GUI facilitates the description of the physics codes requirements by the developers, and its modular design based on plugins allows various types of actors to be targeted._
 
-## IDStools
-_IDStools is a heterogeneous collection of Python scripts, modules and functions contributed by the community. Some tools are generic and acting at a database or IDS level (e.g. `db*` resp. `ids*`), and some tools are specific to a given IDS (e.g. `view*`). They may help users to explore and manipulate IMAS databases, data-entries and IDSs._
-
+### [0.9.3](https://git.iter.org/projects/IMEX/repos/iwrap/browse?at=refs%2Ftags%2F0.9.3)
 
 
 
@@ -214,8 +214,9 @@ Red Hat Enterprise Linux 9 (RHEL9). At a glance, the main changes will be the fo
 - We are moving from Tcl modules into Lua ones (the default with EasyBuild, and which enables the powerful `module spider` search) 
 - 160 new nodes are being added in two phases, resulting in a total of 7,540 additional cores
 
-The first login and batch nodes are now available already for you to test. We expect that some libraries and codes may require a few updates 
-(e.g. with [missing headers](https://gcc.gnu.org/gcc-13/porting_to.html)), so try to check the compilation of your codes as soon as possible. 
+While the entire migration will be completed by phases until Q4 2024, the first login and batch nodes are already available for you to test. 
+We expect that some libraries and codes may require a few updates (e.g. with [missing headers](https://gcc.gnu.org/gcc-13/porting_to.html)), 
+so try to check the compilation of your codes as soon as possible. 
 
 > **IT security update**: due to the increasing number of threats, overall IT security policy is being updated. For users of the SDCC cluster it has the following implications:
 >
@@ -223,21 +224,6 @@ The first login and batch nodes are now available already for you to test. We ex
 > - ssh port forwarding/tunneling is now disabled (use NX or hop from sdcc-login.iter.org onto one of the login nodes)
 > - regular service windows will be scheduled every three months, updating NoMachine and exposed servers to the latest releases (it will be announced in the hpc-users mailing list)
 
-The tentative roll-out plan for migrating all CentOS8 nodes to RHEL9 is the following:
-
-- April:
-   - Additions: Two new SDCC login nodes on RedHat 9 + 76 Gen11 nodes.
-   - New Nodes: 4 Gen9/10 nodes will be migrated to RedHat 9.
-   - Login Options: Choose between three existing CentOS nodes (to reach the legacy cluster) or two new RedHat 9 nodes (to reach the New RedHat cluster).
-- June:
-   - Additions: 80 new Gen11+ nodes on RedHat 9.
-   - OS Migration: One CentOS login node will be upgraded to RedHat 9.
-   - Node Distribution: Approximately 120 nodes on CentOS and 280 nodes on RedHat 9.
-   - CI Bamboo agents: 7 will be upgraded to RedHat 9.
-- August:
-   - Upgrade: All remaining nodes, CI bamboo agents, except for four Gen9/10 nodes and one login node.
-- November:
-   - Final Upgrades: All remaining nodes will be transitioned to RedHat 9.
 
 
 
@@ -245,9 +231,17 @@ The tentative roll-out plan for migrating all CentOS8 nodes to RHEL9 is the foll
 
 # Events and opportunities
 
-## Positions
+## IMAS IPA position
 
-An ITER Project Associate (IPA) position advert was just published at [https://www.iter.org/jobs/](https://www.iter.org/jobs/ipa?id=624), to participate in the design and development of user interfaces (UI) for various plasma simulation codes in IMAS. Please forward this to potential candidates and relevant mailing lists, and don't hesitate to contact us at [imas-administration@iter.org](mailto:imas-administration@iter.org) for any questions.
+An ITER Project Associate (IPA) position advert was just published at [https://www.iter.org/jobs/](https://www.iter.org/jobs/ipa?id=624), for a software developer who will participate in the design and development of user interfaces (UI) for various plasma simulation codes in IMAS. Please forward this to potential candidates and relevant mailing lists, and don't hesitate to contact us at [imas-administration@iter.org](mailto:imas-administration@iter.org) if you have any questions. The deadline for applications is 25 May 2024.
+
+
+## New regular meeting on experimental data mapping
+
+As a follow-up of the [first UDA data-mapping workshop](https://indico.iter.org/event/81/), we just launched a new regular meeting to discuss advances and issues in experimental data mapping into IMAS IDS. This 1-hour meeting is currently schedule on the 2nd Wednesday of the month at 14:00 CE(S)T (but keep an eye on the IMAS [calendar](https://confluence.iter.org/display/IMP/calendars) as some occurrences may be moved or cancelled, you can also contact [imas-administration@iter.org](mailto:imas-administration@iter.org) to receive an outlook invite for your agenda or to propose another time slot if this one is not convenient). The focus during these meetings will be to present and discuss IMAS tools that can support the data mapping efforts, bring issues and share tips when mapping the data, as well as sharing progress and priorities that will contribute to the validation of IMAS applications.
+
+> **Where?** You can join us on [imasusers](https://imasusers.slack.com) Slack in the channel `#data-mapping`, follow the meeting notes and resources in [Confluence](https://confluence.iter.org/display/IMP/Experimental+data+mapping+coordination+meeting) and join the monthly meetings in Teams (click [here to join](https://teams.microsoft.com/l/meetup-join/19%3ameeting_MmY2MzcxNzktZDg1Ny00ZmVhLWJlMWMtNTRkNWQ1MDI3OGFi%40thread.v2/0?context=%7b%22Tid%22%3a%2209e89d02-ee53-4258-b2ed-0590d72a6f21%22%2c%22Oid%22%3a%2275e42c8f-3a75-4e3d-890e-990082762a57%22%7d), or [join on the web] with meeting ID `375 246 759 300` and passcode `oficMj`).
+
 
 
 ## Data Dictionary webinar: developer training (21 May 2024)
@@ -279,6 +273,6 @@ An hybrid tutorial on [iWrap](https://git.iter.org/projects/IMEX/repos/iwrap/bro
 
 - Without an ITER account: You can interact with the IMAS user community on Slack [imasusers](https://imasusers.slack.com) (request access [here](https://join.slack.com/t/imasusers/shared_invite/zt-1c25gg4d1-rpiKnfQjIVBTBrAn37x~yA))
 - With an [ITER account](https://www.iter.org/accountcreation): You can follow and raise issues on JIRA: [https://jira.iter.org/projects/IMAS](https://jira.iter.org/projects/IMAS), and read documentation, tutorials and news on Confluence [https://imas.iter.org](https://imas.iter.org). You can also have access to the IO's [Git](https://git.iter.org) repositories and [CI](https://ci.iter.org) server. (Subject to being covered by a suitable IMAS Collaboration Agreement.)
-- Please contact us at [imas-support@iter.org](mailto:imas-support@iter.org) if you want to share contributions to IMAS with the rest of the community (user stories, published results, news and milestones on ongoing developments) or directly clone the [imas-newsletter](https://git.iter.org/projects/IMEX/repos/imas-newsletter) Git repository, make a branch, push your edits and create a pull-request to `develop` when ready.
+- Please contact us at [imas-support@iter.org](mailto:imas-support@iter.org) if you want to share contributions to IMAS with the rest of the community (user stories, published results, news and milestones on ongoing developments) or directly clone the [imas-newsletter](https://git.iter.org/projects/IMEX/repos/imas-newsletter) Git repository, make a branch, push your edits and create a pull-request to the targeted release branch when ready.
 
 The next newsletter is scheduled in August 2024.
