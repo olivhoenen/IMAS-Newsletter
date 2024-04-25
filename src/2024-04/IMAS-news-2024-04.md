@@ -29,7 +29,7 @@ This newsletter coincide with the first release of the Access Layer after its sp
 
 
 ## Data Dictionary
-_The Data-Dictionary is the representation in XML (+ a small Python module) of all Interface Data Structure (IDS) that compose the IMAS data model. It is the most important and least optional part of the IMAS infrastructure. Please refer to the [IDS discussion history](https://confluence.iter.org/display/IMP/IDS+discussion+history) table for more information about the changes described below and to find links to the relevant JIRA trackers and Bitbucket Pull Requests._
+_The Data Dictionary is the representation in XML (+ a small Python module) of all Interface Data Structure (IDS) that compose the IMAS data model. It is the most important and least optional part of the IMAS infrastructure. Please refer to the [IDS discussion history](https://confluence.iter.org/display/IMP/IDS+discussion+history) table for more information about the changes described below and to find links to the relevant JIRA trackers and Bitbucket Pull Requests._
 
 ### [3.41.0](https://git.iter.org/projects/IMAS/repos/data-dictionary/browse?at=refs%2Ftags%2F3.41.0)
 
@@ -65,8 +65,8 @@ This is a patch version released on 18 January 2024, which reverts the removal o
 
 
 ## Access Layer
-_The Access Layer library offers a multi-language API to read, write and manipulate data corresponding to IDSs of the Data-Dictionary. While there are other tools and libraries to manipulate IDSs (e.g. IMASPy and OMAS, both for Python), the Access-Layer is, as far as we know, the only solution that covers Fortran, C++, Python, Matlab and Java programming languages.
-Release notes for the Access-Layer, including links to relevant JIRA trackers, can be found [here](https://confluence.iter.org/display/IMP/Access+Layer)._
+_The Access Layer library offers a multi-language API to read, write and manipulate data corresponding to IDSs of the Data Dictionary. While there are other tools and libraries to manipulate IDSs (e.g. IMASPy and OMAS, both for Python), the Access Layer is, as far as we know, the only solution that covers Fortran, C++, Python, Matlab and Java programming languages.
+Release notes for the Access Layer, including links to relevant JIRA trackers, can be found [here](https://confluence.iter.org/display/IMP/Access+Layer)._
 
 ### Multi-repo
 
@@ -80,34 +80,57 @@ In order to better control the development and release cycle for the various par
 
 #### Installation and developer documentation
 
-A new build based on `CMake` was introduced with the new repositories. It allows to easily install the single high-level API of your choice (e.g. `al-fortran` or `al-python`) together with its required dependencies: the `data-dictionary`, the `al-core` and `al-common`. Detailed information about the configuration, build and install for such flavor is available in the [documentation](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/ACCESS-LAYER-doc/fortran/dev/building_installing.html). More details for developers can be found in this [other page](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/ACCESS-LAYER-doc/fortran/dev/dev_guide.html).
+A new build based on `CMake` was introduced with the new repositories. It allows to easily install the single high-level API of your choice (e.g. `al-fortran` or `al-python`) together with its required dependencies: the `data-dictionary`, the `al-core` and `al-common` (by default dependencies are obtained from the `main` branch). Detailed information about the configuration, build and install for such flavor is available in the [documentation](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/ACCESS-LAYER-doc/fortran/dev/building_installing.html). More details for developers can be found in this [other page](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/ACCESS-LAYER-doc/fortran/dev/dev_guide.html). 
+
+Work is also ongoing towards the installation of the various components and APIs of the Access Layer with EasyBuild scripts (see this [pull-request](https://git.iter.org/projects/IMEX/repos/easybuild-easyconfigs/pull-requests/310/overview)): with this approach, several environment modules will be created for each component, and a meta-module (`IMAS`) will be added on top. For those who prefer to keep using the `installer` to build the library and install a single `IMAS` module, a dedicated [installer branch](https://git.iter.org/projects/IMAS/repos/installer/browse?at=refs%2Fheads%2Ffeature%2Fal-split) was made.
 
 
 #### [al-common 1.0.2](https://git.iter.org/projects/IMAS/repos/al-common/browse?at=refs%2Ftags%2F1.0.2)
+_The `al-common` contains shared documentation and CMake scripts that will support the build and install of the various components and interfaces of the Access Layer._
+
+It contains the latest version of the shared documentation (not specific to a given language API) in `reStructuredText` format, CMake scripts to fetch and build dependent repositories and to properly find required third-party software (e.g. `MDSplus` and `SaxonHE`). It also introduces a minimal script `al_env.sh` that helps setting up your runtime environment (see [here](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/ACCESS-LAYER-doc/fortran/dev/building_installing.html#use-the-high-level-interface) for more information). 
 
 
 #### [al-core 5.2.1](https://git.iter.org/projects/IMAS/repos/al-core/browse?at=refs%2Ftags%2F5.2.1)
+_The al-core contains the core (formerly named "lowlevel") parts of the library, which does not depend on the Data Dictionary version, and includes the various backends for the access of data from a file-based, memory or network based storage. It is written in C++ and requires Boost._
+
+
 
 
 #### [al-fortran 5.2.0](https://git.iter.org/projects/IMAS/repos/al-fortran/browse?at=refs%2Ftags%2F5.2.0)
+_The al-fortran contains the Fortran API of the Access Layer. It depends on the Data Dictionary._
+
 
 
 #### [al-cpp 5.2.0](https://git.iter.org/projects/IMAS/repos/al-cpp/browse?at=refs%2Ftags%2F5.2.0)
+_The al-cpp contains the C++ API of the Access Layer. It depends on the Data Dictionary and requires Blitz++._
+
 
 
 #### [al-python 5.2.0](https://git.iter.org/projects/IMAS/repos/al-python/browse?at=refs%2Ftags%2F5.2.0)
+_The al-python contains the Python API of the Access Layer. It depends on the Data Dictionary and requires Numpy._
+
 
 
 #### [al-java 5.2.0](https://git.iter.org/projects/IMAS/repos/al-java/browse?at=refs%2Ftags%2F5.2.0)
+_The al-java contains the Java API of the Access Layer. It depends on the Data Dictionary._
+
 
 
 #### [al-matlab 5.2.0](https://git.iter.org/projects/IMAS/repos/al-matlab/browse?at=refs%2Ftags%2F5.2.0)
+_The al-matlab contains the Matlab API of the Access Layer. It depends on the Data Dictionary.
+
 
 
 #### [al-plugins 0.3.0](https://git.iter.org/projects/IMAS/repos/al-plugins/browse?at=refs%2Ftags%2F0.3.0)
+_The al-plugins contains various C++ plugins that can be attached to the processing of various IDS nodes. This intermediate level between the core and the high-level language API is still experimental._
+
 
 
 #### [al-hdc 0.0.2](https://git.iter.org/projects/IMAS/repos/al-hdc/browse?at=refs%2Ftags%2F0.0.2)
+_The al-hdc contains the Hierachical Data Container (HDC) C++ API of the Access Layer. It has bindings for Fortran, Java, Python and Matlab. It does not depend on the Data Dictionary. This interface and the underlying HDC library is still experimental._
+
+
 
 
 
@@ -154,11 +177,6 @@ This version was released on 19 January 2024 and was used during the 2-hour onli
 - Supporting Access Layer 5.x: IMASPy can now work with Access Layer versions 4.11.x, 5.0.0 and 5.1.0
 - Adding [`imaspy.util.calc_hash`](https://git.iter.org/projects/IMAS/repos/imaspy/browse/imaspy/util.py#161) to calculate a hash of the data stored in an IDS
 - Updating command line interface. Use `imaspy --help` for more details
-```
-$ imaspy version: display IMASPy's version.
-$ imaspy print URI IDS: pretty print the contents of an IDS (requires AL 5.0 or newer).
-$ imaspy convert URI_IN DD_VERSION URI_OUT: convert all stored data in URI_IN to the data dictionary version DD_VERSION and store it in a new data entry URI_OUT (requires AL 5.1 or newer)
-```
 - Now `imaspy.DBEntry` can be used as Context Manager in a with-statement
 - Adding several new Exception types in the [`imaspy.exception`](https://git.iter.org/projects/IMAS/repos/imaspy/browse/imaspy/exception.py) module, which can be used to catch specific errors
 - Adding a new `autoconvert=False` keyword option to `DBEntry.get` and `DBEntry.get_slice` to obtain an IDS in exactly the same Data Dictionary version as it was stored in
@@ -177,8 +195,8 @@ _GGD-VTK is a plugin that aims at importing and visualizing in Paraview any mesh
 This version was released on 26 March 2024 and contains the following fixes and enhancements:
 
 - Display of `mhd` and `radiation` IDS has been improved: we can now explore most of the results from JOREK (special thanks to Javier Artola for his fixes and test data);
-* Compatible with both Access Layer 4 and 5;
-* Units are now taken from the Data Dictionary.
+- Compatible with both Access Layer 4 and 5;
+- Units are now taken from the Data Dictionary.
 
 ![Example of visualization of poloidal flux surfaces from a JOREK disruption simulation.](mhd-ggd.png){width=85%}
 
@@ -188,16 +206,20 @@ You can use this version on SDCC by loading the environment module `GGD-VTK/0.3.
 ## iWrap
 _iWrap is a Python tool that generates standardized IMAS actors around physics codes written in C++, Fortran or Python. Its light GUI facilitates the description of the physics codes requirements by the developers, and its modular design based on plugins allows various types of actors to be targeted._
 
-### [0.9.3](https://git.iter.org/projects/IMEX/repos/iwrap/browse?at=refs%2Ftags%2F0.9.3)
+### [0.9.x](https://git.iter.org/projects/IMEX/repos/iwrap/browse?at=refs%2Ftags%2F0.9.3)
 
+This version 0.9 brings the basic tutorial material and adds tooltips into the GUI. The patches (0.9.3 was released on 12 April 2024) are addressing the following issues:
+
+- missing sources when entering debug mode (a regression introduced in version `0.8.x`)
+- wordwrap for strings in the actor YAML description that breaks some install of actors when using long paths
 
 
 
 # Ongoing developments
 
-## Update on Data-Dictionary 4
+## Update on Data Dictionary 4
 
-... delayed to take into account more breaking changes + updated schedule + table
+The implementation of the last changes is in progress, you can check the updated status in this [table](https://confluence.iter.org/display/IMP/Data+Dictionary+changes+for+major+version+4). The implementation of a conversion tool based on IMASPy has started to help you migrate some of your DD3 data into DD4. A first release candidate for DD4 shall be available in May and we expect ` 4.0.0` to be released this summer.
 
 
 
