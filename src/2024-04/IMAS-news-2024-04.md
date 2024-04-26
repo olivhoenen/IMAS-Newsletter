@@ -19,9 +19,9 @@ urlcolor: magenta
 
 # Introduction
 
-This seventh IMAS newsletter comes in addition to information available in the [Confluence pages](https://imas.iter.org) as well as announcements on the [imasusers' Slack](https://imasusers.slack.com). You can find all previous newsletters [here](https://confluence.iter.org/display/IMP/IMAS+Newsletter). 
+This seventh IMAS newsletter comes in addition to information available in the [Confluence pages](https://imas.iter.org) as well as announcements on the [imasusers' Slack](https://imasusers.slack.com). You can find all previous newsletters [here](https://confluence.iter.org/display/IMP/IMAS+Newsletter).
 
-This newsletter coincides with the first release of the Access Layer after its splitting into multiple repositories. While this should have very little impact on users, we hope that this change will improve its portability, flexibility and maintainability a lot in the long term. We would like to take this opportunity to thank all the developers who contributed to this effort and in particular Maarten Sebregts who implemented the new build system based on CMake. 
+This newsletter coincides with the first release of the Access Layer after its splitting into multiple repositories. While this should have very little impact on users, we hope that this change will improve its portability, flexibility and maintainability a lot in the long term. We would like to take this opportunity to thank all the developers who contributed to this effort and in particular Maarten Sebregts who implemented the new build system based on CMake.
 
 
 
@@ -33,14 +33,14 @@ _The Data Dictionary is the representation in XML (+ a small Python module) of a
 
 ### [3.41.0](https://git.iter.org/projects/IMAS/repos/data-dictionary/browse?at=refs%2Ftags%2F3.41.0)
 
-This version, released on 7 December 2023, comes with the new Sphinx-based documentation pages, you can find the latest releases [here](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/sphinx/latest.html). It comes with numerous new features:
+This version was released on 7 December 2023 and it comes with the new Sphinx-based documentation pages, of which you can find the latest releases [here](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/sphinx/latest.html). It introduces numerous new features:
 
 - a menu to switch between versions, including the current [`develop/3`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/sphinx/dev/index.html#/)
 - a [migration guide](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/sphinx/dev/generated/changelog/ids.html) that provides a summary of changes (new IDSs, additions, removals and renamings in existing IDSs) between the current version and any past version
 - a [querying tool](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/sphinx/dev/qt.html) that enables users to examine the descriptions, types, and coordinates of the DD
 - an embedding of the [full GGD](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/sphinx/dev/ggd_guide/doc.html) documentation
 
-It also brings a new [`operational_instrumentation`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/sphinx/3.41/generated/ids/operational_instrumentation.html) IDS describing sensors for mechanical displacement, acceleration or strains.
+It also brings a new [`operational_instrumentation`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/sphinx/3.41/generated/ids/operational_instrumentation.html) IDS describing sensors for mechanical displacement, acceleration and strains.
 
 It extends the following IDSs:
 
@@ -49,13 +49,13 @@ It extends the following IDSs:
 - [`ece`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/sphinx/3.41/generated/ids/ece.html#ece-channel-line_of_sight) with channel-specific line of sight
 - [`interferometer`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/sphinx/3.41/generated/ids/interferometer.html#interferometer-channel-n_e) with estimated `n_e` used by forward models
 
-If modifies the following IDS (this may require immediate action on codes that are using these structures):
-- [`core_transport`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/sphinx/3.41/generated/ids/core_transport.html#core-transport) with clarified IDS definition 
-- [`gyrokinetics_local`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/sphinx/3.41/generated/ids/gyrokinetics_local.html) fixing coordinates 
-- [`neutron_diagnostic`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/sphinx/3.41/generated/ids/neutron_diagnostic.html) with significant changes 
+If modifies the following IDS (this __may require immediate action__ on codes that are using these structures):
+- [`core_transport`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/sphinx/3.41/generated/ids/core_transport.html#core-transport) with clarified IDS definition
+- [`gyrokinetics_local`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/sphinx/3.41/generated/ids/gyrokinetics_local.html) fixing coordinates
+- [`neutron_diagnostic`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/sphinx/3.41/generated/ids/neutron_diagnostic.html) with significant changes
 - [`workflow`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/sphinx/3.41/generated/ids/workflow.html#workflow-time_loop-workflow_cycle-component-time_interval) disambiguating `time_interval`
 
-> **Compatibility note**: the removal of _unique_ tag in all identifier tables in DD 3.41.0 requires a patch in Fortran API to generate properly the identifier library (please use `AL >= 4.11.9` or `>= 5.1.0`)
+> **Compatibility note**: the removal of the _unique_ tag in all identifier tables in DD 3.41.0 requires a patch in Fortran API to generate properly the identifier library (please use `AL >= 4.11.9` or `>= 5.1.0`)
 
 
 ### [3.40.1](https://git.iter.org/projects/IMAS/repos/data-dictionary/browse?at=refs%2Ftags%2F3.40.1)
@@ -70,7 +70,7 @@ Release notes for the Access Layer, including links to relevant JIRA trackers, c
 
 ### Multi-repo
 
-In order to better control the development and release cycle for the various parts of the Access Layer, its historical repository (referred to as the mono-repo) is now divided into several repositories (as usual access to these can be requested via the [servicedesk](https://jira.iter.org/servicedesk/customer/portal/1/create/257)):
+In order to better control the development and release cycle for the various parts of the Access Layer, its historical repository (referred to as the mono-repo) is now divided into several repositories (as usual, access to these can be requested via the [servicedesk](https://jira.iter.org/servicedesk/customer/portal/1/create/257)):
 
 - one for shared assets ([al-common](https://git.iter.org/projects/IMAS/repos/al-common/browse)),
 - one for the core functionalities and optional backends ([al-core](https://git.iter.org/projects/IMAS/repos/al-core/browse)),
@@ -80,7 +80,7 @@ In order to better control the development and release cycle for the various par
 
 #### Installation and developer documentation
 
-A new build based on `CMake` was introduced with the new repositories. It allows users to easily install the single high-level API of your choice (e.g. `al-fortran` or `al-python`) together with its required dependencies: the `data-dictionary`, the `al-core` and `al-common` (by default dependencies are obtained from the `main` branch). Detailed information about the configuration, build and install is available in the [documentation](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/ACCESS-LAYER-doc/fortran/dev/building_installing.html). More details for developers can be found in this [other page](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/ACCESS-LAYER-doc/fortran/dev/dev_guide.html). 
+A new build based on `CMake` was introduced with the new repositories. It allows users to easily install the single high-level API of your choice (e.g. `al-fortran` or `al-python`) together with its required dependencies: the `data-dictionary`, the `al-core` and `al-common` (by default dependencies are obtained from the `main` branch). Detailed information about the configuration, build and install is available in the [documentation](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/ACCESS-LAYER-doc/fortran/dev/building_installing.html). More details for developers can be found in this [other page](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/ACCESS-LAYER-doc/fortran/dev/dev_guide.html).
 
 Work is also ongoing towards the installation of the various components and APIs of the Access Layer with EasyBuild scripts (see this [pull-request](https://git.iter.org/projects/IMEX/repos/easybuild-easyconfigs/pull-requests/310/overview)): with this approach, several environment modules will be created for each component, and a meta-module (`IMAS`) will be added on top. For those who prefer to keep using the `installer` to build the library and install a single `IMAS` module, a dedicated [installer branch](https://git.iter.org/projects/IMAS/repos/installer/browse?at=refs%2Fheads%2Ffeature%2Fal-split) was made.
 
@@ -88,7 +88,7 @@ Work is also ongoing towards the installation of the various components and APIs
 #### [al-common 1.0.2](https://git.iter.org/projects/IMAS/repos/al-common/browse?at=refs%2Ftags%2F1.0.2)
 _The `al-common` repository contains shared documentation and CMake scripts that will support the build and install of the various components and interfaces of the Access Layer._
 
-It contains the latest version of the shared documentation (not specific to a given language API) in `reStructuredText` format, CMake scripts to fetch and build dependent repositories and to properly find required third-party software (e.g. `MDSplus` and `SaxonHE`). It also introduces a minimal script `al_env.sh` that helps setting up your runtime environment (see [here](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/ACCESS-LAYER-doc/fortran/dev/building_installing.html#use-the-high-level-interface) for more information). 
+It contains the latest version of the shared documentation (not specific to a given language API) in `reStructuredText` format, CMake scripts to fetch and build dependent repositories and to properly find required third-party software (e.g. `MDSplus` and `SaxonHE`). It also introduces a minimal script `al_env.sh` that helps setting up your runtime environment (see [here](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/ACCESS-LAYER-doc/fortran/dev/building_installing.html#use-the-high-level-interface) for more information).
 
 
 #### [al-core 5.2.2](https://git.iter.org/projects/IMAS/repos/al-core/browse?at=refs%2Ftags%2F5.2.2)
@@ -141,7 +141,7 @@ _The al-hdc repository contains the Hierachical Data Container (HDC) C++ API of 
 This patch was released on 19 March 2024 and fixes the following:
 
 - a compilation issue (conflicting typedef declaration) of the `HDF5 backend` with HDF5 >= 1.12
-- an error when compiling the Non-Backward-Compatible change (NBC) mechanism in the `Python interface` for the `neutron_diagnostics` in DD 3.41.0 
+- an error when compiling the Non-Backward-Compatible change (NBC) mechanism in the `Python interface` for the `neutron_diagnostics` in DD 3.41.0
 
 > **Note**: further developments on the Access Layer 5 branch will only happen in the split repository version from now on.
 
@@ -150,10 +150,10 @@ This patch was released on 19 March 2024 and fixes the following:
 
 This bugfix version was released on 28 March 2024 and addresses the following issues:
 
-- a memory leak in the `Python interface` 
-- an error when compiling the Non-Backward-Compatible change (NBC) mechanism in the `Python interface` for the `neutron_diagnostics` in DD 3.41.0 
-- a bug in the `MDSplus backend` where some empty arrays of structure (AoS) are reported with a wrong size 
-- the lack of support in the `Matlab interface` for versions 2020a, 2022b, 2023a, 2023b 
+- a memory leak in the `Python interface`
+- an error when compiling the Non-Backward-Compatible change (NBC) mechanism in the `Python interface` for the `neutron_diagnostics` in DD 3.41.0
+- a bug in the `MDSplus backend` where some empty arrays of structure (AoS) are reported with a wrong size
+- the lack of support in the `Matlab interface` for versions 2020a, 2022b, 2023a, 2023b
 
 
 #### [4.11.9](https://git.iter.org/projects/IMAS/repos/access-layer/browse?at=refs%2Ftags%2F4.11.9)
@@ -161,13 +161,13 @@ This bugfix version was released on 28 March 2024 and addresses the following is
 This bugfix version was released on 30 January 2024 and addresses the following issues:
 
 - a possible segmentation fault in the `HDF5 backend` when reading large string arrays
-- a bug in the `HDF5 backend` when appending slices with newly allocated elements 
-- a potential resource leak in `Java interface` 
-- an error in the generated code of the `Fortran interface` identifier library with DD >= 3.41.0 (removal of _unique_ attribute) 
+- a bug in the `HDF5 backend` when appending slices with newly allocated elements
+- a potential resource leak in `Java interface`
+- an error in the generated code of the `Fortran interface` identifier library with DD >= 3.41.0 (removal of _unique_ attribute)
 - a Makefile issue in the `Python interface`
 
 
-## IMASPy 
+## IMASPy
 _IMASPy is a pure-python library to handle arbitrarily nested data structures. It is designed for interacting with Interface Data Structures (IDSs) as defined by the Integrated Modelling & Analysis Suite (IMAS) Data Model._
 
 ### [1.0.0](https://git.iter.org/projects/IMAS/repos/imaspy/browse?at=refs%2Ftags%2F1.0.0)
@@ -187,7 +187,7 @@ This version was released on 19 January 2024 and was used during the 2-hour onli
 
 
 
-## GGD-VTK 
+## GGD-VTK
 _GGD-VTK is a plugin that aims at importing and visualizing in Paraview any meshes stored in the Generalized Grid Description structures of the IDSs._
 
 ### [0.3.0](https://git.iter.org/projects/IMEX/repos/ggd-vtk/browse?at=refs%2Ftags%2F0.3.0)
@@ -200,7 +200,7 @@ This version was released on 26 March 2024 and contains the following fixes and 
 
 ![Example of visualization of poloidal flux surfaces from a JOREK disruption simulation.](mhd-ggd.png){width=85%}
 
-You can use this version on SDCC by loading the environment module `GGD-VTK/0.3.0-foss-2020b` and then launching ParaView. Under the menu item `Sources` you will find `VTKGGDTools` with a list of the IDS with GGD structures that you can read. This SDCC environment module is conservative in terms of the dependent libraries it uses: ParaView 5.10, Access Layer 4.11. You can easily swap to Access Layer 5 using the `-f` option `module switch -f IMAS/3.40.1-5.1.0-foss-2020b`. It will be updated to the latest IMAS and Paraview (5.11.1) as the latter becomes available with the 2023b toolchain. 
+You can use this version on SDCC by loading the environment module `GGD-VTK/0.3.0-foss-2020b` and then launching ParaView. Under the menu item `Sources` you will find `VTKGGDTools` with a list of the IDS with GGD structures that you can read. This SDCC environment module is conservative in terms of the dependent libraries it uses: ParaView 5.10, Access Layer 4.11. You can easily swap to Access Layer 5 using the `-f` option `module switch -f IMAS/3.40.1-5.1.0-foss-2020b`. It will be updated to the latest IMAS and Paraview (5.12) as the latter becomes available with the 2023b toolchain.
 
 
 ## iWrap
@@ -228,17 +228,17 @@ The implementation of the last changes is in progress, you can check the updated
 
 ## New OS environment and IT security policy
 
-Three years after the move to CentOS8 and the 2020b toolchain (based on GCC 10.2 and Python 3.8), the SDCC cluster is being updated to 
+Three years after the move to CentOS8 and the 2020b toolchain (based on GCC 10.2 and Python 3.8), the SDCC cluster is being updated to
 Red Hat Enterprise Linux 9 (RHEL9). At a glance, the main changes will be the following:
 
 - The first default toolchain for which we are installing all scientific software is 2023b (GCC 13.2 and Python 3.11.6, Intel OneAPI compilers `ifx/icx` 2023.2)
 - There are two additional login nodes: sdcc-login04 and sdcc-login05 (with new NoMachine server)
-- We are moving from Tcl modules into Lua ones (the default with EasyBuild, and which enables the powerful `module spider` search) 
+- We are moving from Tcl environment modules into Lua ones (the default with EasyBuild, and which enables the powerful `module spider` search)
 - 160 new nodes are being added in two phases, resulting in a total of 7,540 additional cores
 
-While the entire migration will be completed by phases until Q4 2024, the first login and batch nodes are already available for you to test. 
-We expect that some libraries and codes may require a few updates (e.g. with [missing headers](https://gcc.gnu.org/gcc-13/porting_to.html)), 
-so try to check the compilation of your codes as soon as possible. 
+While the entire migration will be completed by phases until Q4 2024, the first login and batch nodes are already available for you to test.
+We expect that some libraries and codes may require a few updates (e.g. with [missing headers](https://gcc.gnu.org/gcc-13/porting_to.html)),
+so try to check the compilation of your codes as soon as possible.
 
 > **IT security update**: due to the increasing number of threats, overall IT security policy is being updated. For users of the SDCC cluster it has the following implications:
 >
@@ -260,18 +260,18 @@ An ITER Project Associate (IPA) position advert was just published at [https://w
 
 ## New regular meeting on experimental data mapping
 
-As a follow-up of the [first UDA data-mapping workshop](https://indico.iter.org/event/81/), we just launched a new regular meeting to discuss advances and issues in experimental data mapping into IMAS IDS. This 1-hour meeting is currently scheduled on the 2nd Wednesday of each month at 14:00 CE(S)T (but keep an eye on the IMAS [calendar](https://confluence.iter.org/display/IMP/calendars) as some occurrences may be moved or cancelled. You can also contact [imas-administration@iter.org](mailto:imas-administration@iter.org) to receive an outlook invite for your agenda or to propose another time slot if this one is not convenient). The focus during these meetings is to present and discuss IMAS tools that can support the data mapping efforts, bring issues and share tips when mapping the data, as well as sharing progress and priorities that will contribute to the validation of IMAS applications.
+As a follow-up of the [first UDA data-mapping workshop](https://indico.iter.org/event/81/), we just launched a new regular meeting to discuss advances and issues in experimental data mapping into IMAS IDS. This 1-hour meeting is currently scheduled on the 2nd Wednesday of each month at 14:00 CE(S)T (but keep an eye on the IMAS [calendar](https://confluence.iter.org/display/IMP/calendars) as some occurrences may be moved or cancelled; you can also contact [imas-administration@iter.org](mailto:imas-administration@iter.org) to receive an outlook invite for your agenda or to propose another time slot if this one is not convenient). The focus during these meetings is to present and discuss IMAS tools that can support the data mapping efforts, bring issues and share tips when mapping the data, as well as sharing progress and priorities that will contribute to the validation of IMAS applications.
 
-> **Where?** You can join us on [imasusers](https://imasusers.slack.com) Slack in the channel `#data-mapping`, follow the meeting notes and resources in [Confluence](https://confluence.iter.org/display/IMP/Experimental+data+mapping+coordination+meeting) and join the monthly meetings in Teams (click [here to join](https://teams.microsoft.com/l/meetup-join/19%3ameeting_MmY2MzcxNzktZDg1Ny00ZmVhLWJlMWMtNTRkNWQ1MDI3OGFi%40thread.v2/0?context=%7b%22Tid%22%3a%2209e89d02-ee53-4258-b2ed-0590d72a6f21%22%2c%22Oid%22%3a%2275e42c8f-3a75-4e3d-890e-990082762a57%22%7d), or [join on the web] with meeting ID `375 246 759 300` and passcode `oficMj`).
+> **Where?** You can join us on [imasusers](https://imasusers.slack.com) Slack in the channel `#data-mapping`, follow the meeting notes and resources in [Confluence](https://confluence.iter.org/display/IMP/Experimental+data+mapping+coordination+meeting) and join the monthly meetings in Teams (click [here to join](https://teams.microsoft.com/l/meetup-join/19%3ameeting_MmY2MzcxNzktZDg1Ny00ZmVhLWJlMWMtNTRkNWQ1MDI3OGFi%40thread.v2/0?context=%7b%22Tid%22%3a%2209e89d02-ee53-4258-b2ed-0590d72a6f21%22%2c%22Oid%22%3a%2275e42c8f-3a75-4e3d-890e-990082762a57%22%7d), or [join on the web](https://www.microsoft.com/microsoft-teams/join-a-meeting) with meeting ID `375 246 759 300` and passcode `oficMj`).
 
 
 
 ## Data Dictionary webinar: developer training (21 May 2024)
 
-The next IMAS webinar/training will focus on the development of the Data Dictionary (DD). It will happen on 21 May 2024 from 14:00 to 15:30 CEST. 
+The next IMAS webinar/training will focus on the development of the Data Dictionary (DD). It will happen on 21 May 2024 from 14:00 to 15:30 CEST.
 It will aim at guiding potential contributors towards implementing and submitting changes to existing IDSs, as well as designing new IDSs from scratch.
-We would also like to use this opportunity to gather your ideas about how the DD development and release cycle can be improved and lower the barrier 
-from contributors as well as reviewers from the community. 
+We would also like to use this opportunity to gather your ideas about how the DD development and release cycle can be improved and lower the barrier
+from contributors as well as reviewers from the community.
 
 > **Where?** Building 72 room 2046 if you happen to be at the ITER Organization, or in Microsoft Teams, [click here to join the meeting](https://teams.microsoft.com/l/meetup-join/19%3ameeting_NzE2MmQ5ODAtNTBiMC00ZGZlLWJhY2UtMmE1ZWM4OTk3NDNl%40thread.v2/0?context=%7b%22Tid%22%3a%2209e89d02-ee53-4258-b2ed-0590d72a6f21%22%2c%22Oid%22%3a%2275e42c8f-3a75-4e3d-890e-990082762a57%22%7d) or [join on the web](https://www.microsoft.com/microsoft-teams/join-a-meeting) with meeting ID: `344 932 093 433` and passcode `VjrzEh`.
 
@@ -281,11 +281,11 @@ from contributors as well as reviewers from the community.
 
 In case you've missed them, here is a quick summary and some resources from past events.
 
-### IMASPy advanced training 
+### IMASPy advanced training
 
 An hybrid training on [IMASPy](https://git.iter.org/projects/IMAS/repos/imaspy/browse) occurred on 24 January 2024 and was given by M. Sebregts and D. v. Vugt from Ignition Computing. It focused on advanced features made available in the version [1.0.0](https://git.iter.org/projects/IMAS/repos/imaspy/browse?at=refs%2Ftags%2F1.0.0) such as working using multiple Data Dictionary versions, accessing their respective metadata and coordinates, computing hashes from IDS data, etc... Dedicated exercises are available as part of the documentation [here](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/IMASPy-doc/courses/advanced_user_training.html#advanced-imaspy).
 
-### iWrap basic training 
+### iWrap basic training
 
 An hybrid tutorial on [iWrap](https://git.iter.org/projects/IMEX/repos/iwrap/browse) was held on 25 January 2024 and presented by A. Filipczak from PSNC. It focused on basic Python actor generation and usage from Fortran and C++ physics codes and used the version [0.9.2](https://git.iter.org/projects/IMEX/repos/iwrap/browse?at=refs%2Ftags%2F0.9.2). The tutorial instructions and material is available [here](https://git.iter.org/projects/IMEX/repos/iwrap/browse/tutorials) and will soon be integrated together with the rest of iWrap's [documentation](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/IWRAP-doc/index.html).
 
@@ -297,4 +297,4 @@ An hybrid tutorial on [iWrap](https://git.iter.org/projects/IMEX/repos/iwrap/bro
 - With an [ITER account](https://www.iter.org/accountcreation): You can follow and raise issues on JIRA: [https://jira.iter.org/projects/IMAS](https://jira.iter.org/projects/IMAS), and read documentation, tutorials and news on Confluence [https://imas.iter.org](https://imas.iter.org). You can also have access to the IO's [Git](https://git.iter.org) repositories and [CI](https://ci.iter.org) server. (Subject to being covered by a suitable IMAS Collaboration Agreement.)
 - Please contact us at [imas-support@iter.org](mailto:imas-support@iter.org) if you want to share contributions to IMAS with the rest of the community (user stories, published results, news and milestones on ongoing developments) or directly clone the [imas-newsletter](https://git.iter.org/projects/IMEX/repos/imas-newsletter) Git repository, make a branch, push your edits and create a pull-request to the targeted release branch when ready.
 
-The next newsletter is scheduled in August 2024.
+The next newsletter is scheduled for August 2024.
