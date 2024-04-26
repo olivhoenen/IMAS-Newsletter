@@ -21,7 +21,7 @@ urlcolor: magenta
 
 This seventh IMAS newsletter comes in addition to information available in the [Confluence pages](https://imas.iter.org) as well as announcements on the [imasusers' Slack](https://imasusers.slack.com). You can find all previous newsletters [here](https://confluence.iter.org/display/IMP/IMAS+Newsletter). 
 
-This newsletter coincide with the first release of the Access Layer after its splitting into multiple repositories. While this should have very little impact on users, we hope that this change will improve a lot its portability, flexibility and maintainability on the long term. We would like to take this opportunity to thank all the developers who contributed to this effort and in particular Maarten Sebregts who implemented the new build system based on CMake. 
+This newsletter coincides with the first release of the Access Layer after its splitting into multiple repositories. While this should have very little impact on users, we hope that this change will improve its portability, flexibility and maintainability a lot in the long term. We would like to take this opportunity to thank all the developers who contributed to this effort and in particular Maarten Sebregts who implemented the new build system based on CMake. 
 
 
 
@@ -29,16 +29,16 @@ This newsletter coincide with the first release of the Access Layer after its sp
 
 
 ## Data Dictionary
-_The Data Dictionary is the representation in XML (+ a small Python module) of all Interface Data Structure (IDS) that compose the IMAS data model. It is the most important and least optional part of the IMAS infrastructure. Please refer to the [IDS discussion history](https://confluence.iter.org/display/IMP/IDS+discussion+history) table for more information about the changes described below and to find links to the relevant JIRA trackers and Bitbucket Pull Requests._
+_The Data Dictionary is the representation in XML (+ a small Python module) of all Interface Data Structures (IDSs) that compose the IMAS data model. It is the most important and least optional part of the IMAS infrastructure. Please refer to the [IDS discussion history](https://confluence.iter.org/display/IMP/IDS+discussion+history) table for more information about the changes described below and to find links to the relevant JIRA trackers and Bitbucket Pull Requests._
 
 ### [3.41.0](https://git.iter.org/projects/IMAS/repos/data-dictionary/browse?at=refs%2Ftags%2F3.41.0)
 
 This version, released on 7 December 2023, comes with the new Sphinx-based documentation pages, you can find the latest releases [here](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/sphinx/latest.html). It comes with numerous new features:
 
 - a menu to switch between versions, including the current [`develop/3`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/sphinx/dev/index.html#/)
-- a [migration guide](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/sphinx/dev/generated/changelog/ids.html) that summarize changes (new IDSs, additions, removals and renamings in existing IDSs) between the current version and any past version
-- a [querying tool](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/sphinx/dev/qt.html) that helps searching through the descriptions, types and coordinates of the DD
-- embeds the [full GGD](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/sphinx/dev/ggd_guide/doc.html) documentation
+- a [migration guide](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/sphinx/dev/generated/changelog/ids.html) that provides a summary of changes (new IDSs, additions, removals and renamings in existing IDSs) between the current version and any past version
+- a [querying tool](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/sphinx/dev/qt.html) that enables users to examine the descriptions, types, and coordinates of the DD
+- an embedding of the [full GGD](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/sphinx/dev/ggd_guide/doc.html) documentation
 
 It also brings a new [`operational_instrumentation`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/sphinx/3.41/generated/ids/operational_instrumentation.html) IDS describing sensors for mechanical displacement, acceleration or strains.
 
@@ -60,7 +60,7 @@ If modifies the following IDS (this may require immediate action on codes that a
 
 ### [3.40.1](https://git.iter.org/projects/IMAS/repos/data-dictionary/browse?at=refs%2Ftags%2F3.40.1)
 
-This is a patch version released on 18 January 2024, which reverts the removal of the `closed` flag in the `wall` IDS done in 3.40.0.
+This is a patch version released on 18 January 2024, which introduces back the `closed` flag that was removed from the `wall` IDS in version `3.40.0`.
 
 
 
@@ -70,65 +70,65 @@ Release notes for the Access Layer, including links to relevant JIRA trackers, c
 
 ### Multi-repo
 
-In order to better control the development and release cycle for the various parts of the Access Layer, its historical repository (referred to as the mono-repo) is now devided into several repositories (as usual access to these can be requested via the [servicedesk](https://jira.iter.org/servicedesk/customer/portal/1/create/257)):
+In order to better control the development and release cycle for the various parts of the Access Layer, its historical repository (referred to as the mono-repo) is now divided into several repositories (as usual access to these can be requested via the [servicedesk](https://jira.iter.org/servicedesk/customer/portal/1/create/257)):
 
 - one for shared assets ([al-common](https://git.iter.org/projects/IMAS/repos/al-common/browse)),
-- one for the low-level functionalities and the optional backends ([al-core](https://git.iter.org/projects/IMAS/repos/al-core/browse)),
+- one for the core functionalities and optional backends ([al-core](https://git.iter.org/projects/IMAS/repos/al-core/browse)),
 - one for the optional plugins ([al-plugins](https://git.iter.org/projects/IMAS/repos/al-plugins/browse)),
 - one for each of the high-level APIs ([al-fortran](https://git.iter.org/projects/IMAS/repos/al-fortran/browse), [al-cpp](https://git.iter.org/projects/IMAS/repos/al-cpp/browse), [al-python](https://git.iter.org/projects/IMAS/repos/al-python/browse), [al-java](https://git.iter.org/projects/IMAS/repos/al-java/browse), [al-matlab](https://git.iter.org/projects/IMAS/repos/al-matlab/browse), [al-hdc](https://git.iter.org/projects/IMAS/repos/al-hdc/browse)).
 
 
 #### Installation and developer documentation
 
-A new build based on `CMake` was introduced with the new repositories. It allows to easily install the single high-level API of your choice (e.g. `al-fortran` or `al-python`) together with its required dependencies: the `data-dictionary`, the `al-core` and `al-common` (by default dependencies are obtained from the `main` branch). Detailed information about the configuration, build and install for such flavor is available in the [documentation](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/ACCESS-LAYER-doc/fortran/dev/building_installing.html). More details for developers can be found in this [other page](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/ACCESS-LAYER-doc/fortran/dev/dev_guide.html). 
+A new build based on `CMake` was introduced with the new repositories. It allows users to easily install the single high-level API of your choice (e.g. `al-fortran` or `al-python`) together with its required dependencies: the `data-dictionary`, the `al-core` and `al-common` (by default dependencies are obtained from the `main` branch). Detailed information about the configuration, build and install is available in the [documentation](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/ACCESS-LAYER-doc/fortran/dev/building_installing.html). More details for developers can be found in this [other page](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/ACCESS-LAYER-doc/fortran/dev/dev_guide.html). 
 
 Work is also ongoing towards the installation of the various components and APIs of the Access Layer with EasyBuild scripts (see this [pull-request](https://git.iter.org/projects/IMEX/repos/easybuild-easyconfigs/pull-requests/310/overview)): with this approach, several environment modules will be created for each component, and a meta-module (`IMAS`) will be added on top. For those who prefer to keep using the `installer` to build the library and install a single `IMAS` module, a dedicated [installer branch](https://git.iter.org/projects/IMAS/repos/installer/browse?at=refs%2Fheads%2Ffeature%2Fal-split) was made.
 
 
 #### [al-common 1.0.2](https://git.iter.org/projects/IMAS/repos/al-common/browse?at=refs%2Ftags%2F1.0.2)
-_The `al-common` contains shared documentation and CMake scripts that will support the build and install of the various components and interfaces of the Access Layer._
+_The `al-common` repository contains shared documentation and CMake scripts that will support the build and install of the various components and interfaces of the Access Layer._
 
 It contains the latest version of the shared documentation (not specific to a given language API) in `reStructuredText` format, CMake scripts to fetch and build dependent repositories and to properly find required third-party software (e.g. `MDSplus` and `SaxonHE`). It also introduces a minimal script `al_env.sh` that helps setting up your runtime environment (see [here](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Code%20Documentation/ACCESS-LAYER-doc/fortran/dev/building_installing.html#use-the-high-level-interface) for more information). 
 
 
-#### [al-core 5.2.1](https://git.iter.org/projects/IMAS/repos/al-core/browse?at=refs%2Ftags%2F5.2.1)
-_The al-core contains the core (formerly named "lowlevel") parts of the library, which does not depend on the Data Dictionary version, and includes the various backends for the access of data from a file-based, memory or network based storage. It is written in C++ and requires Boost._
+#### [al-core 5.2.2](https://git.iter.org/projects/IMAS/repos/al-core/browse?at=refs%2Ftags%2F5.2.2)
+_The al-core repository contains the core (formerly named "lowlevel") parts of the library, which do not depend on the Data Dictionary version, and includes the various backends for the access of data from a file-based, memory or network based storage. It is written in C++ and requires Boost._
 
 
 
 
-#### [al-fortran 5.2.0](https://git.iter.org/projects/IMAS/repos/al-fortran/browse?at=refs%2Ftags%2F5.2.0)
-_The al-fortran contains the Fortran API of the Access Layer. It depends on the Data Dictionary._
+#### [al-fortran 5.2.1](https://git.iter.org/projects/IMAS/repos/al-fortran/browse?at=refs%2Ftags%2F5.2.1)
+_The al-fortran repository contains the Fortran API of the Access Layer. It depends on the Data Dictionary._
 
 
 
-#### [al-cpp 5.2.0](https://git.iter.org/projects/IMAS/repos/al-cpp/browse?at=refs%2Ftags%2F5.2.0)
-_The al-cpp contains the C++ API of the Access Layer. It depends on the Data Dictionary and requires Blitz++._
+#### [al-cpp 5.2.1](https://git.iter.org/projects/IMAS/repos/al-cpp/browse?at=refs%2Ftags%2F5.2.1)
+_The al-cpp repository contains the C++ API of the Access Layer. It depends on the Data Dictionary and requires Blitz++._
 
 
 
-#### [al-python 5.2.0](https://git.iter.org/projects/IMAS/repos/al-python/browse?at=refs%2Ftags%2F5.2.0)
-_The al-python contains the Python API of the Access Layer. It depends on the Data Dictionary and requires Numpy._
+#### [al-python 5.2.1](https://git.iter.org/projects/IMAS/repos/al-python/browse?at=refs%2Ftags%2F5.2.1)
+_The al-python repository contains the Python API of the Access Layer. It depends on the Data Dictionary and requires Numpy._
 
 
 
-#### [al-java 5.2.0](https://git.iter.org/projects/IMAS/repos/al-java/browse?at=refs%2Ftags%2F5.2.0)
-_The al-java contains the Java API of the Access Layer. It depends on the Data Dictionary._
+#### [al-java 5.2.1](https://git.iter.org/projects/IMAS/repos/al-java/browse?at=refs%2Ftags%2F5.2.1)
+_The al-java repository contains the Java API of the Access Layer. It depends on the Data Dictionary._
 
 
 
-#### [al-matlab 5.2.0](https://git.iter.org/projects/IMAS/repos/al-matlab/browse?at=refs%2Ftags%2F5.2.0)
-_The al-matlab contains the Matlab API of the Access Layer. It depends on the Data Dictionary.
+#### [al-matlab 5.2.1](https://git.iter.org/projects/IMAS/repos/al-matlab/browse?at=refs%2Ftags%2F5.2.1)
+_The al-matlab repository contains the Matlab API of the Access Layer. It depends on the Data Dictionary._
 
 
 
 #### [al-plugins 0.3.0](https://git.iter.org/projects/IMAS/repos/al-plugins/browse?at=refs%2Ftags%2F0.3.0)
-_The al-plugins contains various C++ plugins that can be attached to the processing of various IDS nodes. This intermediate level between the core and the high-level language API is still experimental._
+_The al-plugins repository contains various C++ plugins that can be attached to the processing of various IDS nodes. This intermediate level between the core and the high-level language API is still experimental._
 
 
 
 #### [al-hdc 0.0.2](https://git.iter.org/projects/IMAS/repos/al-hdc/browse?at=refs%2Ftags%2F0.0.2)
-_The al-hdc contains the Hierachical Data Container (HDC) C++ API of the Access Layer. It has bindings for Fortran, Java, Python and Matlab. It does not depend on the Data Dictionary. This interface and the underlying HDC library is still experimental._
+_The al-hdc repository contains the Hierachical Data Container (HDC) C++ API of the Access Layer. It has bindings for Fortran, Java, Python and Matlab. It does not depend on the Data Dictionary. This interface and the underlying HDC library is still experimental._
 
 
 
@@ -200,7 +200,7 @@ This version was released on 26 March 2024 and contains the following fixes and 
 
 ![Example of visualization of poloidal flux surfaces from a JOREK disruption simulation.](mhd-ggd.png){width=85%}
 
-You can use this version on SDCC by loading the environment module `GGD-VTK/0.3.0-foss-2020b` and then lauching ParaView. Under the menu item `Sources` you will find `VTKGGDTools` with a list of the IDS with GGD structures that you can read. This SDCC environment module is conservative in terms of the dependent libraries it uses: ParaView 5.10, Access Layer 4.11. You can easily swap to Access Layer 5 using the `-f` option `module switch -f IMAS/3.40.1-5.1.0-foss-2020b`. It will be updated to the lastest IMAS and Paraview (5.11.1) as the latter becomes available with the 2023b toolchain. 
+You can use this version on SDCC by loading the environment module `GGD-VTK/0.3.0-foss-2020b` and then launching ParaView. Under the menu item `Sources` you will find `VTKGGDTools` with a list of the IDS with GGD structures that you can read. This SDCC environment module is conservative in terms of the dependent libraries it uses: ParaView 5.10, Access Layer 4.11. You can easily swap to Access Layer 5 using the `-f` option `module switch -f IMAS/3.40.1-5.1.0-foss-2020b`. It will be updated to the latest IMAS and Paraview (5.11.1) as the latter becomes available with the 2023b toolchain. 
 
 
 ## iWrap
@@ -232,7 +232,7 @@ Three years after the move to CentOS8 and the 2020b toolchain (based on GCC 10.2
 Red Hat Enterprise Linux 9 (RHEL9). At a glance, the main changes will be the following:
 
 - The first default toolchain for which we are installing all scientific software is 2023b (GCC 13.2 and Python 3.11.6, Intel OneAPI compilers `ifx/icx` 2023.2)
-- There are two additional loging nodes: sdcc-login04 and sdcc-login05 (with new NoMachine server)
+- There are two additional login nodes: sdcc-login04 and sdcc-login05 (with new NoMachine server)
 - We are moving from Tcl modules into Lua ones (the default with EasyBuild, and which enables the powerful `module spider` search) 
 - 160 new nodes are being added in two phases, resulting in a total of 7,540 additional cores
 
@@ -260,7 +260,7 @@ An ITER Project Associate (IPA) position advert was just published at [https://w
 
 ## New regular meeting on experimental data mapping
 
-As a follow-up of the [first UDA data-mapping workshop](https://indico.iter.org/event/81/), we just launched a new regular meeting to discuss advances and issues in experimental data mapping into IMAS IDS. This 1-hour meeting is currently schedule on the 2nd Wednesday of the month at 14:00 CE(S)T (but keep an eye on the IMAS [calendar](https://confluence.iter.org/display/IMP/calendars) as some occurrences may be moved or cancelled, you can also contact [imas-administration@iter.org](mailto:imas-administration@iter.org) to receive an outlook invite for your agenda or to propose another time slot if this one is not convenient). The focus during these meetings will be to present and discuss IMAS tools that can support the data mapping efforts, bring issues and share tips when mapping the data, as well as sharing progress and priorities that will contribute to the validation of IMAS applications.
+As a follow-up of the [first UDA data-mapping workshop](https://indico.iter.org/event/81/), we just launched a new regular meeting to discuss advances and issues in experimental data mapping into IMAS IDS. This 1-hour meeting is currently scheduled on the 2nd Wednesday of each month at 14:00 CE(S)T (but keep an eye on the IMAS [calendar](https://confluence.iter.org/display/IMP/calendars) as some occurrences may be moved or cancelled. You can also contact [imas-administration@iter.org](mailto:imas-administration@iter.org) to receive an outlook invite for your agenda or to propose another time slot if this one is not convenient). The focus during these meetings is to present and discuss IMAS tools that can support the data mapping efforts, bring issues and share tips when mapping the data, as well as sharing progress and priorities that will contribute to the validation of IMAS applications.
 
 > **Where?** You can join us on [imasusers](https://imasusers.slack.com) Slack in the channel `#data-mapping`, follow the meeting notes and resources in [Confluence](https://confluence.iter.org/display/IMP/Experimental+data+mapping+coordination+meeting) and join the monthly meetings in Teams (click [here to join](https://teams.microsoft.com/l/meetup-join/19%3ameeting_MmY2MzcxNzktZDg1Ny00ZmVhLWJlMWMtNTRkNWQ1MDI3OGFi%40thread.v2/0?context=%7b%22Tid%22%3a%2209e89d02-ee53-4258-b2ed-0590d72a6f21%22%2c%22Oid%22%3a%2275e42c8f-3a75-4e3d-890e-990082762a57%22%7d), or [join on the web] with meeting ID `375 246 759 300` and passcode `oficMj`).
 
@@ -269,7 +269,7 @@ As a follow-up of the [first UDA data-mapping workshop](https://indico.iter.org/
 ## Data Dictionary webinar: developer training (21 May 2024)
 
 The next IMAS webinar/training will focus on the development of the Data Dictionary (DD). It will happen on 21 May 2024 from 14:00 to 15:30 CEST. 
-It will target at guiding potential contributors towards implementing and submitting changes in existing IDSs, as well as designing new IDSs from scratch.
+It will aim at guiding potential contributors towards implementing and submitting changes to existing IDSs, as well as designing new IDSs from scratch.
 We would also like to use this opportunity to gather your ideas about how the DD development and release cycle can be improved and lower the barrier 
 from contributors as well as reviewers from the community. 
 
