@@ -36,7 +36,7 @@ _The Data Dictionary is the representation in XML (+ a small Python module) of a
 
 ### [3.41.0](https://git.iter.org/projects/IMAS/repos/data-dictionary/browse?at=refs%2Ftags%2F3.41.0)
 
-This version was released on 7 December 2023 and it comes with the new Sphinx-based documentation pages, of which you can find the latest releases [here](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/sphinx/latest.html). It introduces numerous new features:
+This version was released on 13 March 2024 and it comes with the new Sphinx-based documentation pages, of which you can find the latest releases [here](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/sphinx/latest.html). It introduces numerous new features:
 
 - a menu to switch between versions, including the current [`develop/3`](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/sphinx/dev/index.html#/)
 - a [migration guide](https://sharepoint.iter.org/departments/POP/CM/IMDesign/Data%20Model/sphinx/dev/generated/changelog/ids.html) that provides a summary of changes (new IDSs, additions, removals and renamings in existing IDSs) between the current version and any past version
