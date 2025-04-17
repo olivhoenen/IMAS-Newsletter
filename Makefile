@@ -12,7 +12,7 @@ all: $(SVG_TARGETS) $(MD_TARGETS)
 # Convert all svg images to png:
 %.png: %.svg
 	@echo Converting $<
-	@convert $< $@
+	@magick $< $@
 
 # Convert md to pdf; we need dirname to find the images:
 %.pdf: %.md

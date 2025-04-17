@@ -10,6 +10,7 @@ Images common to all newsletters should go to `src/common` and referenced with a
 
 For vector graphics, use only SVG files. They will be converted to PNG automatically.
 
+- [Newsletter #9 (April 2025)](src/2025-04/IMAS-news-2025-04.md)
 - [Newsletter #8 (October 2024)](src/2024-10/IMAS-news-2024-10.md)
 - [Newsletter #7 (April 2024)](src/2024-04/IMAS-news-2024-04.md)
 - [Newsletter #6 (December 2023)](src/2023-12/IMAS-news-2023-12.md)
