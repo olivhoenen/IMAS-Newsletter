@@ -1,0 +1,183 @@
+---
+title: |
+  ![IMAS](../common/IMAS-logo.png){width=6cm}  
+  Newsletter #10
+date: November 2025
+output:
+  pdf_document:
+    latex_engine: pdflatex
+header-includes:
+  - \usepackage{tcolorbox}
+  - \newtcolorbox{myquote}{colback=lime!5!white, colframe=lime!75!black}
+  - \renewenvironment{quote}{\begin{myquote}}{\end{myquote}}
+  - \usepackage{hyperref}
+  - \hypersetup{colorlinks=true, pdfborderstyle={/S/U/W 1} }
+colorlinks: true
+urlcolor: magenta
+---
+
+
+# Introduction
+
+
+This tenth IMAS newsletter comes in addition to information available on the [Confluence pages](https://imas.iter.org) as well as announcements on [Slack](https://imasusers.slack.com). You can find all previous newsletters [here](https://confluence.iter.org/display/IMP/IMAS+Newsletter).
+
+This newsletter is long overdue (initially expected in August)...
+
+
+
+# Open source releases on GitHub
+
+> **JIRA and Bitbucket**: from now on, it won't be possible to submit a new tracker for either the [data_dictionary](https://jira.iter.org/issues/?jql=project+%3D+IMAS+AND+component+%3D+%22Data+Dictionary%22) or the [imaspy](https://jira.iter.org/issues/?jql=project%20%3D%20IMAS%20AND%20component%20%3D%20IMASPy) components in JIRA. Existing trackers will remain and be addressed progressively (the implementation is done directly on GitHub) or closed if they are not relevant anymore. The repositories [Data Dictionary](https://git.iter.org/projects/ATTIC/repos/data-dictionary/browse) and [IMASPy](https://git.iter.org/projects/ATTIC/repos/imaspy) on Bitbucket are now read-only and no more development is accepted there. They will be either archived or transformed as mirrors of the GitHub repositories.
+
+
+## IMAS-Data-Dictionary
+_The IMAS-Data-Dictionary is the representation in XML (+ Python module) of all Interface Data Structures (IDSs) that compose the IMAS data model. It is the most important and only mandatory part of the IMAS infrastructure._
+
+Patch for 3.42
+4.1
+
+### IMAS-Data-Dictionaries
+
+
+
+## IMAS-Python
+_IMAS-Python is a pure-python library to handle arbitrarily nested data structures. It is designed for interacting with Interface Data Structures (IDSs) as defined by the Integrated Modelling & Analysis Suite (IMAS) Data Model._
+
+Patches for 2.0
+
+
+
+## imas-mcp
+
+
+
+## IMAS-ParaView
+
+2.1
+
+
+## IDS-Validator
+
+1.0
+
+
+## SimDB + SimDB-Dashboard
+
+0.13 + 0.7
+
+## Waveform-Editor
+
+0.3
+
+## IMAS-MUSCLE3
+
+WIP
+
+## iWrap
+
+WIP
+
+
+## Coming soon...
+
+The following software will be moved to GitHub in the coming weeks:
+
+- IDStools; IMAS-Core
+- WFtools; HCD-Workflow
+- IMAS-Fortran, IMAS-Cpp, IMAS-Matlab, IMAS-Java, ...
+- GGD library
+
+> **Note about Background Intellectual Property (BIP)**: software like the Access Layer, IDStools and a majority of the physics models adapated to IMAS are based on code developed outside of the ITER Organization, and require permission from the BIP owners before their open-source release. This may delay the change of license and by consequence the move to GitHub for AL-Core, AL-Fortran, AL-Cpp, AL-Matlab, AL-java and IDStools.
+
+
+
+# Other IMAS software releases
+
+
+## Access Layer
+
+### AL-Core 
+_The AL-Core repository contains the core (formerly named "lowlevel") parts of the Access Layer library. It does not depend on the Data Dictionary and includes various backends for file-based, memory or network based storage. It is written in C++, requires Boost and contains shared documentation and CMake scripts that support the build and install of the various components and interfaces of the Access Layer._
+
+Version 5.5 of [AL-Core](https://git.iter.org/projects/IMAS/repos/al-core/browse?at=refs%2Ftags%2F5.5.0) was released in ...
+
+### AL-Fortran
+_The AL-Fortran repository contains the Fortran API of the Access Layer. It depends on the Data Dictionary._
+
+Version 5.5 of [AL-Fortran](https://git.iter.org/projects/IMAS/repos/al-fortran/browse?at=refs%2Ftags%2F5.5.0) ...
+
+### AL-Cpp
+_The AL-Cpp repository contains the C++ API of the Access Layer. It depends on the Data Dictionary and requires Blitz++._
+
+Version 5.5 of [AL-Cpp](https://git.iter.org/projects/IMAS/repos/al-cpp/browse?at=refs%2Ftags%2F5.5.0) ...
+
+### AL-Python
+_The AL-Python repository contains the Python API of the Access Layer. It depends on the Data Dictionary and requires Numpy._
+
+No release, but was tested and works with DD 4.1
+
+> **End-of-life**: this is the finale feature release we foresee for AL-Python. We will stop developing this API further, as it has redundant functionalities and has a much harder to maintain code base compared to [IMAS-Python](https://github.com/iterorganization/IMAS-Python). Developers of applications that use this API are invited to migrate to IMAS-Python instead.
+
+### AL-Matlab
+_The AL-Matlab repository contains the Matlab API of the Access Layer. It depends on the Data Dictionary._
+
+Version 5.5 of [AL-Matlab](https://git.iter.org/projects/IMAS/repos/al-matlab/browse?at=refs%2Ftags%2F5.5.0) ...
+
+### AL-Java
+_The AL-Java repository contains the Java API of the Access Layer. It depends on the Data Dictionary._
+
+Version 5.5 of [AL-Java](https://git.iter.org/projects/IMAS/repos/al-java/browse?at=refs%2Ftags%2F5.5.0) ...
+
+
+
+## IDStools 
+_IDStools is a heterogeneous collection of Python scripts, modules and functions contributed by the community. Some tools are generic (e.g. apply to any IDS like `idscp`, `idsdiff`), others are use-case specific (e.g. focusing on a specific IDS or group of IDSs like `plotequilibrium` or `plotmachinedescription`). They may help users to explore and manipulate IMAS databases, data-entries and IDSs._
+
+Version 2.2 and 2.3 ...
+
+
+
+# SDCC news (ITER's Scientific Data and Computing Center)
+
+...
+
+simdb in production
+uda under migration to RHEL9
+
+
+
+
+# Events and opportunities
+
+## Data-mapping activities
+
+New public space to exchange info, workshop in March 2026...
+
+
+
+## Open data
+
+Zenodo, benchmarks, ...
+
+
+
+## Past events
+
+In case you've missed them, here is a quick summary and some resources from past events.
+
+### 17th IMEG meeting
+
+...
+
+
+
+# Staying in touch
+
+- Without an ITER account: You can interact with the IMAS user community on Slack [imasusers](https://imasusers.slack.com) (request access [here](https://join.slack.com/t/imasusers/shared_invite/zt-1c25gg4d1-rpiKnfQjIVBTBrAn37x~yA)).
+- With an [ITER account](https://www.iter.org/accountcreation): You can follow and raise issues on JIRA: [https://jira.iter.org/projects/IMAS](https://jira.iter.org/projects/IMAS), and read documentation, tutorials and news on Confluence [https://imas.iter.org](https://imas.iter.org). You can also have access to the IO's [Git](https://git.iter.org) repositories and [CI](https://ci.iter.org) server. (Subject to being covered by a suitable IMAS Collaboration Agreement or [IMAS Access Request](https://confluence.iter.org/display/IMP/IMAS+Access+Request).)
+- Please contact us at [imas-support@iter.org](mailto:imas-support@iter.org) if you want to share contributions to IMAS with the rest of the community (user stories, published results, news and milestones on ongoing developments) or directly clone the [imas-newsletter](https://git.iter.org/projects/IMEX/repos/imas-newsletter) Git repository, make a branch, push your edits and create a pull-request to the targeted release branch when ready.
+
+> **GitHub**: in addition the usual platforms above, you can now watch any of the repositories you are interested in within [https://github.com/iterorganization](https://github.com/iterorganization), and of course for each of them you are in control of the type of activity for which you would like to receive a notification. We will gradually put more content, pages with extra documentation as well as project plans.
+
+
