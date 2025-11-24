@@ -176,7 +176,7 @@ In November, the first PDS week occurred, where an initial set of users was sele
  - **The PDS waveform editor**:
 	 - ***The graphical tool to edit 1D waveforms***
 	 - ***The plasma shape editor*** to tune the desired plasma shape and run NICE to provide the equivalent PF coil currents to be included in the pulse schedule
-	 - ***The waveform-editor actor*** to be embedded in workflows to determine the values at each time step of quantities configured beforehand using the waveform editor
+	 - ***The waveform-interpolator actor*** to be embedded in workflows to determine the values at each time step of quantities configured beforehand using the waveform editor
 
 The initial feedback was very positive regarding the current status of the tools, and several suggestions for improvements were collected to be taken into account in the next version of the tool, **to follow the agile approach for the PDS development**. The next step will be to organise a broader training for the PDS and its tools to a larger group of users early 2026 in view of its distribution to the community.
 
