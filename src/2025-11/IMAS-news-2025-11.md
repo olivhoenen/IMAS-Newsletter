@@ -83,10 +83,13 @@ WIP
 
 The following software will be moved to GitHub in the coming weeks:
 
-- IDStools; IMAS-Core
-- WFtools; HCD-Workflow
+- IDStools
+- IMAS-Core
+- WFtools
+- HCD-Workflow
 - IMAS-Fortran, IMAS-Cpp, IMAS-Matlab, IMAS-Java, ...
 - GGD library
+- PDS (Pulse Design Simulator)
 
 > **Note about Background Intellectual Property (BIP)**: software like the Access Layer, IDStools and a majority of the physics models adapated to IMAS are based on code developed outside of the ITER Organization, and require permission from the BIP owners before their open-source release. This may delay the change of license and by consequence the move to GitHub for AL-Core, AL-Fortran, AL-Cpp, AL-Matlab, AL-java and IDStools.
 
@@ -165,6 +168,17 @@ Zenodo, benchmarks, ...
 ## Past events
 
 In case you've missed them, here is a quick summary and some resources from past events.
+
+### First PDS week (3-7 Nov. 2025)
+In November, the first PDS week occurred, where an initial set of users was selected to test the first version of the ITER PDS and provide constructive feedback. This week was dedicated to test and discuss the following components:
+ - **The PDS architecture** (using IMAS and Muscle3) based on self-consistent coupling between the NICE free-boundary-equilibrium code and a transport solver (for the latter, the user can choose between METIS and TORAX)
+ - **The PDS waveform editor**:
+	 - ***The graphical tool to edit 1D waveforms***
+	 - ***The plasma shape editor*** to tune the desired plasma shape and run NICE to provide the equivalent PF coil currents to be included in the pulse schedule
+	 - ***The live plot actor*** to visualize the state of a simulation on the fly
+	 - ***The waveform-editor actor*** to be embedded in transport workflows to determine the values at each time step of quantities configured beforehand using the waveform editor
+
+The initial feedback was very positive regarding the current status of the tools, and several suggestions for improvements were collected to be taken into account in the next version of the tool, **to follow the agile approach for the PDS development**. The next step will be to organise a broader training for the PDS and its tools to a larger group of users early 2026 in view of its distribution to the community.
 
 ### 17th IMEG meeting
 
