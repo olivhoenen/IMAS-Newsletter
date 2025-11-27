@@ -63,10 +63,10 @@ This is complemented by a number of ParaView plugins that can visualise both GGD
 - Implemented two new ParaView plugins:
   - The [*2D Profiles Reader*](https://imas-paraview.readthedocs.io/en/latest/profiles_2d_reader.html) allows loading profiles which are defined on a `profiles_2d` grid in an IDS.
   - The [*1D Profiles Mapper*](https://imas-paraview.readthedocs.io/en/latest/1d_profiles_mapper.html) is a ParaView filter plugin designed to map 1D profiles onto a 2D flux grid.
-- Added caching for GGD grids to speed-up loading times.
-- Added support for DD version 4.0.0
+- Multiple different `description_ggd` array elements can now be loaded. This is useful for visualizing e.g. JOREK data which stores the vacuum vessel in `description_ggd[0]` and the first wall in `description_ggd[1]`.
+- Implemented caching for GGD grids to speed-up loading times if the same grid is reused for multiple time steps.
+- Added support for loading IDSs with DD version 4.0.0.
 - Added support for IDSs with heterogeneous time modes.
-- Allow loading multiple different `description_ggd` array elements. This is useful for visualizing JOREK data which stores the vacuum vessel in `description_ggd[0]` and the first wall in `description_ggd[1]`.
 - Several bugfixes and quality-of-life improvements.
 
 ![Wall GGD grid, divertor, first wall and 2D profile of a poloidal flux field in ParaView.](imas_paraview_2d_profiles.png){height=205px}
@@ -102,7 +102,9 @@ equilibrium solver. It allows users to design and analyze plasma equilibria by:
 *The Graphical User Interface of the Waveform-Editor and the Plasma Shape Editor*
 
 
-The installation instructions, usage documentation, and API of the Waveform-Editor can be found [here](https://waveform-editor.readthedocs.io/en/latest/).
+The installation instructions, usage documentation, and API of the Waveform-Editor can be found [here](https://waveform-editor.readthedocs.io/en/latest/).  A training on how to use the Waveform-Editor and Plasma Shape Editor was prepared as part of the PDS week, 
+and is available from the [documentation](https://waveform-editor.readthedocs.io/en/latest/training/training.html).
+
 
 
 
