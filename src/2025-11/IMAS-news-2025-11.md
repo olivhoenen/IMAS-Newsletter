@@ -64,7 +64,7 @@ This is complemented by a number of ParaView plugins that can visualise both GGD
   - The [*2D Profiles Reader*](https://imas-paraview.readthedocs.io/en/latest/profiles_2d_reader.html) allows loading profiles which are defined on a `profiles_2d` grid in an IDS.
   - The [*1D Profiles Mapper*](https://imas-paraview.readthedocs.io/en/latest/1d_profiles_mapper.html) is a ParaView filter plugin designed to map 1D profiles onto a 2D flux grid.
 - Multiple different `description_ggd` array elements can now be loaded. This is useful for visualizing e.g. JOREK data which stores the vacuum vessel in `description_ggd[0]` and the first wall in `description_ggd[1]`.
-- Implemented caching for GGD grids to speed-up loading times if the same grid is reused for multiple time steps.
+- Implemented caching for GGD grids. This improves loading times if the same grid is reused for multiple time steps.
 - Added support for loading IDSs with DD version 4.0.0.
 - Added support for IDSs with heterogeneous time modes.
 - Several bugfixes and quality-of-life improvements.
