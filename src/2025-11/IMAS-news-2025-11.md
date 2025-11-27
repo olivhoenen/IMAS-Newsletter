@@ -53,11 +53,15 @@ Patches for 2.0
 
 
 ## IMAS-ParaView
+_IMAS-ParaView is a tool to convert GGD (Generalized Grid Description) structures to VTK formats, and back.
+This is complemented by a number of Paraview plugins that can visualise both GGD and non-GGD IDS data in Paraview._
 
-2.1
 
 
-## IDS-Validator
+2.2
+
+
+## IMAS-Validator
 
 1.0
 
@@ -67,8 +71,30 @@ Patches for 2.0
 0.13 + 0.7
 
 ## Waveform-Editor
+_The Waveform-Editor is a Python tool for creating and managing 1D time-dependent waveforms._
 
-0.3
+The [Waveform-Editor](https://github.com/iterorganization/Waveform-Editor) is a new 
+Python tool designed to simplify the creation, management, and visualization of 1D time-dependent data (waveforms).
+These waveforms are configured in terms of human-readable "tendencies" (e.g. linear ramps, sine waves, etc).
+The tool provides browser-based Graphical User Interface (GUI) for interactively handling waveform configurations. 
+Waveform configurations can be exported to IDSs from the GUI, as well as through a Command Line Interface or a persistent MUSCLE3 actor.
+
+Version 0.3 of the [Waveform-Editor](https://github.com/iterorganization/Waveform-Editor)
+was released in October. A key component of this release is the Plasma Shape Editor. 
+This module provides an interactive interface for running the [NICE](https://gitlab.inria.fr/blfauger/nice) 
+equilibrium solver. It allows users to design and analyze plasma equilibria by:
+
+- Specifying a desired shape to find the necessary coil currents (Inverse Mode).
+- Providing coil currents to calculate the resulting plasma shape (Direct Mode).
+
+![The GUI of Waveform-Editor.](waveform_editor.png){height=170px}
+![The Plasma Shape Editor.](plasma_shape_editor.png){height=170px}
+*The Graphical User Interface of the Waveform-Editor and the Plasma Shape Editor*
+
+
+The installation instructions, usage documentation, and API of the Waveform-Editor can be found [here](https://waveform-editor.readthedocs.io/en/latest/).
+
+
 
 ## IMAS-MUSCLE3
 
