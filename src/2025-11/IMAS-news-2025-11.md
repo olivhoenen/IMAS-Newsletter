@@ -107,8 +107,21 @@ The installation instructions, usage documentation, and API of the Waveform-Edit
 
 
 ## IMAS-MUSCLE3
+_IMAS-MUSCLE3 is a repository containing helper actors for working with IMAS data in MUSCLE3._
 
-WIP
+With [MUSCLE3](https://muscle3.readthedocs.io/en/latest/), you can connect multiple simulation models together into a multiscale simulation. 
+The [IMAS-MUSCLE3](https://github.com/iterorganization/IMAS-MUSCLE3) repository contains configurations for MUSCLE3 actors which can 
+work with IMAS IDSs. Currently supported actors include:
+
+- Data source actor: Load and send IDS time slices from a DBEntry.
+- Data sink actor: Save IDS time slices to a DBEntry.
+- Accumulator (buffer) actors: Accumulate multiple incoming IDS time slices and send out a single IDS containing multiple time slices.
+- IMAS-Validator actor: Perform validation checks on data, using the [IMAS-Validator](https://github.com/iterorganization/IMAS-Validator) tool.
+- Visualization actor: This is an actor for live, web-based visualization of IMAS-data. 
+The actor allows users to create their own interactive dashboards
+in a specified Python script. A training on how to use the visualization actor was prepared as part of the PDS week, 
+and is available from the [documentation](https://imas-muscle3.readthedocs.io/en/latest/training.html).
+
 
 ## iWrap
 
