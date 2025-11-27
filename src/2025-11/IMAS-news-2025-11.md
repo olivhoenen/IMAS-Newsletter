@@ -53,13 +53,23 @@ Patches for 2.0
 
 
 ## IMAS-ParaView
-_IMAS-ParaView is a tool to convert GGD (Generalized Grid Description) structures to VTK formats, and back.
-This is complemented by a number of Paraview plugins that can visualise both GGD and non-GGD IDS data in Paraview._
+_IMAS-ParaView is a tool to convert different types of complex IMAS data, such as GGDs (Generalized Grid Descriptions) to VTK formats.
+This is complemented by a number of ParaView plugins that can visualise both GGD and non-GGD IDS data in Paraview._
 
+[IMAS-ParaView](https://github.com/iterorganization/IMAS-Paraview) is the successor of [GGD-VTK](https://git.iter.org/projects/IMEX/repos/ggd-vtk). The GGD-VTK repository has been archived and will not allow further development. Version 2.2 of [IMAS-ParaView](https://github.com/iterorganization/IMAS-ParaView/releases) was released in November.
 
+### Updates since version 1.0
+- Package was renamed from GGD-VTK to IMAS-ParaView and publicly released on GitHub under an [LGPL](https://www.gnu.org/licenses/gpl-3.0.en.html#license-text) license.
+- Implemented two new ParaView plugins:
+  - The [*2D Profiles Reader*](https://imas-paraview.readthedocs.io/en/latest/profiles_2d_reader.html) allows loading profiles which are defined on a `profiles_2d` grid in an IDS.
+  - The [*1D Profiles Mapper*](https://imas-paraview.readthedocs.io/en/latest/1d_profiles_mapper.html) is a ParaView filter plugin designed to map 1D profiles onto a 2D flux grid.
+- Added caching for GGD grids to speed-up loading times.
+- Added support for DD version 4.0.0
+- Added support for IDSs with heterogeneous time modes.
+- Allow loading multiple different `description_ggd` array elements. This is useful for visualizing JOREK data which stores the vacuum vessel in `description_ggd[0]` and the first wall in `description_ggd[1]`.
+- Several bugfixes and quality-of-life improvements.
 
-2.2
-
+![Wall GGD grid, divertor, first wall and 2D profile of a poloidal flux field in ParaView.](imas_paraview_2d_profiles.png){height=205px}
 
 ## IMAS-Validator
 
@@ -79,7 +89,7 @@ These waveforms are configured in terms of human-readable "tendencies" (e.g. lin
 The tool provides browser-based Graphical User Interface (GUI) for interactively handling waveform configurations. 
 Waveform configurations can be exported to IDSs from the GUI, as well as through a Command Line Interface or a persistent MUSCLE3 actor.
 
-Version 0.3 of the [Waveform-Editor](https://github.com/iterorganization/Waveform-Editor)
+Version 0.3 of the [Waveform-Editor](https://github.com/iterorganization/Waveform-Editor/releases)
 was released in October. A key component of this release is the Plasma Shape Editor. 
 This module provides an interactive interface for running the [NICE](https://gitlab.inria.fr/blfauger/nice) 
 equilibrium solver. It allows users to design and analyze plasma equilibria by:
