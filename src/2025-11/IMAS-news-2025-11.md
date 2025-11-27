@@ -86,7 +86,7 @@ _The Waveform-Editor is a Python tool for creating and managing 1D time-dependen
 The [Waveform-Editor](https://github.com/iterorganization/Waveform-Editor) is a new 
 Python tool designed to simplify the creation, management, and visualization of 1D time-dependent data (waveforms).
 These waveforms are configured in terms of human-readable "tendencies" (e.g. linear ramps, sine waves, etc).
-The tool provides browser-based Graphical User Interface (GUI) for interactively handling waveform configurations. 
+The tool provides a browser-based Graphical User Interface (GUI) for interactively handling waveform configurations. 
 Waveform configurations can be exported to IDSs from the GUI, as well as through a Command Line Interface or a persistent MUSCLE3 actor.
 
 Version 0.3 of the [Waveform-Editor](https://github.com/iterorganization/Waveform-Editor/releases)
