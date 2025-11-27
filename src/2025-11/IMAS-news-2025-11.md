@@ -113,7 +113,7 @@ _IMAS-MUSCLE3 is a repository containing helper actors for working with IMAS dat
 
 With [MUSCLE3](https://muscle3.readthedocs.io/en/latest/), you can connect multiple simulation models together into a multiscale simulation. 
 The [IMAS-MUSCLE3](https://github.com/iterorganization/IMAS-MUSCLE3) repository contains configurations for MUSCLE3 actors which can 
-work with IMAS IDSs. Currently supported actors include:
+work with IMAS IDSs. The following actors are provided in this repository:
 
 - Data source actor: Load and send IDS time slices from a DBEntry.
 - Data sink actor: Save IDS time slices to a DBEntry.
