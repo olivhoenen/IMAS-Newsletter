@@ -59,13 +59,15 @@ This is complemented by a number of ParaView plugins that can visualise both GGD
 [IMAS-ParaView](https://github.com/iterorganization/IMAS-Paraview) is the successor of [GGD-VTK](https://git.iter.org/projects/IMEX/repos/ggd-vtk). The GGD-VTK repository has been archived and will not allow further development. Version 2.2 of [IMAS-ParaView](https://github.com/iterorganization/IMAS-ParaView/releases) was released in November.
 
 ### Updates since version 1.0
-- Package was renamed from GGD-VTK to IMAS-ParaView and publicly released on GitHub under an [LGPL](https://www.gnu.org/licenses/gpl-3.0.en.html#license-text) license.
+- Package was renamed from GGD-VTK to IMAS-ParaView and publicly released on GitHub under an [LGPL](https://www.gnu.org/licenses/lgpl-3.0.en.html) license.
 - Implemented two new ParaView plugins:
   - The [*2D Profiles Reader*](https://imas-paraview.readthedocs.io/en/latest/profiles_2d_reader.html) allows loading profiles which are defined on a `profiles_2d` grid in an IDS.
   - The [*1D Profiles Mapper*](https://imas-paraview.readthedocs.io/en/latest/1d_profiles_mapper.html) is a ParaView filter plugin designed to map 1D profiles onto a 2D flux grid.
-- Multiple different `description_ggd` array elements can now be loaded. This is useful for visualizing e.g. JOREK data which stores the vacuum vessel in `description_ggd[0]` and the first wall in `description_ggd[1]`.
+- Added a dropdown menu to select a specific parent structure that contains a GGD grid. 
+This only applies to some IDSs, such as the wall IDS where multiple GGD grids can be defined inside the `description_ggd` array. 
+For example, JOREK data stores the vacuum vessel in `description_ggd[0]` and the first wall in `description_ggd[1]`.
 - Implemented caching for GGD grids. This improves loading times if the same grid is reused for multiple time steps.
-- Added support for loading IDSs with DD version 4.0.0.
+- Added support for `plasma_profiles`, `plasma_sources`, and `plasma_transport` IDSs.
 - Added support for IDSs with heterogeneous time modes.
 - Several bugfixes and quality-of-life improvements.
 
