@@ -190,8 +190,19 @@ Version 5.5 of [AL-Java](https://git.iter.org/projects/IMAS/repos/al-java/browse
 ## IDStools 
 _IDStools is a heterogeneous collection of Python scripts, modules and functions contributed by the community. Some tools are generic (e.g. apply to any IDS like `idscp`, `idsdiff`), others are use-case specific (e.g. focusing on a specific IDS or group of IDSs like `plotequilibrium` or `plotmachinedescription`). They may help users to explore and manipulate IMAS databases, data-entries and IDSs._
 
-Version 2.2 and 2.3 ...
+Version 2.2 and 2.3 Release
 
+IDStools is open source now and available at https://github.com/iterorganization/IDStools with full documentation at https://imas-idstools.readthedocs.io/en/latest/. It introduces `idsquery`, a powerful tool for extracting and computing data from multiple IDS paths with Python expressions, and enhanced `dbscraper` with NumPy-based filtering (e.g., `--query "np.max(np.abs(x1)) > 5000000"` for complex plasma parameter searches). 
+The `plotequicomp` tool now features interactive time sliders, keyboard controls (play/pause), and animation capabilities for visualizing equilibrium evolution.
+`eqdsk2ids` equilibrium conversion supports multiple files with custom COCOS conventions.
+
+```bash
+dbscraper "summary/global_quantities/ip/value" --query "np.max(np.abs(x1)) > 5000000"
+```
+
+```bash
+idsquery -u "imas:hdf5?user=public;pulse=134174;run=117;database=ITER;version=3" "core_profiles/profiles_1d(:)/electrons/temperature" --query "np.mean(x1)"
+```
 
 
 # SDCC news (ITER's Scientific Data and Computing Center)
