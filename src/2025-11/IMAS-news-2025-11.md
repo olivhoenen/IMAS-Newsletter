@@ -78,9 +78,59 @@ For example, JOREK data stores the vacuum vessel in `description_ggd[0]` and the
 1.0
 
 
-## SimDB + SimDB-Dashboard
+## SimDB v0.14.0 & Dashboard v0.8.0 Release
+The latest releases of open source SimDB and SimDB-Dashboard, bringing enhanced documentation, improved workflows, and better user experience!
 
-0.13 + 0.7
+### Key Highlights
+
+• **Open Source** - Both SimDB and Dashboard are now open source on GitHub
+
+• **Complete Documentation Ecosystem** - ReadTheDocs with user guides, tutorials, and API references
+
+• **Enhanced User Experience** - Seamless integration between CLI, Dashboard, and Documentation
+
+• **Improved Workflows** - From simulation creation to remote archiving and verification
+
+### SimDB v0.14.0
+
+• **ReadTheDocs integration** - Comprehensive documentation now hosted at [SimDB ReadTheDocs](https://simdb.readthedocs.io) with versioned docs, search, and multiple formats
+
+• **Improved manifest validation** with detailed error reporting and guidelines
+
+• **Enhanced API v1.2** with improved simulation upload and metadata management
+
+• **Streamlined simulation ingestion** and data management
+
+• **Enhanced Windows platform support** with cross-platform file permission handling
+
+### SimDB-Dashboard v0.8.0
+
+• **Enhanced search** with UUID/alias lookup capability
+
+• **Integrated documentation links** - Direct access to SimDB User Guide and CLI documentation
+
+• **Improved simulation metadata display** and visualization
+
+• **Sortable inputs/outputs** with better URI management
+
+• **Better handling of numpy arrays** and enhanced data visualization with Plotly
+
+### SimDB Workflow
+
+![SimDB Workflow](simdb-workflow.svg)
+
+### Get Started
+
+• **Documentation**: [https://simdb.readthedocs.io](https://simdb.readthedocs.io)
+
+• **Dashboard**: [https://simdb.iter.org/dashboard](https://simdb.iter.org/dashboard)
+
+• **CLI Installation**: `pip install imas-simdb`
+
+• **GitHub - SimDB**: [https://github.com/iterorganization/SimDB](https://github.com/iterorganization/SimDB)
+
+• **GitHub - Dashboard**: [https://github.com/iterorganization/SimDB-Dashboard](https://github.com/iterorganization/SimDB-Dashboard)
+
 
 ## Waveform-Editor
 _The Waveform-Editor is a Python tool for creating and managing 1D time-dependent waveforms._
