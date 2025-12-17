@@ -2,7 +2,7 @@
 title: |
   ![IMAS](../common/IMAS-logo.png){width=6cm}  
   Newsletter #10
-date: November 2025
+date: December 2025
 output:
   pdf_document:
     latex_engine: pdflatex
@@ -22,29 +22,68 @@ urlcolor: magenta
 
 This tenth IMAS newsletter comes in addition to information available on the [Confluence pages](https://imas.iter.org) as well as announcements on [Slack](https://imasusers.slack.com). You can find all previous newsletters [here](https://confluence.iter.org/display/IMP/IMAS+Newsletter).
 
-This newsletter is long overdue (initially expected in August)...
+This newsletter is long overdue and is a bit longer than usual as it covers the activities and new releases that have occurred since May. It comes after and in complement of the recent [ITER newsline article](https://www.iter.org/node/20687/release-imas-infrastructure-and-physics-models-open-source) that announced the release of IMAS as open source, with not only its software infrastructure but also its first physics applications. 
 
+As we will continue our commitment towards open source software and open access information and data for the years to come, this will be our last newsletter in its current format, sent to IMAS users who are also ITER account holders. The next one in 2026 will have fully open subscribtion mechanism and will be hosted publicly, so all IMAS users, developers and contributors will be able to stay in touch. 
+
+And with the traditional season's greetings, we would like to thank all past, present and future contributors to IMAS!
 
 
 # Open source releases on GitHub
 
-> **JIRA and Bitbucket**: from now on, it won't be possible to submit a new tracker for either the [data_dictionary](https://jira.iter.org/issues/?jql=project+%3D+IMAS+AND+component+%3D+%22Data+Dictionary%22) or the [imaspy](https://jira.iter.org/issues/?jql=project%20%3D%20IMAS%20AND%20component%20%3D%20IMASPy) components in JIRA. Existing trackers will remain and be addressed progressively (the implementation is done directly on GitHub) or closed if they are not relevant anymore. The repositories [Data Dictionary](https://git.iter.org/projects/ATTIC/repos/data-dictionary/browse) and [IMASPy](https://git.iter.org/projects/ATTIC/repos/imaspy) on Bitbucket are now read-only and no more development is accepted there. They will be either archived or transformed as mirrors of the GitHub repositories.
+> **JIRA and Bitbucket**: as it was previously announced, we usually stop using JIRA and Bitbucket for dealing with issue trackers and code repositories after the move of the codes on publicly accessible Github. Repositories on Bitbucket will remain but be made read access only and not updated anymore (unless dully motivated), and JIRA component will be archived and the remaining trackers will closed once they have been addressed or if they are not relevant anymore.
 
 
 ## IMAS-Data-Dictionary
 _The IMAS-Data-Dictionary is the representation in XML (+ Python module) of all Interface Data Structures (IDSs) that compose the IMAS data model. It is the most important and only mandatory part of the IMAS infrastructure._
 
-Patch for 3.42
-4.1
+The version [4.1.0](https://github.com/iterorganization/IMAS-Data-Dictionary/releases/tag/4.1.0) was released on November 14, together with its [documentation](https://imas-data-dictionary.readthedocs.io/en/4.1.0/) and its [package on PyPI](https://pypi.org/project/imas-data-dictionary/4.1.0/) for easy installation. It fixes a few missing changes from 4.0.0, introduces two new IDSs (`balance_of_plant` and `breeding_blanket`) and several requested quantities in various IDSs. It also introduces the following changes in IDSs that are in alpha lifecycle:
 
-### IMAS-Data-Dictionaries
+- remove the `dataset_description` IDS (several of its fields are now added into the `summary` IDS);
+- restructure the `ec_launchers` IDS (add `mirror` structure and remove `beam/mode`);
+- restructure the `bolometer` IDS  (add `camera` structure and remove `channel`);
+- restructure the `camera_ir` IDS (add `channel` structure and remove `calibration`, `frame` and `name`).
 
+You can find in the documentation the [full set of changes between 4.0.0 and 4.1.0](https://imas-data-dictionary.readthedocs.io/en/4.1.0/generated/changelog/ids_changes/4.0.0.html).
+
+> **Identifiers**: for standardisation and consistency purpose, a couple of identifiers have changed their name (e.g. `He_4` becomes `4He` in [`material_identifiers`](https://imas-data-dictionary.readthedocs.io/en/4.1.0/generated/identifier/materials_identifier.html)), but to avoid introducing backward incompatibilities, a new `alias` attribute was introduced, allowing codes that use the old name to continue to work, if they use a data access library that can handle the `alias` (version >= 5.5 for IMAS-Fortran, IMAS-Cpp, IMAS-Matlab, IMAS-Java and version >= 2.1 of IMAS-Python).
+
+### IMAS-Data-Dictionaries 
+
+A new repository called [IMAS-Data-Dictionaries](https://github.com/iterorganization/IMAS-Data-Dictionaries) was created to hold the XML description of all recent versions of the Data Dictionary (starting from 3.22.0). This repository is automatically updated upon new tagged releases of IMAS-Data-Dictionary, and a Python package [`imas-data-dictionaries`](https://pypi.org/project/imas-data-dictionaries/4.1.0/) is then published on PyPI. This package can serve as a dependency for IMAS-Python or similar libraries that have the capability to parse the DD XML at runtime. 
+
+## IMAS-Core
+_The IMAS-Core library (previously al-core or lowlevel of the access-layer) is the common layer that abstracts details of the storage of data on disk for the end-user data access IMAS libraries. It's written in C++, does not depend on the Data Dictionary and includes various backends for file-based, memory or network based storage._
+
+The source code for IMAS-Core is now available under LPGL license at [https://github.com/iterorganization/IMAS-Core](https://github.com/iterorganization/IMAS-Core). The last version [5.5.3](https://github.com/iterorganization/IMAS-Core/releases/tag/5.5.3) was released on December 10 and contains the following improvements w.r.t 5.4:
+
+- improve the UDA backend;
+   - implements the `get_occurrences` API to enable the [`list_all_occurrences`](https://imas-python.readthedocs.io/en/stable/generated/imas.db_entry.DBEntry.html#imas.db_entry.DBEntry.list_all_occurrences) high-level functions (requires [UDA-Plugins](https://github.com/iterorganization/UDA-Plugins) >= 1.6);
+   - support for complex numbers (requires [UDA-Plugins>=1.7](https://github.com/iterorganization/UDA-Plugins/releases/tag/1.7.0) and [UDA>=2.9](https://github.com/ukaea/UDA));
+   - add a new `fetch` option to make a local copy of the pulse file to speed-up remote data access when reading entire IDS and fix the `nocache` option to enable [lazy loading](https://imas-python.readthedocs.io/en/stable/lazy_loading.html#lazy-loading) and speed-up remote access when reading remotely only a few fields from an IDS. Details of UDA backends query options are described [here](https://imas-core.readthedocs.io/en/latest/user_guide/backends_guide.html#query-keys-specific-for-the-uda-backend);
+- compatibility with NumPy 2.x;
+- performance improvements for the HDF5 backend;
+- various bug fixes in MDSplus, HDF5 and memory backends;
+- separate the [documentation](https://imas-core.readthedocs.io/en/latest/) from from ones of the high-level interfaces.
+
+> **Distribution package**: each new tag triggers the build of Python distribution packages and their publication on PyPI at [https://pypi.org/project/imas-core/](https://pypi.org/project/imas-core/). The GitHub actions workflow currently targets Python 3.10 to 3.13, both on Linux with HDF5 and UDA backends and on Windows with HDF5 backend. 
 
 
 ## IMAS-Python
 _IMAS-Python is a pure-python library to handle arbitrarily nested data structures. It is designed for interacting with Interface Data Structures (IDSs) as defined by the Integrated Modelling & Analysis Suite (IMAS) Data Model._
 
-Patches for 2.0
+The version [2.1.0](https://github.com/iterorganization/IMAS-Python/releases/tag/2.1.0-post1) was released on December 12, together with its [documentation](https://imas-python.readthedocs.io/en/stable/) and [package on PyPI](https://pypi.org/project/imas-python/2.1.0.post1/). It brings the following:
+
+- add dependency on `imas_core` to support HDF5 and UDA backends, and `imas_data_dictionaries` to simplify the [upgrade](https://imas-python.readthedocs.io/en/stable/multi-dd.html#data-dictionary-definitions) to newest DD releases;
+- improve DD3->DD4 [version conversion](https://imas-python.readthedocs.io/en/stable/multi-dd.html#supported-conversions) which now needs to be done explicitely for safety reason (an exception is thrown otherwise);
+   - convert `identifier+name` constructs (ill-defined) into `name+description` (assuming that identifier was the short key);
+   - convert equilibrium's `boundary_separatrix` into `contour_tree`; 
+   - convert missed sign changes; 
+- improve integration of the UDA backend, when using lazy loading with it you shall pass the [`cache_mode=none`](https://imas-python.readthedocs.io/en/stable/lazy_loading.html#caveats-of-lazy-loaded-idss) query option in the URI (a warning is shown otherwise);
+- improve [`imas process-db-analysis`](https://imas-python.readthedocs.io/en/stable/cli.html#imas-python-data-entry-analysis);
+- handle alias for [identifiers](https://imas-python.readthedocs.io/en/stable/identifiers.html#identifiers);
+- compatibility with netCDF<1.7 and numpy 2.
+
 
 
 
@@ -72,6 +111,7 @@ For example, JOREK data stores the vacuum vessel in `description_ggd[0]` and the
 - Several bugfixes and quality-of-life improvements.
 
 ![Wall GGD grid, divertor, first wall and 2D profile of a poloidal flux field in ParaView.](imas_paraview_2d_profiles.png){height=205px}
+
 
 ## IMAS-Validator
 
