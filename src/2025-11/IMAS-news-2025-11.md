@@ -86,11 +86,6 @@ The version [2.1.0](https://github.com/iterorganization/IMAS-Python/releases/tag
 
 
 
-
-## imas-mcp
-
-
-
 ## IMAS-ParaView
 _IMAS-ParaView is a tool to convert different types of complex IMAS data, such as GGDs (Generalized Grid Descriptions) to VTK formats.
 This is complemented by a number of ParaView plugins that can visualise both GGD and non-GGD IDS data in Paraview._
@@ -157,7 +152,7 @@ The latest releases of open source SimDB and SimDB-Dashboard, bringing enhanced 
 
 ### SimDB Workflow
 
-![SimDB Workflow](simdb-workflow.svg)
+![SimDB Workflow](simdb-workflow.png)
 
 ### Get Started
 
@@ -199,22 +194,22 @@ and is available from the [documentation](https://waveform-editor.readthedocs.io
 
 
 
-
 ## IMAS-MUSCLE3
-_IMAS-MUSCLE3 is a repository containing helper actors for working with IMAS data in MUSCLE3._
+_IMAS-MUSCLE3 is a repository containing helper actors for working with IMAS data in a MUSCLE3 coupled simulation._
 
 With [MUSCLE3](https://muscle3.readthedocs.io/en/latest/), you can connect multiple simulation models together into a multiscale simulation. 
 The [IMAS-MUSCLE3](https://github.com/iterorganization/IMAS-MUSCLE3) repository contains configurations for MUSCLE3 actors which can 
 work with IMAS IDSs. The following actors are provided in this repository:
 
-- Data source actor: Load and send IDS time slices from a DBEntry.
-- Data sink actor: Save IDS time slices to a DBEntry.
-- Accumulator (buffer) actors: Accumulate multiple incoming IDS time slices and send out a single IDS containing multiple time slices.
-- IMAS-Validator actor: Perform validation checks on data, using the [IMAS-Validator](https://github.com/iterorganization/IMAS-Validator) tool.
-- Visualization actor: This is an actor for live, web-based visualization of IMAS-data. 
-The actor allows users to create their own interactive dashboards
-in a specified Python script. A training on how to use the visualization actor was prepared as part of the PDS week, 
-and is available from the [documentation](https://imas-muscle3.readthedocs.io/en/latest/training.html).
+- a _data source_ actor to load IDS time slices from a data-entry;
+- a _data sink_ actor to save IDS time slices to a data-entry;
+- a _accumulator_ (buffer) actor to aggregate multiple incoming IDS time slices and send out a single IDS containing multiple time slices;
+- a _validator_ actor to perform validation checks on data, using the [IMAS-Validator](https://github.com/iterorganization/IMAS-Validator) tool;
+- a _visualization_ actor to perform web-based visualization of IMAS-data live during the execution of the simulation. The actor allows users 
+to create their own interactive dashboards in a specified Python script. 
+
+A training on how to use the visualization and other actors is available from the [documentation](https://imas-muscle3.readthedocs.io/en/latest/training.html). 
+This training was held in relationship with the PDS application but all these actors are generic and can be used inside a different MUSCLE3 application.
 
 
 ## iWrap
@@ -234,7 +229,9 @@ The following software will be moved to GitHub in the coming weeks:
 - GGD library
 - PDS (Pulse Design Simulator)
 
-> **Note about Background Intellectual Property (BIP)**: software like the Access Layer, IDStools and a majority of the physics models adapated to IMAS are based on code developed outside of the ITER Organization, and require permission from the BIP owners before their open-source release. This may delay the change of license and by consequence the move to GitHub for AL-Core, AL-Fortran, AL-Cpp, AL-Matlab, AL-java and IDStools.
+## imas-mcp
+
+
 
 
 
