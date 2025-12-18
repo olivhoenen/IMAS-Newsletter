@@ -37,7 +37,7 @@ And with the traditional season's greetings, we would like to thank all past, pr
 ## IMAS-Data-Dictionary
 _The IMAS-Data-Dictionary is the representation in XML (+ Python module) of all Interface Data Structures (IDSs) that compose the IMAS data model. It is the most important and only mandatory part of the IMAS infrastructure._
 
-The version [4.1.0](https://github.com/iterorganization/IMAS-Data-Dictionary/releases/tag/4.1.0) was released on November 14, together with its [documentation](https://imas-data-dictionary.readthedocs.io/en/4.1.0/) and its [package on PyPI](https://pypi.org/project/imas-data-dictionary/4.1.0/) for easy installation. It fixes a few missing changes from 4.0.0, introduces two new IDSs (`balance_of_plant` and `breeding_blanket`) and several requested quantities in various IDSs. It also introduces the following changes in IDSs that are in alpha lifecycle:
+The version [4.1.0](https://github.com/iterorganization/IMAS-Data-Dictionary/releases/tag/4.1.0) was released in November, together with its [documentation](https://imas-data-dictionary.readthedocs.io/en/4.1.0/) and its [package on PyPI](https://pypi.org/project/imas-data-dictionary/4.1.0/) for easy installation. It fixes a few missing changes from 4.0.0, introduces two new IDSs (`balance_of_plant` and `breeding_blanket`) and several requested quantities in various IDSs. It also introduces the following changes in IDSs that are in alpha lifecycle:
 
 - remove the `dataset_description` IDS (several of its fields are now added into the `summary` IDS);
 - restructure the `ec_launchers` IDS (add `mirror` structure and remove `beam/mode`);
@@ -55,7 +55,7 @@ A new repository called [IMAS-Data-Dictionaries](https://github.com/iterorganiza
 ## IMAS-Core
 _The IMAS-Core library (previously al-core or lowlevel of the access-layer) is the common layer that abstracts details of the storage of data on disk for the end-user data access IMAS libraries. It's written in C++, does not depend on the Data Dictionary and includes various backends for file-based, memory or network based storage._
 
-The source code for IMAS-Core is now available under LPGL license at [https://github.com/iterorganization/IMAS-Core](https://github.com/iterorganization/IMAS-Core). The last version [5.5.3](https://github.com/iterorganization/IMAS-Core/releases/tag/5.5.3) was released on December 10 and contains the following improvements w.r.t 5.4:
+The source code for IMAS-Core is now available under the [LGPL](https://www.gnu.org/licenses/lgpl-3.0.en.html) license at [https://github.com/iterorganization/IMAS-Core](https://github.com/iterorganization/IMAS-Core). The last version [5.5.3](https://github.com/iterorganization/IMAS-Core/releases/tag/5.5.3) was released in December and contains the following improvements compared to 5.4:
 
 - improve the UDA backend;
    - implements the `get_occurrences` API to enable the [`list_all_occurrences`](https://imas-python.readthedocs.io/en/stable/generated/imas.db_entry.DBEntry.html#imas.db_entry.DBEntry.list_all_occurrences) high-level functions (requires [UDA-Plugins](https://github.com/iterorganization/UDA-Plugins) >= 1.6);
@@ -72,7 +72,7 @@ The source code for IMAS-Core is now available under LPGL license at [https://gi
 ## IMAS-Python
 _IMAS-Python is a pure-python library to handle arbitrarily nested data structures. It is designed for interacting with Interface Data Structures (IDSs) as defined by the Integrated Modelling & Analysis Suite (IMAS) Data Model._
 
-The version [2.1.0](https://github.com/iterorganization/IMAS-Python/releases/tag/2.1.0-post1) was released on December 12, together with its [documentation](https://imas-python.readthedocs.io/en/stable/) and [package on PyPI](https://pypi.org/project/imas-python/2.1.0.post1/). It brings the following:
+The version [2.1.0](https://github.com/iterorganization/IMAS-Python/releases/tag/2.1.0-post1) was released in December, together with its [documentation](https://imas-python.readthedocs.io/en/stable/) and [package on PyPI](https://pypi.org/project/imas-python/2.1.0.post1/). It brings the following:
 
 - add dependency on `imas_core` to support HDF5 and UDA backends, and `imas_data_dictionaries` to simplify the [upgrade](https://imas-python.readthedocs.io/en/stable/multi-dd.html#data-dictionary-definitions) to newest DD releases;
 - improve DD3->DD4 [version conversion](https://imas-python.readthedocs.io/en/stable/multi-dd.html#supported-conversions) which now needs to be done explicitely for safety reason (an exception is thrown otherwise);
@@ -90,35 +90,39 @@ The version [2.1.0](https://github.com/iterorganization/IMAS-Python/releases/tag
 _IMAS-ParaView is a tool to convert different types of complex IMAS data, such as GGDs (Generalized Grid Descriptions) to VTK formats.
 This is complemented by a number of ParaView plugins that can visualise both GGD and non-GGD IDS data in Paraview._
 
-[IMAS-ParaView](https://github.com/iterorganization/IMAS-Paraview) is the successor of [GGD-VTK](https://git.iter.org/projects/IMEX/repos/ggd-vtk). The GGD-VTK repository has been archived and will not allow further development. Version 2.2 of [IMAS-ParaView](https://github.com/iterorganization/IMAS-ParaView/releases) was released in November.
+[IMAS-ParaView](https://github.com/iterorganization/IMAS-Paraview) (previously known as GGD-VTK) was publicly released on GitHub under the [LGPL](https://www.gnu.org/licenses/lgpl-3.0.en.html) license. This plugin for ParaView can be easily installed from [PyPI](https://pypi.org/project/imas-paraview/) and its [documentation](https://imas-paraview.readthedocs.io/en/stable) contains examples and training material. The last version 2.2 was [released](https://github.com/iterorganization/IMAS-ParaView/releases) in November and contains the following improvements compared to 1.0:
 
-### Updates since version 1.0
-- Package was renamed from GGD-VTK to IMAS-ParaView and publicly released on GitHub under an [LGPL](https://www.gnu.org/licenses/lgpl-3.0.en.html) license.
-- Implemented two new ParaView plugins:
-  - The [*2D Profiles Reader*](https://imas-paraview.readthedocs.io/en/latest/profiles_2d_reader.html) allows loading profiles which are defined on a `profiles_2d` grid in an IDS.
-  - The [*1D Profiles Mapper*](https://imas-paraview.readthedocs.io/en/latest/1d_profiles_mapper.html) is a ParaView filter plugin designed to map 1D profiles onto a 2D flux grid.
-- Added a dropdown menu to select a specific parent structure that contains a GGD grid. 
-This only applies to some IDSs, such as the wall IDS where multiple GGD grids can be defined inside the `description_ggd` array. 
-For example, JOREK data stores the vacuum vessel in `description_ggd[0]` and the first wall in `description_ggd[1]`.
-- Implemented caching for GGD grids. This improves loading times if the same grid is reused for multiple time steps.
-- Added support for `plasma_profiles`, `plasma_sources`, and `plasma_transport` IDSs.
-- Added support for IDSs with heterogeneous time modes.
-- Several bugfixes and quality-of-life improvements.
+- implement new ParaView plugins:
+  - the [*2D Profiles Reader*](https://imas-paraview.readthedocs.io/en/latest/profiles_2d_reader.html) allows loading profiles which are defined on a `profiles_2d` grid in an IDS;
+  - the [*1D Profiles Mapper*](https://imas-paraview.readthedocs.io/en/latest/1d_profiles_mapper.html) is a ParaView filter plugin designed to map 1D profiles onto a 2D flux grid, allowing to combine core and edge data.
+- improve the user interface, adding a dropdown menu to select a specific parent structure that contains a GGD grid (this is useful for instance with JOREK data, where multiple GGD grids are defined inside the wall IDS: the vacuum vessel is in `description_ggd[0]` and the first wall is in `description_ggd[1]`);
+- implement caching for GGD grids, to improve loading times if the same grid is reused for multiple time steps;
+- add support for `plasma_profiles`, `plasma_sources`, and `plasma_transport` IDSs; 
+- add support for IDSs stored with heterogeneous time bases (`homogeneous_time==0`);
+- implement several bugfixes and quality-of-life improvements.
 
 ![Wall GGD grid, divertor, first wall and 2D profile of a poloidal flux field in ParaView.](imas_paraview_2d_profiles.png){height=205px}
 
 
+
 ## IMAS-Validator
+_IMAS-Validator is a small command line tool that helps checking the validity of IDS data against a set of extendable generic and case specific rules._
 
-1.0
+[IMAS-Validator](https://github.com/iterorganization/IMAS-Validator) was publicly released on GitHub under the [LGPL](https://www.gnu.org/licenses/lgpl-3.0.en.html) license, its package and documentation are available respectively on [PyPI](https://pypi.org/project/imas-validator/) and on [Read the Docs](https://imas-validator.readthedocs.io/en/stable/). 
 
 
-## SimDB v0.14.0 & Dashboard v0.8.0 Release
-The latest releases of open source SimDB and SimDB-Dashboard, bringing enhanced documentation, improved workflows, and better user experience!
 
-### Key Highlights
+## SimDB & Dashboard 
+_A set of tools to help managing simulations in IMAS. SimDB has both a backend, to create a server that can hold both simulation data and a database with metadata for querying, and a command line client for the user to ingest new simulations and perform queries. The SimDB-Dashboard is a frontend for the SimDB server, in the form of a web application that allows queries to find and compare simulations registered on the server._
 
-• **Open Source** - Both SimDB and Dashboard are now open source on GitHub
+[SimDB](https://github.com/iterorganization/SimDB) and its [Dashboard](https://github.com/iterorganization/SimDB-Dashboard) have been publicly released on Github under the [LGPL](https://www.gnu.org/licenses/lgpl-3.0.en.html) license. Both services have been deployed to ITER in October and this is now our main system to keep track of ITER scenarios in IMAS. The last releases contain the following changes:
+
+### SimDB 0.14
+
+- the [user documentation](https://simdb.readthedocs.io/en/stable/) is hosted on Read the Docs and the Python package for the [CLI client](https://pypi.org/project/imas-simdb/) is published on PyPI;
+- update the manifest file version to 
+
+### Dashboard 0.8
 
 • **Complete Documentation Ecosystem** - ReadTheDocs with user guides, tutorials, and API references
 
@@ -149,10 +153,6 @@ The latest releases of open source SimDB and SimDB-Dashboard, bringing enhanced 
 • **Sortable inputs/outputs** with better URI management
 
 • **Better handling of numpy arrays** and enhanced data visualization with Plotly
-
-### SimDB Workflow
-
-![SimDB Workflow](simdb-workflow.png)
 
 ### Get Started
 
