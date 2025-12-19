@@ -29,7 +29,7 @@ As we will continue our commitment towards open source software and open access 
 And with the traditional season's greetings, we would like to thank all past, present and future contributors to IMAS!
 
 
-# Open source releases on GitHub
+# New open source releases on GitHub
 
 > **JIRA and Bitbucket**: as it was previously announced, we usually stop using JIRA and Bitbucket for dealing with issue trackers and code repositories after the move of the codes on publicly accessible Github. Repositories on Bitbucket will remain but be made read access only and not updated anymore (unless dully motivated), and JIRA component will be archived and the remaining trackers will closed once they have been addressed or if they are not relevant anymore.
 
@@ -101,7 +101,7 @@ This is complemented by a number of ParaView plugins that can visualise both GGD
 - add support for IDSs stored with heterogeneous time bases (`homogeneous_time==0`);
 - implement several bugfixes and quality-of-life improvements.
 
-![Wall GGD grid, divertor, first wall and 2D profile of a poloidal flux field in ParaView.](imas_paraview_2d_profiles.png){height=205px}
+![Wall GGD grid, divertor, first wall and 2D profile of a poloidal flux field in ParaView.](imas_paraview_2d_profiles.png){width=400px}
 
 
 
@@ -115,56 +115,25 @@ _IMAS-Validator is a small command line tool that helps checking the validity of
 ## SimDB & Dashboard 
 _A set of tools to help managing simulations in IMAS. SimDB has both a backend, to create a server that can hold both simulation data and a database with metadata for querying, and a command line client for the user to ingest new simulations and perform queries. The SimDB-Dashboard is a frontend for the SimDB server, in the form of a web application that allows queries to find and compare simulations registered on the server._
 
-[SimDB](https://github.com/iterorganization/SimDB) and its [Dashboard](https://github.com/iterorganization/SimDB-Dashboard) have been publicly released on Github under the [LGPL](https://www.gnu.org/licenses/lgpl-3.0.en.html) license. Both services have been deployed to ITER in October and this is now our main system to keep track of ITER scenarios in IMAS. The last releases contain the following changes:
+[SimDB](https://github.com/iterorganization/SimDB) and its [Dashboard](https://github.com/iterorganization/SimDB-Dashboard) have been publicly released on Github under the [LGPL](https://www.gnu.org/licenses/lgpl-3.0.en.html) license. Both services have been deployed at ITER in October ([https://simdb.iter.org](https://simdb.iter.org)), making it our main system to keep track of ITER scenarios in IMAS. The last SimDB release 0.14 contain the following changes (compared to 0.11):
 
-### SimDB 0.14
+- publish the [user documentation](https://simdb.readthedocs.io/en/stable/) on Read the Docs and the Python package for the [CLI client](https://pypi.org/project/imas-simdb/) on PyPI;
+- update the [manifest file format](https://simdb.readthedocs.io/en/stable/tutorial.html#manifest-structure-guidelines) to a v2 version (**not compatible with v1**) 
+- improve metadata and simulation data push to server (compression, chunking)
+- extract metadata from the `summary` IDS only (remove _summary_ prefix in the path as it is redundant)
+- support server side validation using IMAS-Validator
+- client metadata extraction with IMAS-Python
 
-- the [user documentation](https://simdb.readthedocs.io/en/stable/) is hosted on Read the Docs and the Python package for the [CLI client](https://pypi.org/project/imas-simdb/) is published on PyPI;
-- update the manifest file version to 
+>**metadata version**: when extracting automatically metadata from the `summary` IDS, SimDB converts their definition to use the Data Dictionary in version 4 (in fact DD>=4.1, to benefit from recent additions such as a free form [`description`](https://imas-data-dictionary.readthedocs.io/en/latest/generated/ids/summary.html#summary-description), a section to give details on the [`simulation`](https://imas-data-dictionary.readthedocs.io/en/latest/generated/ids/summary.html#summary-simulation) which came from the obsoleted `dataset_description` IDS, and a new plasma [composition](https://imas-data-dictionary.readthedocs.io/en/latest/generated/ids/summary.html#summary-composition) structure. This improves comparisons of key parameters in the metadata database, but does not affect the simulation data which are kept in their original version.
 
-### Dashboard 0.8
+The SimDB-Dashboard was also improved (v0.8) with the following:
 
-• **Complete Documentation Ecosystem** - ReadTheDocs with user guides, tutorials, and API references
+- new list of default query (removing the legacy shot/run and enabling UUID/alias lookup when this information was obtained from a [publication](https://iopscience.iop.org/article/10.1088/1361-6587/add9c9))
+- improve the display of array values and graph with Plotly
+- improve UI with tooltips and more concise formatting add links 
 
-• **Enhanced User Experience** - Seamless integration between CLI, Dashboard, and Documentation
+![Updated SimDB Dashboard interface.](simdb0.8.png){width=650px}
 
-• **Improved Workflows** - From simulation creation to remote archiving and verification
-
-### SimDB v0.14.0
-
-• **ReadTheDocs integration** - Comprehensive documentation now hosted at [SimDB ReadTheDocs](https://simdb.readthedocs.io) with versioned docs, search, and multiple formats
-
-• **Improved manifest validation** with detailed error reporting and guidelines
-
-• **Enhanced API v1.2** with improved simulation upload and metadata management
-
-• **Streamlined simulation ingestion** and data management
-
-• **Enhanced Windows platform support** with cross-platform file permission handling
-
-### SimDB-Dashboard v0.8.0
-
-• **Enhanced search** with UUID/alias lookup capability
-
-• **Integrated documentation links** - Direct access to SimDB User Guide and CLI documentation
-
-• **Improved simulation metadata display** and visualization
-
-• **Sortable inputs/outputs** with better URI management
-
-• **Better handling of numpy arrays** and enhanced data visualization with Plotly
-
-### Get Started
-
-• **Documentation**: [https://simdb.readthedocs.io](https://simdb.readthedocs.io)
-
-• **Dashboard**: [https://simdb.iter.org/dashboard](https://simdb.iter.org/dashboard)
-
-• **CLI Installation**: `pip install imas-simdb`
-
-• **GitHub - SimDB**: [https://github.com/iterorganization/SimDB](https://github.com/iterorganization/SimDB)
-
-• **GitHub - Dashboard**: [https://github.com/iterorganization/SimDB-Dashboard](https://github.com/iterorganization/SimDB-Dashboard)
 
 
 ## Waveform-Editor
@@ -181,13 +150,12 @@ was released in October. A key component of this release is the Plasma Shape Edi
 This module provides an interactive interface for running the [NICE](https://gitlab.inria.fr/blfauger/nice) 
 equilibrium solver. It allows users to design and analyze plasma equilibria by:
 
-- Specifying a desired shape to find the necessary coil currents (Inverse Mode).
-- Providing coil currents to calculate the resulting plasma shape (Direct Mode).
+- specifying a desired shape to find the necessary coil currents (Inverse Mode);
+- providing coil currents to calculate the resulting plasma shape (Direct Mode).
 
+Below is the Graphical User Interfaces of the Waveform-Editor (left) and the Plasma Share Editor (right).
 ![The GUI of Waveform-Editor.](waveform_editor.png){height=170px}
 ![The Plasma Shape Editor.](plasma_shape_editor.png){height=170px}
-*The Graphical User Interface of the Waveform-Editor and the Plasma Shape Editor*
-
 
 The installation instructions, usage documentation, and API of the Waveform-Editor can be found [here](https://waveform-editor.readthedocs.io/en/latest/).  A training on how to use the Waveform-Editor and Plasma Shape Editor was prepared as part of the PDS week, 
 and is available from the [documentation](https://waveform-editor.readthedocs.io/en/latest/training/training.html).
@@ -212,38 +180,51 @@ A training on how to use the visualization and other actors is available from th
 This training was held in relationship with the PDS application but all these actors are generic and can be used inside a different MUSCLE3 application.
 
 
+## IDStools
+_IDStools is a heterogeneous collection of Python scripts, modules and functions contributed by the community. Some tools are generic (e.g. apply to any IDS like `idscp`, `idsdiff`), others are use-case specific (e.g. focusing on a specific IDS or group of IDSs like `plotequilibrium` or `plotmachinedescription`). They may help users to explore and manipulate IMAS databases, data-entries and IDSs._
+
+[IDStools](https://github.com/iterorganization/IDStools) was publicly released on GitHub under the [LGPL](https://www.gnu.org/licenses/lgpl-3.0.en.html) license, its package and documentation are available respectively on [PyPI](https://pypi.org/project/imas-idstools/) and on [Read the Docs](https://imas-idstools.readthedocs.io/en/stable/). 
+
+Version 2.2 and 2.3 Release
+
+IDStools is open source now and available at https://github.com/iterorganization/IDStools with full documentation at https://imas-idstools.readthedocs.io/en/latest/. It introduces `idsquery`, a powerful tool for extracting and computing data from multiple IDS paths with Python expressions, and enhanced `dbscraper` with NumPy-based filtering (e.g., `--query "np.max(np.abs(x1)) > 5000000"` for complex plasma parameter searches). 
+The `plotequicomp` tool now features interactive time sliders, keyboard controls (play/pause), and animation capabilities for visualizing equilibrium evolution.
+`eqdsk2ids` equilibrium conversion supports multiple files with custom COCOS conventions.
+
+```bash
+dbscraper "summary/global_quantities/ip/value" --query "np.max(np.abs(x1)) > 5000000"
+```
+
+```bash
+idsquery -u "imas:hdf5?user=public;pulse=134174;run=117;database=ITER;version=3" "core_profiles/profiles_1d(:)/electrons/temperature" --query "np.mean(x1)"
+```
+
+
+
+# Ongoing effort repositories recently made available on GitHub
+
 ## iWrap
+_iWrap is a Python tool that generates standardized IMAS actors around physics codes written in C++, Fortran, Java or Python. Its light GUI facilitates the description of the physics codes requirements by the developers, and its modular design based onplugins allows various types of actors to be targeted_
 
-WIP
+[iWrap](https://github.com/iterorganization/iWrap) was publicly released on GitHub under the [LGPL](https://www.gnu.org/licenses/lgpl-3.0.en.html) license. While the source code is already accessible and was already upgraded to use IMAS-Python instead of the legacy AL-Python API, work is in progress to prepare a new relaese, with re-integration of the Muscle3 actors plugin, improved packaging and updated documentation. 
 
+## Access Layer library for Fortran, C++, Matlab and Java
 
-## Coming soon...
+All _end-users_ library of the IMAS data access layer, i.e [IMAS-Fortran](https://github.com/iterorganization/IMAS-Fortran), [IMAS-Cpp](https://github.com/iterorganization/IMAS-Cpp), [IMAS-Matlab](https://github.com/iterorganization/IMAS-Matlab) and [IMAS-Java](https://github.com/iterorganization/IMAS-Java), are now publicly accessible on GitHub under the [LGPL](https://www.gnu.org/licenses/lgpl-3.0.en.html) license. 
 
-The following software will be moved to GitHub in the coming weeks:
+Each language-specific API was released in version 5.5 with support for the _identifiers alias_ attribute introduced in the Data Dictionary 4.1, as well as few bugfixes.
 
-- IDStools
-- IMAS-Core
-- WFtools
-- HCD-Workflow
-- IMAS-Fortran, IMAS-Cpp, IMAS-Matlab, IMAS-Java, ...
-- GGD library
-- PDS (Pulse Design Simulator)
-
-## imas-mcp
-
-
+>**Changes in the identifier library**: the IMAS-Fortran library introduced a non-backward compatible change in the API of the identifier library, which was necessary as the former implementation with derived types was clashing with reserved keywords. Now each identifier module, e.g. `al_coordinate_identifier`, defines the following:
+> 
+> - a function **`get_index(name)`** returns the identifier's `index` given its `name` (works with both the `name` of one of the `alias` if they exist)
+> - a function **`get_name(index)`** returns the identifier's `name` given its `index` 
+> - a function **`get_description(index)`** returns the identifier's long description given its `index`
+> - a subroutine **`set_identifier(identifier_structure,name)`** allocate and sets all three attributes of the identifier given an IDS structure (e.g. `equilibrium%time_slice(1)%profiles_2d(1)%grid_type`) and the `name` of the identifier (e.g. `'rectangular'`)
+> When using several identifiers modules in the same procedure, you can rename to a local alias, e.g. `use al_material_identifier, only: set_mat_id => set_identifier`
 
 
 
-# Other IMAS software releases
 
-
-## Access Layer
-
-### AL-Core 
-_The AL-Core repository contains the core (formerly named "lowlevel") parts of the Access Layer library. It does not depend on the Data Dictionary and includes various backends for file-based, memory or network based storage. It is written in C++, requires Boost and contains shared documentation and CMake scripts that support the build and install of the various components and interfaces of the Access Layer._
-
-Version 5.5 of [AL-Core](https://git.iter.org/projects/IMAS/repos/al-core/browse?at=refs%2Ftags%2F5.5.0) was released in ...
 
 ### AL-Fortran
 _The AL-Fortran repository contains the Fortran API of the Access Layer. It depends on the Data Dictionary._
@@ -272,33 +253,24 @@ _The AL-Java repository contains the Java API of the Access Layer. It depends on
 
 Version 5.5 of [AL-Java](https://git.iter.org/projects/IMAS/repos/al-java/browse?at=refs%2Ftags%2F5.5.0) ...
 
+ 
+
+## GGD
+
+## HCD-Workflow
+
+## SOLPS-ITER
+
+## DINA-IMAS
 
 
-## IDStools 
-_IDStools is a heterogeneous collection of Python scripts, modules and functions contributed by the community. Some tools are generic (e.g. apply to any IDS like `idscp`, `idsdiff`), others are use-case specific (e.g. focusing on a specific IDS or group of IDSs like `plotequilibrium` or `plotmachinedescription`). They may help users to explore and manipulate IMAS databases, data-entries and IDSs._
 
-Version 2.2 and 2.3 Release
 
-IDStools is open source now and available at https://github.com/iterorganization/IDStools with full documentation at https://imas-idstools.readthedocs.io/en/latest/. It introduces `idsquery`, a powerful tool for extracting and computing data from multiple IDS paths with Python expressions, and enhanced `dbscraper` with NumPy-based filtering (e.g., `--query "np.max(np.abs(x1)) > 5000000"` for complex plasma parameter searches). 
-The `plotequicomp` tool now features interactive time sliders, keyboard controls (play/pause), and animation capabilities for visualizing equilibrium evolution.
-`eqdsk2ids` equilibrium conversion supports multiple files with custom COCOS conventions.
-
-```bash
-dbscraper "summary/global_quantities/ip/value" --query "np.max(np.abs(x1)) > 5000000"
-```
-
-```bash
-idsquery -u "imas:hdf5?user=public;pulse=134174;run=117;database=ITER;version=3" "core_profiles/profiles_1d(:)/electrons/temperature" --query "np.mean(x1)"
-```
 
 
 # SDCC news (ITER's Scientific Data and Computing Center)
 
-...
-
-simdb in production
-uda under migration to RHEL9
-
+The SDCC cluster is now fully installed in its definitive location. Note that all the partitions have been renamed and are described [here](https://confluence.iter.org/spaces/SDCC/pages/775775314/HPC+Configuration+Partitions). Also note that the users home will have a quota, but each user now has a dedicated and fast storage space under the `/scratch` area, to store the results of simulations. Check the documentation to get more details on the [filesystems](https://confluence.iter.org/spaces/SDCC/pages/406330900/HPC+Filesystem).
 
 
 
