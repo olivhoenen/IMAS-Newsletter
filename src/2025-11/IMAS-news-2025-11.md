@@ -26,7 +26,7 @@ This newsletter is long overdue and is a bit longer than usual as it covers the 
 
 As we will continue our commitment towards open source software and open access information and data for the years to come, this will be our last newsletter in its current format, sent to IMAS users who are also ITER account holders. The next one in 2026 will have fully open subscribtion mechanism and will be hosted publicly, so all IMAS users, developers and contributors will be able to stay in touch. 
 
-And with the traditional season's greetings, we would like to thank all past, present and future contributors to IMAS!
+And together with our season's greetings, we would like to thank all past, present and future contributors to IMAS!
 
 
 # New open source releases on GitHub
@@ -37,7 +37,7 @@ And with the traditional season's greetings, we would like to thank all past, pr
 ## IMAS-Data-Dictionary
 _The IMAS-Data-Dictionary is the representation in XML (+ Python module) of all Interface Data Structures (IDSs) that compose the IMAS data model. It is the most important and only mandatory part of the IMAS infrastructure._
 
-The version [4.1.0](https://github.com/iterorganization/IMAS-Data-Dictionary/releases/tag/4.1.0) was released in November, together with its [documentation](https://imas-data-dictionary.readthedocs.io/en/4.1.0/) and its [package on PyPI](https://pypi.org/project/imas-data-dictionary/4.1.0/) for easy installation. It fixes a few missing changes from 4.0.0, introduces two new IDSs (`balance_of_plant` and `breeding_blanket`) and several requested quantities in various IDSs. It also introduces the following changes in IDSs that are in alpha lifecycle:
+The version [4.1.0](https://github.com/iterorganization/IMAS-Data-Dictionary/releases/tag/4.1.0) (or DD) was released in November, together with its [documentation](https://imas-data-dictionary.readthedocs.io/en/4.1.0/) and its [package on PyPI](https://pypi.org/project/imas-data-dictionary/4.1.0/) for easy installation. It fixes a few missing changes from 4.0.0, introduces two new IDSs (`balance_of_plant` and `breeding_blanket`) and several requested quantities in various IDSs. It also introduces the following changes in IDSs that are in alpha lifecycle:
 
 - remove the `dataset_description` IDS (several of its fields are now added into the `summary` IDS);
 - restructure the `ec_launchers` IDS (add `mirror` structure and remove `beam/mode`);
@@ -183,28 +183,22 @@ This training was held in relationship with the PDS application but all these ac
 ## IDStools
 _IDStools is a heterogeneous collection of Python scripts, modules and functions contributed by the community. Some tools are generic (e.g. apply to any IDS like `idscp`, `idsdiff`), others are use-case specific (e.g. focusing on a specific IDS or group of IDSs like `plotequilibrium` or `plotmachinedescription`). They may help users to explore and manipulate IMAS databases, data-entries and IDSs._
 
-[IDStools](https://github.com/iterorganization/IDStools) was publicly released on GitHub under the [LGPL](https://www.gnu.org/licenses/lgpl-3.0.en.html) license, its package and documentation are available respectively on [PyPI](https://pypi.org/project/imas-idstools/) and on [Read the Docs](https://imas-idstools.readthedocs.io/en/stable/). 
+[IDStools](https://github.com/iterorganization/IDStools) was publicly released on GitHub under the [LGPL](https://www.gnu.org/licenses/lgpl-3.0.en.html) license, its package and documentation are available respectively on [PyPI](https://pypi.org/project/imas-idstools/) and on [Read the Docs](https://imas-idstools.readthedocs.io/en/stable/). Compared to 2.1, the latest tag 2.4 brings several bugfixes and the following changes:
 
-Version 2.2 and 2.3 Release
-
-IDStools is open source now and available at https://github.com/iterorganization/IDStools with full documentation at https://imas-idstools.readthedocs.io/en/latest/. It introduces `idsquery`, a powerful tool for extracting and computing data from multiple IDS paths with Python expressions, and enhanced `dbscraper` with NumPy-based filtering (e.g., `--query "np.max(np.abs(x1)) > 5000000"` for complex plasma parameter searches). 
-The `plotequicomp` tool now features interactive time sliders, keyboard controls (play/pause), and animation capabilities for visualizing equilibrium evolution.
-`eqdsk2ids` equilibrium conversion supports multiple files with custom COCOS conventions.
-
-```bash
-dbscraper "summary/global_quantities/ip/value" --query "np.max(np.abs(x1)) > 5000000"
-```
-
-```bash
-idsquery -u "imas:hdf5?user=public;pulse=134174;run=117;database=ITER;version=3" "core_profiles/profiles_1d(:)/electrons/temperature" --query "np.mean(x1)"
-```
-
+- improve [`plotequicomp`](https://imas-idstools.readthedocs.io/en/stable/plotequicomp.html) script to compare equilibrium from two pulses;
+- tests based on open-access [machine description](https://zenodo.org/records/15525525) and [scenario data](https://zenodo.org/records/17062700) stored on Zenodo;
+- render thickness for TF coils, interactive legends and new `magnetics` and `pf_passive` plots in [`plotmachinedescription`](https://imas-idstools.readthedocs.io/en/stable/plotmachinedescription.html);
+- [`eqdsk2ids`](https://imas-idstools.readthedocs.io/en/stable/eqdsk2ids.html) now maps time, and can convert a list of geqdsk files into a time dependent equilibrium IDS;
+- [`idsprint`](https://imas-idstools.readthedocs.io/en/stable/idsprint.html) has a new `--depth` option to control verbosity;
+- [`idsquery`](https://imas-idstools.readthedocs.io/en/stable/idsquery.html) allows for mathematical expressions;
+- new `--rc` option in all plot scripts to control look & feel (e.g. `linewidth`);
+- improve Data Dictionary 4 support.
 
 
 # Ongoing effort repositories recently made available on GitHub
 
 ## iWrap
-_iWrap is a Python tool that generates standardized IMAS actors around physics codes written in C++, Fortran, Java or Python. Its light GUI facilitates the description of the physics codes requirements by the developers, and its modular design based onplugins allows various types of actors to be targeted_
+_iWrap is a Python tool that generates standardized IMAS actors around physics codes written in C++, Fortran, Java or Python. Its light GUI facilitates the description of the physics codes requirements by the developers, and its modular design based onplugins allows various types of actors to be targeted._
 
 [iWrap](https://github.com/iterorganization/iWrap) was publicly released on GitHub under the [LGPL](https://www.gnu.org/licenses/lgpl-3.0.en.html) license. While the source code is already accessible and was already upgraded to use IMAS-Python instead of the legacy AL-Python API, work is in progress to prepare a new relaese, with re-integration of the Muscle3 actors plugin, improved packaging and updated documentation. 
 
@@ -212,7 +206,7 @@ _iWrap is a Python tool that generates standardized IMAS actors around physics c
 
 All _end-users_ library of the IMAS data access layer, i.e [IMAS-Fortran](https://github.com/iterorganization/IMAS-Fortran), [IMAS-Cpp](https://github.com/iterorganization/IMAS-Cpp), [IMAS-Matlab](https://github.com/iterorganization/IMAS-Matlab) and [IMAS-Java](https://github.com/iterorganization/IMAS-Java), are now publicly accessible on GitHub under the [LGPL](https://www.gnu.org/licenses/lgpl-3.0.en.html) license. 
 
-Each language-specific API was released in version 5.5 with support for the _identifiers alias_ attribute introduced in the Data Dictionary 4.1, as well as few bugfixes.
+Each language-specific API was released in version 5.5 with support for the _identifiers alias_ attribute introduced in the Data Dictionary 4.1, as well as few bugfixes. Documentation will be made available in early 2026.
 
 >**Changes in the identifier library**: the IMAS-Fortran library introduced a non-backward compatible change in the API of the identifier library, which was necessary as the former implementation with derived types was clashing with reserved keywords. Now each identifier module, e.g. `al_coordinate_identifier`, defines the following:
 > 
@@ -223,45 +217,37 @@ Each language-specific API was released in version 5.5 with support for the _ide
 > When using several identifiers modules in the same procedure, you can rename to a local alias, e.g. `use al_material_identifier, only: set_mat_id => set_identifier`
 
 
+## GGD library
+_The Generalized Grid Description library is a Fortran library that simplifies the use of `ggd` and `ggd_grid` structures in IDS._
+
+[GGD](https://github.com/iterorganization/GGD) was publicly released on GitHub under the [LGPL](https://www.gnu.org/licenses/lgpl-3.0.en.html) license.
+The last release 1.14 is targetting the recent 4.1 Data Dictionary as well as 5.5 IMAS-Fortran (with its breaking change in _identifiers_ API).
 
 
+## HCD workflow
+_The Heating & Current-Drive workflow is a Python based application that can couple together several codes that model various heating systems and take into account synergetic effects._
 
-### AL-Fortran
-_The AL-Fortran repository contains the Fortran API of the Access Layer. It depends on the Data Dictionary._
+[HCD-WF](https://github.com/iterorganization/HCD-WF) was publicly released on GitHub under the [LGPL](https://www.gnu.org/licenses/lgpl-3.0.en.html) license. It brings the logic and glue between various [supported physics iWrap actors](https://github.com/iterorganization/HCD-WF/blob/develop/hcdworkflow/global_configuration/global_lists.yaml#L42) that need to be downladed and installed separately on your system (source code access depends on each code owner but we hope that a majority will be soon publicly available under an open source license). While the last release 2.5 is based on DD 3.42 and iWrap 1.0 (requires [AL-Python](https://git.iter.org/projects/IMAS/repos/al-python/browse)), we are currently working on a version based on IMAS-Python and also on MUSCLE3.
 
-Version 5.5 of [AL-Fortran](https://git.iter.org/projects/IMAS/repos/al-fortran/browse?at=refs%2Ftags%2F5.5.0) ...
-
-### AL-Cpp
-_The AL-Cpp repository contains the C++ API of the Access Layer. It depends on the Data Dictionary and requires Blitz++._
-
-Version 5.5 of [AL-Cpp](https://git.iter.org/projects/IMAS/repos/al-cpp/browse?at=refs%2Ftags%2F5.5.0) ...
-
-### AL-Python
-_The AL-Python repository contains the Python API of the Access Layer. It depends on the Data Dictionary and requires Numpy._
-
-No release, but was tested and works with DD 4.1
-
-> **End-of-life**: this is the finale feature release we foresee for AL-Python. We will stop developing this API further, as it has redundant functionalities and has a much harder to maintain code base compared to [IMAS-Python](https://github.com/iterorganization/IMAS-Python). Developers of applications that use this API are invited to migrate to IMAS-Python instead.
-
-### AL-Matlab
-_The AL-Matlab repository contains the Matlab API of the Access Layer. It depends on the Data Dictionary._
-
-Version 5.5 of [AL-Matlab](https://git.iter.org/projects/IMAS/repos/al-matlab/browse?at=refs%2Ftags%2F5.5.0) ...
-
-### AL-Java
-_The AL-Java repository contains the Java API of the Access Layer. It depends on the Data Dictionary._
-
-Version 5.5 of [AL-Java](https://git.iter.org/projects/IMAS/repos/al-java/browse?at=refs%2Ftags%2F5.5.0) ...
-
- 
-
-## GGD
-
-## HCD-Workflow
-
-## SOLPS-ITER
 
 ## DINA-IMAS
+_A sophisticated free-boundary equilibrium evolution code designed to simulate the magnetic equilibrium and poloidal field circuit of tokamak plasmas consistently with plasma parameters evolution in tokamak scenarios._
+
+The DINA-team from the Plasma Simulation Center granted IO the permission to release [DINA-IMAS](https://github.com/iterorganization/DINA-IMAS) publicly under the [LGPL](https://www.gnu.org/licenses/lgpl-3.0.en.html) license to promote collaboration, dissemination and lower the barrier for its development and validation. While this Fortran code currently use DD 3.39 and allow to create Python actors with iWrap, work is ongoing to adapt it to DD 3.42 and beyond.
+
+
+
+## SOLPS-ITER
+_The state-of-the-art edge modelling and scrape-off layer plasma simulation code made from the coupling of EIRENE and B2.5 codes._
+
+[SOLPS-ITER](https://github.com/iterorganization/SOLPS-ITER) was publicly released on GitHub under the [EUPL](https://interoperable-europe.ec.europa.eu/licence/european-union-public-licence-version-11-eupl), together with its dependencies and submodules, available publicly under various licenses with the permission of their respective code owners and contributors:
+
+- [B2.5](https://github.com/iterorganization/B2.5) (from IPP under [EUPL](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12));
+- [EIRENE](https://github.com/iterorganization/EIRENE) (from FZJ under [CC-By-NC-ND](https://creativecommons.org/licenses/by-nc-nd/4.0/) and the dedicated [EPL](http://www.eirene.de/EPL));
+- [CARRE](https://github.com/iterorganization/CARRE), [DivGeo](https://github.com/iterorganization/DivGeo), [MSCL](https://github.com/iterorganization/MSCL), [GR](https://github.com/iterorganization/GR-Software) and [SOLPS-GUI](https://github.com/iterorganization/SOLPS-GUI) (from several contributors under [LGPL](https://www.gnu.org/licenses/lgpl-3.0.en.html)).
+
+Porting and refining the development workflow to GitHub and other publicly accessible platforms for documentation, supporting data, issues, testing and packaging is work in progress. 
+
 
 
 
@@ -270,7 +256,7 @@ Version 5.5 of [AL-Java](https://git.iter.org/projects/IMAS/repos/al-java/browse
 
 # SDCC news (ITER's Scientific Data and Computing Center)
 
-The SDCC cluster is now fully installed in its definitive location. Note that all the partitions have been renamed and are described [here](https://confluence.iter.org/spaces/SDCC/pages/775775314/HPC+Configuration+Partitions). Also note that the users home will have a quota, but each user now has a dedicated and fast storage space under the `/scratch` area, to store the results of simulations. Check the documentation to get more details on the [filesystems](https://confluence.iter.org/spaces/SDCC/pages/406330900/HPC+Filesystem).
+The SDCC cluster is now fully installed in its definitive location. Note that all the partitions have been renamed and are described [here](https://confluence.iter.org/spaces/SDCC/pages/775775314/HPC+Configuration+Partitions). Also note that the users home will have a quota, but each user now has a dedicated and fast storage space under the `/scratch` area, to store the results of simulations. Check the documentation to get more details on the [filesystems](https://confluence.iter.org/spaces/SDCC/pages/406330900/HPC+Filesystem). 
 
 
 
@@ -278,43 +264,60 @@ The SDCC cluster is now fully installed in its definitive location. Note that al
 
 ## Data-mapping activities
 
-New public space to exchange info, workshop in March 2026...
+The ability to run the same simulation and analysis software on different devices is the main drive behind IMAS design. 
+To reach out to its full potential, the ability to map experimental data from various devices into IMAS data format is fundamental.
+To improve the collaboration and knowledge sharing between such activities at the various experiments we have created a new public 
+space at [https://github.com/iterorganization/IMAS-Data-Mapping](https://github.com/iterorganization/IMAS-Data-Mapping) to centralize 
+information on the status, tools and contact persons for data mapping in IMAS. More than 10 tokamaks are already present with 
+various level of description, don't hesitate to create an issue or a pull-request to add information on yourdevice and to join 
+our [monthly online meetings](https://github.com/iterorganization/IMAS-Data-Mapping/wiki). 
+
+We are also organizing a first working meeting to bring together key data mapping experts, aiming at unifying the data mapping syntax, 
+sharing test data for testing and verification purposes, prioritizing the data needs from key IMAS applications and sharing ideas and 
+recipes about data mapping tools. This [workshop](https://indico.iter.org/e/imas-data-mapping-2026) will be held from 16 to 20 March 
+2026 at the ITER Organization.
 
 
 
-## Open data
+## Open IMAS data
 
-Zenodo, benchmarks, ...
-
+To foster testing, benchmarking, verification and validation activities, sharing some IMAS data is as important than sharing the source codes. 
+We have started to share some IMAS (part of the ITER Machine Description and a simulation results for a few ITER scenarios) in the Zenodo platform 
+under the [CC-By](https://creativecommons.org/licenses/by/4.0/legalcode) license and using the self-described netCDF format. 
+A dedicated [open-imas](https://zenodo.org/communities/open-imas/) community has been created to regroup open data for IMAS and make them easier to 
+find: don't hesitate to submit your IMAS data there if you wish to share it openly.
 
 
 ## Past events
 
 In case you've missed them, here is a quick summary and some resources from past events.
 
-### First PDS week (3-7 Nov. 2025)
-In November, the first PDS week occurred, where an initial set of users was selected to test the first version of the ITER PDS and provide constructive feedback. This week was dedicated to test and discuss the following components:
- - **The PDS architecture** (using IMAS and MUSCLE3) based on self-consistent coupling between the NICE free-boundary-equilibrium code and a transport solver (for the latter, the user can choose between METIS and TORAX)
-	 - ***Its live plot actor*** to visualize the state of a simulation on the fly
- - **The PDS waveform editor**:
-	 - ***The graphical tool to edit 1D waveforms***
-	 - ***The plasma shape editor*** to tune the desired plasma shape and run NICE to provide the equivalent PF coil currents to be included in the pulse schedule
-	 - ***The waveform-interpolator actor*** to be embedded in workflows to determine the values at each time step of quantities configured beforehand using the waveform editor
+### First PDS week 
 
-The initial feedback was very positive regarding the current status of the tools, and several suggestions for improvements were collected to be taken into account in the next version of the tool, **to follow the agile approach for the PDS development**. The next step will be to organise a broader training for the PDS and its tools to a larger group of users early 2026 in view of its distribution to the community.
+The first _PDS week_ occurred from 3-7 November. During this week, an initial set of users was selected to test the first version of the ITER PDS and provide constructive feedback. Training, tests and discussing was focused on the following components:
+
+- the **PDS architecture** (using IMAS and MUSCLE3) based on self-consistent coupling between the [NICE]() free-boundary-equilibrium code and a transport solver (for the latter, the user can choose between [METIS]() and [TORAX]());
+- the **waveform editor**:
+   - with its graphical user interface to design and edit 1D waveforms;
+   - with the **plasma shape editor** to tune the desired plasma shape and run NICE to provide the equivalent PF coil currents to be included in the pulse schedule;
+- the **live plot actor** to visualize the state of a simulation on the fly;
+- the **waveform-interpolator actor** to be embedded in workflows to determine the values at each time step of quantities configured beforehand using the waveform editor.
+
+The initial feedback was very positive regarding the current status of the tools, and several suggestions for improvements were collected to be taken into account in the next version of the tool, to follow the agile approach for the PDS development. The next step will be to organise a broader training for the PDS and its tools to a larger group of users early 2026 in view of its distribution to the community.
 
 ### 17th IMEG meeting
 
-...
+The 17th Integrated Modelling Expert Group gathered at the ITER Organization on 20-22 October. This meeting allowed our more than 15 experts to review the progress made in the IMAS software infrastructure and on several plasma simulators developed at the IO, within the ITER Members programs and in some private fusion companies. It was also the occasion to re-iterate the importance of benchmarking (we will publish soon recent IMAS benchmarks cases as open accessible datasets, encouraging simulators developers to challenge their application with it), of identifying more clearly the intended scope for each modelling application as well as their supporting infrastructure software. It was also reminded the importance of avoiding backward compatible changes in widely used software, and of the opportunity given by AI and LLM to support developers when adapting large code based after a change of API.
 
 
 
 # Staying in touch
 
-- Without an ITER account: You can interact with the IMAS user community on Slack [imasusers](https://imasusers.slack.com) (request access [here](https://join.slack.com/t/imasusers/shared_invite/zt-1c25gg4d1-rpiKnfQjIVBTBrAn37x~yA)).
+- Without an ITER account:
+   - you can interact with the IMAS user community on Slack [imasusers](https://imasusers.slack.com) (request access [here](https://join.slack.com/t/imasusers/shared_invite/zt-1c25gg4d1-rpiKnfQjIVBTBrAn37x~yA));
+   - you can find and watch any of the open-source repositories you are interested in within [https://github.com/iterorganization](https://github.com/iterorganization), and of course for each of them you are in control of the type of activity for which you would like to receive a notification. We will gradually put more content, pages with extra documentation.
 - With an [ITER account](https://www.iter.org/accountcreation): You can follow and raise issues on JIRA: [https://jira.iter.org/projects/IMAS](https://jira.iter.org/projects/IMAS), and read documentation, tutorials and news on Confluence [https://imas.iter.org](https://imas.iter.org). You can also have access to the IO's [Git](https://git.iter.org) repositories and [CI](https://ci.iter.org) server. (Subject to being covered by a suitable IMAS Collaboration Agreement or [IMAS Access Request](https://confluence.iter.org/display/IMP/IMAS+Access+Request).)
-- Please contact us at [imas-support@iter.org](mailto:imas-support@iter.org) if you want to share contributions to IMAS with the rest of the community (user stories, published results, news and milestones on ongoing developments) or directly clone the [imas-newsletter](https://git.iter.org/projects/IMEX/repos/imas-newsletter) Git repository, make a branch, push your edits and create a pull-request to the targeted release branch when ready.
+- Please contact us at [imas-support@iter.org](mailto:imas-support@iter.org) if you want to share contributions to IMAS with the rest of the community (user stories, published results, news and milestones on ongoing developments).
 
-> **GitHub**: in addition the usual platforms above, you can now watch any of the repositories you are interested in within [https://github.com/iterorganization](https://github.com/iterorganization), and of course for each of them you are in control of the type of activity for which you would like to receive a notification. We will gradually put more content, pages with extra documentation as well as project plans.
 
 
