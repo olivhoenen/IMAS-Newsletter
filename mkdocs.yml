@@ -1,0 +1,45 @@
+site_name: IMAS Newsletter
+site_url: https://olivhoenen.github.io/IMAS-Newsletter/
+repo_url: https://github.com/olivhoenen/IMAS-Newsletter
+repo_name: olivhoenen/IMAS-Newsletter
+
+theme:
+  name: material
+  logo: assets/IMAS-logo.svg
+  favicon: assets/IMAS-logo.svg
+  palette:
+    - scheme: default
+      primary: blue
+      accent: light blue
+  features:
+    - navigation.top
+    - search.highlight
+    - content.code.copy
+
+plugins:
+  - search
+  - blog:
+      blog_dir: .
+      post_dir: "{blog}/newsletters"
+      post_url_format: "{slug}"
+      archive: true
+      archive_name: Archive
+      archive_date_format: yyyy
+      categories: false
+      
+  - rss:
+      match_path: "newsletters/.*"
+      date_from_meta:
+        as_creation: date
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - pymdownx.details
+  - pymdownx.superfences
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/iterorganization
+      name: IMAS on GitHub

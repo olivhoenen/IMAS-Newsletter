@@ -5,9 +5,15 @@ MD_TARGETS = $(patsubst %.md, %.pdf, $(MD_INPUTS))
 SVG_INPUTS = $(wildcard src/*/*.svg)
 SVG_TARGETS = $(patsubst %.svg, %.png, $(SVG_INPUTS))
 
-.PHONY: clean
+.PHONY: clean html serve
 
 all: $(SVG_TARGETS) $(MD_TARGETS)
+
+html:
+	mkdocs build
+
+serve:
+	mkdocs serve
 
 # Convert all svg images to png:
 %.png: %.svg

@@ -1,0 +1,3 @@
+- Without an ITER account: you can exchange with the user community on Slack [imasusers](https://imasusers.slack.com) (request access [here](https://join.slack.com/t/imasusers/shared_invite/zt-oqqbwz9v-R6vthSQuZFld75fwF45BCg))
+- With an [ITER account](https://www.iter.org/accountcreation): follow and raise issues on GitHub at [https://github.com/iterorganization](https://github.com/iterorganization), and read documentation, tutorials, and news on Confluence [https://imas.iter.org](https://imas.iter.org).
+- To participate in the newsletters: if you want to share work and results with the community, or have comments on the content or format, contact us at [imas@iter.org](mailto:imas@iter.org).
